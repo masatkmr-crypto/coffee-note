@@ -372,6 +372,8 @@ textarea.f-input{min-height:96px;resize:vertical}
 .bean-rate button .bm{width:18px;height:25px}
 .bean-rate button.on{border-color:#6b3e1f;background:#f6e8d6}
 .time-row{display:flex;align-items:center;gap:8px}
+.brew-cta{background:#fff;border:1.5px dashed var(--gold);border-radius:12px;padding:10px 12px}
+.brew-cta p{margin:0 0 8px;font-size:15px;color:var(--ink2)}
 .time-row .f-input{width:6em;display:inline-block}
 
 /* ---- 淹れた記録の一覧 ---- */
@@ -730,10 +732,14 @@ textarea.f-input{min-height:96px;resize:vertical}
       </fieldset>
 
       <button type="button" class="fav-toggle" id="fav-toggle" data-field="fav">☆ お気に入りにする</button>
-      <p class="small muted" style="margin:10px 2px 0">どの項目も、空のままで保存できます。淹れた記録は、保存したあとの画面から足せます。</p>
+      <p class="small muted" style="margin:10px 2px 0">どの項目も、空のままで保存できます。</p>
 
       <div class="form-actions">
         <button type="submit" class="btn primary block">保存する</button>
+        <div class="brew-cta">
+          <p id="brew-cta-text"></p>
+          <button type="submit" class="btn block" data-then="brew">☕ 保存して、淹れた記録を書く</button>
+        </div>
         <button type="button" class="btn danger block" id="btn-delete" hidden>この記録を消す</button>
       </div>
     </form>
@@ -2082,11 +2088,16 @@ function openForm(id){
   $('#form-knowledge').innerHTML = '';
   $('#dl-shop').innerHTML = uniq(DataStore.beans.map(x => x.shop)).map(v => `<option value="${esc(v)}">`).join('');
   applyVisibility($('#sheet-form'));
+  $('#brew-cta-text').textContent = appSettings().mode === 'pro' || visible('b.mill') || visible('b.temp')
+    ? 'ミルのノッチ数・湯温・抽出時間などは「淹れた記録」に書きます。淹れるたびに何回でも足せます。'
+    : '淹れ方や味の評価は「淹れた記録」に書きます。淹れるたびに何回でも足せます。';
   paintForm();
   updateFormKnowledge();
   openSheet($('#sheet-form'));
 }
 
+let thenBrew = false;
+$('[data-then=brew]').addEventListener('click', () => { thenBrew = true; });
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const name = form.name.value.trim();
@@ -2121,6 +2132,9 @@ form.addEventListener('submit', async e => {
   toast(newAreas.length ? `📍 新しい産地「${AREA_BY_ID[newAreas[0]].name}」のスタンプ！地図で見てみましょう` : (editing ? 'なおしました' : '記録しました'));
   openDetail(bean.id);
   checkTitles();
+  // 「保存して、淹れた記録を書く」のときは、そのまま淹れた記録の画面へ
+  if (e.submitter?.dataset.then === 'brew' || thenBrew) openBrewForm(bean.id, null, null);
+  thenBrew = false;
 });
 
 $('#btn-delete').addEventListener('click', async () => {

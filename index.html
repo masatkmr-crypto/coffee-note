@@ -416,11 +416,30 @@ textarea.f-input{min-height:96px;resize:vertical}
 .map-search button{border:0;background:rgba(255,255,255,.2);color:var(--paper);border-radius:999px;min-height:30px;padding:0 10px;font-size:13px}
 .stamp.dim{opacity:.3}
 .stamp.hit{box-shadow:0 0 0 4px rgba(224,162,90,.65),0 1px 3px rgba(0,0,0,.3)}
+
+/* ---- ログインとアカウント ---- */
+.sync-pill{
+  position:absolute;right:10px;top:calc(50% + env(safe-area-inset-top) / 2);transform:translateY(-50%);
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:var(--paper);
+  border-radius:999px;min-height:32px;padding:0 10px;font-size:13px;white-space:nowrap;
+}
+.sync-pill.warn{background:#a8642a;border-color:#a8642a}
+@media (max-width:520px){ .app-header h1{font-size:18px} .app-header h1::before,.app-header h1::after{display:none} .app-header{justify-content:flex-start} }
+.account-who{font-size:17px;word-break:break-all;margin:0 0 4px}
+.account-state{margin:4px 0 0}
+.login-form{text-align:left}
+.login-form .msg{min-height:1.2em;color:var(--danger);font-weight:700}
+.login-form .msg.ok{color:var(--ink)}
+.login-form .show-pw{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px}
+.login-form .show-pw input{width:22px;height:22px}
+.btn.google{background:#fff}
+.or-line{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:14px;margin:12px 0 0}
+.or-line::before,.or-line::after{content:"";flex:1;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 
-<header class="app-header"><h1>わたしのコーヒー豆ノート</h1></header>
+<header class="app-header"><h1>わたしのコーヒー豆ノート</h1><button type="button" class="sync-pill" id="sync-pill" hidden></button></header>
 
 <main>
   <!-- ノート（一覧） -->
@@ -436,6 +455,10 @@ textarea.f-input{min-height:96px;resize:vertical}
       </div>
       <div class="list-count" id="list-count"></div>
       <ul class="bean-list" id="bean-list"></ul>
+      <div class="empty" id="loading-list" hidden>
+        <div class="big">☁️</div>
+        <p>アカウントの記録を読み込んでいます…</p>
+      </div>
       <div class="empty" id="empty-list" hidden>
         <div class="big">☕</div>
         <p>まだ記録がありません。<br>下の「＋ 記録する」から、<br>最初の豆を書いてみましょう。</p>
@@ -468,12 +491,16 @@ textarea.f-input{min-height:96px;resize:vertical}
   <!-- 保存・バックアップ -->
   <section id="view-settings" class="view" aria-label="設定">
     <div class="wrap settings">
-      <div class="notice">
+      <div class="notice" id="storage-notice">
         記録はこのスマホのこのブラウザの中にだけ保存されます。<br>
         機種変更やブラウザのデータ削除の前に、バックアップを書き出してください。<br>
         SafariとChromeでは記録が別々になるので、いつも同じブラウザで開いてください。
       </div>
       <div class="card" style="margin-top:14px">
+        <h2>ログイン</h2>
+        <div id="account-box"></div>
+      </div>
+      <div class="card">
         <h2>使い方のモード</h2>
         <div class="mode-pick" id="mode-pick">
           <button type="button" class="mode-card" data-mode="easy"><b>かんたんモード</b><span>豆の名前、お店、評価、感想など、基本の項目だけ</span></button>
@@ -692,6 +719,7 @@ textarea.f-input{min-height:96px;resize:vertical}
             <label class="btn" for="photo-input">📷 写真をえらぶ</label>
             <button type="button" class="btn danger" id="photo-clear" hidden>写真を外す</button>
             <input type="file" id="photo-input" accept="image/*" hidden>
+            <p class="small muted" id="photo-note" hidden style="margin:0;flex-basis:100%">ログイン中は、写真はこの機器の中だけに保存されます（ほかの機器には出ません）。</p>
           </div>
         </div>
       </fieldset>
@@ -1416,8 +1444,10 @@ function migrateBean(b){
 
 /* ============================================================
   データの保存場所
-  いまはブラウザ（localStorage）。将来 Firebase などにするときは、
-  getAll / putAll / getMeta / putMeta と同じ形のものを作って DataStore.backend を差し替えます。
+  ・ログインしていないとき：このブラウザの中（localStorage）。最初の版から同じ場所。
+  ・ログインしているとき：アカウント（Firebase の Firestore）の users/{ユーザーID}/ の下。
+    電波がないときは、この機器に一時保存して、つながったら自動で送ります。
+  ブラウザの中の記録は、ログインしても消しません（ログアウトすると、また見えます）。
 ============================================================ */
 const LocalBackend = {
   KEY: 'coffeeNote.beans.v1',      // 豆の記録（最初の版から同じ場所）
@@ -1434,56 +1464,101 @@ const LocalBackend = {
   async putMeta(meta){ localStorage.setItem(this.META_KEY, JSON.stringify(meta)); }
 };
 
+// ログイン中の写真は、アカウントには送らず、この機器の中だけに置く（人ごとに分ける）
+const DevicePhotos = {
+  key(uid){ return 'coffeeNote.photos.' + uid; },
+  load(uid){
+    try { const v = JSON.parse(localStorage.getItem(this.key(uid)) || '{}'); return (v && typeof v === 'object') ? v : {}; }
+    catch(e){ return {}; }
+  },
+  // 写真が変わったときだけ書く。いっぱいで書けなければ false
+  put(uid, id, photo){
+    const map = this.load(uid);
+    if ((map[id] || '') === (photo || '')) return true;
+    if (photo) map[id] = photo; else delete map[id];
+    try { localStorage.setItem(this.key(uid), JSON.stringify(map)); return true; }
+    catch(e){ return false; }
+  }
+};
+
 function beanSignature(b){ return [norm(b.name), b.date || '', norm(countryOf(b)), norm(b.shop)].join('|'); }
 function isBean(b){ return !!b && typeof b === 'object' && !Array.isArray(b) && (!!b.id || (typeof b.name === 'string' && !!b.name.trim())); }
+function normalizeMeta(m){
+  m = m || {};
+  return {titles: m.titles || {}, stampsSeen: Array.isArray(m.stampsSeen) ? m.stampsSeen : [],
+    settings: {mode: m.settings?.mode || '', fields: m.settings?.fields || {}}, gear: Array.isArray(m.gear) ? m.gear : []};
+}
+// 2つの記録の集まりを合わせる（同じ記録は二重にしない）。mode 'add' / 'replace'
+function mergeBeans(current, incoming, mode){
+  const next = mode === 'replace' ? [] : current.slice();
+  const changed = [];
+  let added = 0, same = 0;
+  for (const b of incoming){
+    const i = next.findIndex(x => x.id === b.id);
+    if (i >= 0){
+      // 同じ記録：新しい方を残す
+      if ((b.updatedAt || '') > (next[i].updatedAt || '')){ next[i] = b; changed.push(b); }
+      same++; continue;
+    }
+    if (next.some(x => beanSignature(x) === beanSignature(b))){ same++; continue; }
+    next.push(b); changed.push(b); added++;
+  }
+  return {next, changed, added, same};
+}
 
 const DataStore = {
-  backend: LocalBackend,
+  where: 'local',   // 'local'（ブラウザの中） / 'cloud'（アカウント） / 'loading'（アカウントを読み込み中）
   beans: [],
-  meta: {titles: {}, stampsSeen: [], settings: {mode: '', fields: {}}, gear: []},
+  meta: normalizeMeta(),
+  // ブラウザの中の記録を読む（古い形の記録は、ここで自動で新しい形にする）
   async init(){
-    const raw = await this.backend.getAll();
-    const m = await this.backend.getMeta();
-    this.meta = {titles: m.titles || {}, stampsSeen: m.stampsSeen || [],
-      settings: {mode: m.settings?.mode || '', fields: m.settings?.fields || {}}, gear: Array.isArray(m.gear) ? m.gear : []};
+    this.where = 'local';
+    const raw = await LocalBackend.getAll();
+    this.meta = normalizeMeta(await LocalBackend.getMeta());
     this.beans = raw.filter(isBean).map(migrateBean);
     if (raw.some(b => b && b.schema !== SCHEMA)){
-      try { await this.backend.putAll(this.beans); } catch(e){ /* 書けなくても、表示はできる */ }
+      try { await LocalBackend.putAll(this.beans); } catch(e){ /* 書けなくても、表示はできる */ }
     }
   },
   get(id){ return this.beans.find(b => b.id === id); },
   async upsert(bean){
+    if (this.where === 'loading') throw new Error('loading');
     const now = new Date().toISOString();
     const next = this.beans.slice();
     const i = next.findIndex(b => b.id === bean.id);
-    const nb = {...migrateBean(bean), updatedAt: now};
-    if (i >= 0) next[i] = nb;
-    else next.push({...nb, createdAt: bean.createdAt || now});
-    await this.backend.putAll(next);   // 失敗したら例外 → 呼び出し側でお知らせ
+    let nb = {...migrateBean(bean), updatedAt: now};
+    if (i < 0) nb = {...nb, createdAt: bean.createdAt || now};
+    if (i >= 0) next[i] = nb; else next.push(nb);
+    if (this.where === 'cloud') Cloud.saveBeans([nb]);   // 電波がなくても先に進む（つながったら自動で送られる）
+    else await LocalBackend.putAll(next);                 // 失敗したら例外 → 呼び出し側でお知らせ
     this.beans = next;
   },
   async remove(id){
+    if (this.where === 'loading') throw new Error('loading');
     const next = this.beans.filter(b => b.id !== id);
-    await this.backend.putAll(next);
+    if (this.where === 'cloud') Cloud.removeBeans([id]);
+    else await LocalBackend.putAll(next);
     this.beans = next;
   },
-  async saveMeta(){ try { await this.backend.putMeta(this.meta); } catch(e){} },
+  async saveMeta(){
+    if (this.where === 'loading') return;
+    try {
+      if (this.where === 'cloud') Cloud.saveMeta(this.meta);
+      else await LocalBackend.putMeta(this.meta);
+    } catch(e){}
+  },
   // mode: 'add'（今の記録に追加）または 'replace'（置き換える）
   async importMany(list, mode){
+    if (this.where === 'loading') throw new Error('loading');
     const incoming = list.filter(isBean).map(b => migrateBean({...b, id: b.id || newId()}));
-    let next = mode === 'replace' ? [] : this.beans.slice();
-    let added = 0, same = 0;
-    for (const b of incoming){
-      const i = next.findIndex(x => x.id === b.id);
-      if (i >= 0){
-        // 同じ記録：新しい方を残す
-        if ((b.updatedAt || '') > (next[i].updatedAt || '')) next[i] = b;
-        same++; continue;
-      }
-      if (next.some(x => beanSignature(x) === beanSignature(b))){ same++; continue; }
-      next.push(b); added++;
+    const {next, changed, added, same} = mergeBeans(this.beans, incoming, mode);
+    if (this.where === 'cloud'){
+      const keep = new Set(next.map(b => b.id));
+      const gone = mode === 'replace' ? this.beans.filter(b => !keep.has(b.id)).map(b => b.id) : [];
+      Cloud.saveBeans(mode === 'replace' ? next : changed, gone);
+    } else {
+      await LocalBackend.putAll(next);
     }
-    await this.backend.putAll(next);
     this.beans = next;
     return {added, same};
   }
@@ -1742,7 +1817,9 @@ function renderList(){
   const byId = new Map(results.map(r => [r.b.id, r]));
   const arr = sortBeans(results.map(r => r.b), listState.sort);
   renderChips();
-  $('#empty-list').hidden = all.length > 0;
+  const loadingNow = DataStore.where === 'loading';
+  $('#loading-list').hidden = !loadingNow;
+  $('#empty-list').hidden = all.length > 0 || loadingNow;
   $('#empty-filter').hidden = !(all.length > 0 && arr.length === 0);
   $('#list-count').textContent = !all.length ? '' : isFiltering() ? `当てはまる豆 ${arr.length}件 ／ 全部で${all.length}件` : `全部で${all.length}件`;
 
@@ -2823,11 +2900,466 @@ $('#modal').addEventListener('click', async e => {
 function renderSettings(){
   $$('#mode-pick [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === appSettings().mode));
   renderGear();
+  renderAccount();
   const n = DataStore.beans.length;
-  const bytes = ((localStorage.getItem(LocalBackend.KEY) || '').length + (localStorage.getItem(LocalBackend.META_KEY) || '').length) * 2;
   const photos = DataStore.beans.filter(b => b.photo).length;
-  $('#storage-info').innerHTML = `記録 <b>${n}</b>件（写真つき ${photos}件）<br>
+  if (DataStore.where === 'cloud'){
+    const pbytes = (localStorage.getItem(DevicePhotos.key(Account.user.uid)) || '').length * 2;
+    $('#storage-info').innerHTML = `アカウントの記録 <b>${n}</b>件（写真つき ${photos}件）<br>
+      <span class="small muted">写真がこの機器で使っている容量：約${(pbytes/1024/1024).toFixed(1)}MB（ブラウザの上限はだいたい5MBです）</span>`;
+    return;
+  }
+  const bytes = ((localStorage.getItem(LocalBackend.KEY) || '').length + (localStorage.getItem(LocalBackend.META_KEY) || '').length) * 2;
+  $('#storage-info').innerHTML = `${DataStore.where === 'loading' ? '読み込んでいます…' : `このブラウザの記録 <b>${n}</b>件（写真つき ${photos}件）`}<br>
     <span class="small muted">使っている容量：約${(bytes/1024/1024).toFixed(1)}MB（ブラウザの上限はだいたい5MBです）</span>`;
+}
+
+/* ============================================================
+  ログインとアカウント（Firebase）
+  ・ログインの仕組みは、ログインするとき（またはログイン中に開いたとき）だけ読み込みます。
+    ログインしない人は、今まで通りブラウザの中だけで使えます。
+  ・記録は users/{ユーザーID}/beans/{記録のID}、設定などは users/{ユーザーID}/meta/main に保存。
+    Firebase の「ルール」で、本人しか読み書きできないようにしています。
+============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyDebcVCPOpaTEiXTULCVPj2BtapAWXMnkM",
+  authDomain: "coffee-mame-note.firebaseapp.com",
+  projectId: "coffee-mame-note",
+  storageBucket: "coffee-mame-note.firebasestorage.app",
+  messagingSenderId: "290022009202",
+  appId: "1:290022009202:web:a9f7d72a107ed7536e95eb"
+};
+const FB_BASE = 'https://www.gstatic.com/firebasejs/13.5.1/';
+const PUBLIC_URL = 'https://masatkmr-crypto.github.io/coffee-note/';
+const ACCOUNT_KEY = 'coffeeNote.account.v1';   // 前回ログインしていたか（次に開いたとき、すぐアカウントの記録を出すため）
+const MOVED_KEY = 'coffeeNote.moved.v1';       // この機器で「引っ越し」を聞いたか（アカウントごと）
+
+function readJSON(key, fallback){ try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; } catch(e){ return fallback; } }
+function writeJSON(key, v){ try { localStorage.setItem(key, JSON.stringify(v)); } catch(e){} }
+
+const Cloud = {
+  A: null, U: null, F: null,   // Firebase の部品（アプリ・ログイン・データベース）
+  app: null, auth: null, db: null,
+  loading: null,
+  unsubs: [],
+  async load(){
+    if (this.auth) return;
+    if (location.protocol === 'file:') throw {code: 'coffee/file'};
+    if (!this.loading){
+      const timeout = new Promise((_, ng) => setTimeout(() => ng({code: 'coffee/load-timeout'}), 20000));
+      this.loading = Promise.race([
+        Promise.all([import(FB_BASE + 'firebase-app.js'), import(FB_BASE + 'firebase-auth.js'), import(FB_BASE + 'firebase-firestore.js')]),
+        timeout
+      ]).then(([A, U, F]) => {
+        this.A = A; this.U = U; this.F = F;
+        this.app = A.initializeApp(firebaseConfig);
+        this.auth = U.getAuth(this.app);
+        this.auth.languageCode = 'ja';
+        try {
+          // 電波がないときも使えるように、この機器にも控えを持つ
+          this.db = F.initializeFirestore(this.app, {
+            localCache: F.persistentLocalCache({tabManager: F.persistentMultipleTabManager()}),
+            ignoreUndefinedProperties: true
+          });
+        } catch(e){ this.db = F.getFirestore(this.app); }
+        U.onAuthStateChanged(this.auth, user => Account.onUser(user));
+      }).catch(err => { this.loading = null; throw err; });
+    }
+    await this.loading;
+  },
+  uid(){ return Account.user?.uid; },
+  beanRef(id){ return this.F.doc(this.db, 'users', this.uid(), 'beans', id); },
+  metaRef(){ return this.F.doc(this.db, 'users', this.uid(), 'meta', 'main'); },
+  listen(){
+    this.stop();
+    const F = this.F;
+    this.unsubs.push(F.onSnapshot(F.collection(this.db, 'users', this.uid(), 'beans'), {includeMetadataChanges: true},
+      snap => Account.onBeans(snap), err => Account.onListenError(err)));
+    this.unsubs.push(F.onSnapshot(this.metaRef(), {includeMetadataChanges: true},
+      snap => Account.onMeta(snap), err => Account.onListenError(err)));
+  },
+  stop(){ this.unsubs.forEach(u => { try { u(); } catch(e){} }); this.unsubs = []; },
+  // 写真は機器に置いて、記録だけをアカウントへ。終わるのは待たない（電波がなくても先に進める）
+  cloudCopy(b){ const c = {...b}; delete c.photo; return c; },
+  keepPhoto(b){
+    if (!DevicePhotos.put(this.uid(), b.id, b.photo || '')) toast('写真はこの機器に保存できませんでした（記録は保存しました）');
+  },
+  saveBeans(list, removeIds = []){
+    const F = this.F;
+    list.forEach(b => this.keepPhoto(b));
+    const ops = [...list.map(b => ['set', b]), ...removeIds.map(id => ['del', id])];
+    for (let i = 0; i < ops.length; i += 400){
+      const batch = F.writeBatch(this.db);
+      ops.slice(i, i + 400).forEach(([op, x]) => op === 'set' ? batch.set(this.beanRef(x.id), this.cloudCopy(x)) : batch.delete(this.beanRef(x)));
+      batch.commit().catch(err => Account.onWriteError(err));
+    }
+  },
+  removeBeans(ids){
+    ids.forEach(id => DevicePhotos.put(this.uid(), id, ''));
+    this.saveBeans([], ids);
+  },
+  saveMeta(meta){
+    this.F.setDoc(this.metaRef(), JSON.parse(JSON.stringify(meta))).catch(err => Account.onWriteError(err));
+  }
+};
+
+const Account = {
+  user: null,
+  state: 'off',          // off / booting / on / failed
+  gotBeans: false, gotMeta: false, serverBeans: false, serverMeta: false,
+  pendingBeans: false, pendingMeta: false,
+  shown: false, moveChecked: false, metaJSON: '',
+  hint(){ return readJSON(ACCOUNT_KEY, null); },
+
+  // 開いたとき：前回ログインしていたら、アカウントの記録を読み込む
+  async boot(){
+    const redirecting = sessionStorage.getItem('coffeeNote.redirect');
+    if (!this.hint() && !redirecting) return false;
+    this.state = 'booting';
+    if (this.hint()){ DataStore.where = 'loading'; DataStore.beans = []; }
+    renderAccount();
+    try {
+      await Cloud.load();
+      if (redirecting){
+        sessionStorage.removeItem('coffeeNote.redirect');
+        try { await Cloud.U.getRedirectResult(Cloud.auth); } catch(err){ toast(authMessage(err)); }
+      }
+    } catch(err){
+      this.state = 'failed';
+      if (DataStore.where === 'loading'){
+        await DataStore.init();
+        showData();
+        toast('ログインの仕組みを読み込めませんでした。いまはこのブラウザの中の記録を表示しています');
+      }
+      renderAccount();
+    }
+    return true;
+  },
+
+  async onUser(user){
+    if (user){
+      if (this.user && this.user.uid === user.uid) { this.user = user; renderAccount(); return; }
+      this.user = user;
+      this.state = 'on';
+      writeJSON(ACCOUNT_KEY, {uid: user.uid});
+      Object.assign(this, {gotBeans: false, gotMeta: false, serverBeans: false, serverMeta: false,
+        pendingBeans: false, pendingMeta: false, shown: false, moveChecked: false, metaJSON: ''});
+      // ブラウザの中の設定（モードなど）を、アカウントに設定がないときの最初の値にする
+      this.localMeta = normalizeMeta(await LocalBackend.getMeta());
+      DataStore.where = 'loading'; DataStore.beans = [];
+      closeSheetsForSwitch();
+      renderList(); renderAccount(); updatePill();
+      Cloud.listen();
+    } else {
+      const wasIn = !!this.user || DataStore.where === 'loading';
+      const expired = !this.user && DataStore.where === 'loading';   // 前回ログインしていたのに、ログインが切れていた
+      Cloud.stop();
+      this.user = null; this.state = 'off';
+      localStorage.removeItem(ACCOUNT_KEY);
+      if (wasIn){
+        closeSheetsForSwitch();
+        await DataStore.init();
+        showData();
+        if (expired) toast('ログインが切れていました。いまはこのブラウザの中の記録を表示しています');
+      }
+      renderAccount(); updatePill();
+    }
+  },
+
+  onBeans(snap){
+    this.pendingBeans = snap.metadata.hasPendingWrites;
+    if (!snap.metadata.fromCache) this.serverBeans = true;
+    if (!this.gotBeans || snap.docChanges().length){
+      const photos = DevicePhotos.load(this.user.uid);
+      DataStore.beans = snap.docs.map(d => {
+        const b = migrateBean({...d.data(), id: d.id});
+        if (photos[b.id]) b.photo = photos[b.id];
+        return b;
+      });
+      this.gotBeans = true;
+      if (this.shown) refreshAll();
+    }
+    this.afterSnapshot();
+  },
+  onMeta(snap){
+    this.pendingMeta = snap.metadata.hasPendingWrites;
+    if (!snap.metadata.fromCache) this.serverMeta = true;
+    // アカウントにまだ設定がなければ、ブラウザの中のモード・項目の設定を最初の値にする
+    const m = snap.exists() ? normalizeMeta(snap.data())
+      : normalizeMeta({settings: (this.localMeta || normalizeMeta()).settings});
+    const json = JSON.stringify(m);
+    if (json !== this.metaJSON){
+      const firstTime = !this.gotMeta;
+      this.metaJSON = json;
+      DataStore.meta = m;
+      gearVersion++;
+      this.gotMeta = true;
+      if (this.shown && !firstTime) afterSettingsChange();
+    }
+    this.afterSnapshot();
+  },
+  afterSnapshot(){
+    if (this.gotBeans && this.gotMeta && !this.shown){
+      this.shown = true;
+      DataStore.where = 'cloud';
+      showData();
+    }
+    if (this.shown && this.serverBeans && this.serverMeta && !this.moveChecked){
+      this.moveChecked = true;
+      offerMove(true);
+    }
+    updatePill();
+    if (currentView === 'settings') renderAccount();
+  },
+  onListenError(err){
+    console.warn(err);
+    toast('アカウントの記録を読めませんでした。ログインし直してみてください');
+  },
+  onWriteError(err){
+    console.warn(err);
+    toast('アカウントに保存できませんでした。ログインし直してみてください');
+  },
+  pending(){ return this.pendingBeans || this.pendingMeta; }
+};
+
+// 表示する記録が切り替わったときに、画面をすべて作り直す
+function showData(){
+  applyVisibility();
+  buildSortOptions();
+  renderGear();
+  refreshAll();
+  renderSettings();
+  if (!appSettings().mode) askMode(() => checkTitles());
+  else checkTitles();
+}
+function closeSheetsForSwitch(){
+  ['#sheet-form', '#sheet-detail', '#sheet-brew', '#sheet-filter', '#sheet-fields'].forEach(sel => { const el = $(sel); if (el && !el.hidden) closeSheet(el); });
+}
+
+// 右上の小さな表示：アカウントに届いたかどうか
+function updatePill(){
+  const pill = $('#sync-pill');
+  if (Account.state !== 'on' && DataStore.where !== 'loading'){ pill.hidden = true; return; }
+  pill.hidden = false;
+  let text = '☁️ 保存済み', warn = false;
+  if (DataStore.where === 'loading') text = '☁️ 読み込み中';
+  else if (Account.pending()){ text = navigator.onLine ? '📤 送っています' : '📴 電波なし'; warn = !navigator.onLine; }
+  else if (!navigator.onLine){ text = '📴 電波なし'; warn = true; }
+  pill.textContent = text;
+  pill.classList.toggle('warn', warn);
+}
+window.addEventListener('online', updatePill);
+window.addEventListener('offline', updatePill);
+$('#sync-pill').addEventListener('click', () => {
+  showView('settings');
+  if (!navigator.onLine || Account.pending()) toast(navigator.onLine ? 'アカウントに送っています。少しお待ちください' : '電波がないので、この機器に一時保存しています。つながったら自動で送ります');
+});
+
+function authMessage(err){
+  const code = err?.code || '';
+  const map = {
+    'coffee/file': `ログインは、公開しているアドレス（${PUBLIC_URL}）で開いたときに使えます。`,
+    'coffee/load-timeout': 'ログインの仕組みを読み込めませんでした。電波のあるところで、もう一度ためしてください。',
+    'auth/invalid-credential': 'メールアドレスか、パスワードがちがいます。',
+    'auth/wrong-password': 'メールアドレスか、パスワードがちがいます。',
+    'auth/user-not-found': 'メールアドレスか、パスワードがちがいます。',
+    'auth/invalid-login-credentials': 'メールアドレスか、パスワードがちがいます。',
+    'auth/invalid-email': 'メールアドレスの形がちがうようです。',
+    'auth/missing-email': 'メールアドレスを入れてください。',
+    'auth/missing-password': 'パスワードを入れてください。',
+    'auth/email-already-in-use': 'このメールアドレスは、もう登録されています。「ログイン」を押してください。',
+    'auth/weak-password': 'パスワードは6文字以上にしてください。',
+    'auth/too-many-requests': '何度か続けてまちがえたので、少し時間をおいてからためしてください。',
+    'auth/network-request-failed': '電波がないようです。つながるところで、もう一度ためしてください。',
+    'auth/user-disabled': 'このアカウントは使えなくなっています。',
+    'auth/unauthorized-domain': `このアドレスからはログインできません。${PUBLIC_URL} で開いてください。`,
+    'auth/operation-not-supported-in-this-environment': `ログインは、公開しているアドレス（${PUBLIC_URL}）で開いたときに使えます。`,
+    'auth/account-exists-with-different-credential': 'このメールアドレスは、別のログイン方法で登録されています。'
+  };
+  return map[code] || 'うまくいきませんでした。少し時間をおいて、もう一度ためしてください。';
+}
+
+async function loginGoogle(){
+  try {
+    await Cloud.load();
+    const provider = new Cloud.U.GoogleAuthProvider();
+    provider.setCustomParameters({prompt: 'select_account'});
+    try {
+      await Cloud.U.signInWithPopup(Cloud.auth, provider);
+    } catch(err){
+      if (err.code === 'auth/popup-blocked'){
+        sessionStorage.setItem('coffeeNote.redirect', '1');
+        await Cloud.U.signInWithRedirect(Cloud.auth, provider);
+        return;
+      }
+      throw err;
+    }
+    toast('ログインしました');
+  } catch(err){
+    if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/user-cancelled'].includes(err?.code)) return;
+    toast(authMessage(err));
+  }
+}
+
+function openEmailLogin(){
+  openModal(`<h2>メールアドレスでログイン</h2>
+    <form class="login-form" id="login-form" novalidate>
+      <label class="f">メールアドレス<input class="f-input" type="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <label class="f">パスワード<span class="hint">6文字以上</span><input class="f-input" type="password" name="pw" autocomplete="current-password" required></label>
+      <label class="show-pw"><input type="checkbox" id="show-pw">パスワードを表示する</label>
+      <p class="msg" id="login-msg" role="alert"></p>
+      <button type="submit" class="btn primary block">ログイン</button>
+      <div class="or-line">はじめての方</div>
+      <button type="button" class="btn block" data-login="signup">この内容で新しく登録する</button>
+      <div class="or-line">パスワードを忘れたとき</div>
+      <button type="button" class="btn block" data-login="reset">再設定のメールを送る</button>
+      <button type="button" class="btn block" data-modal="close">やめる</button>
+    </form>`);
+  const form = $('#login-form');
+  const msg = (t, ok) => { const m = $('#login-msg'); m.textContent = t; m.classList.toggle('ok', !!ok); };
+  $('#show-pw').addEventListener('change', e => { form.pw.type = e.target.checked ? 'text' : 'password'; });
+  const run = async (what) => {
+    const email = form.email.value.trim(), pw = form.pw.value;
+    if (!email) return msg('メールアドレスを入れてください。');
+    if (what !== 'reset' && !pw) return msg('パスワードを入れてください。');
+    if (what === 'signup' && pw.length < 6) return msg('パスワードは6文字以上にしてください。');
+    const buttons = $$('#login-form button'); buttons.forEach(b => b.disabled = true);
+    msg(what === 'reset' ? '送っています…' : 'ログインしています…', true);
+    try {
+      await Cloud.load();
+      if (what === 'login') await Cloud.U.signInWithEmailAndPassword(Cloud.auth, email, pw);
+      if (what === 'signup') await Cloud.U.createUserWithEmailAndPassword(Cloud.auth, email, pw);
+      if (what === 'reset'){
+        await Cloud.U.sendPasswordResetEmail(Cloud.auth, email);
+        msg('再設定のメールを送りました。メールの中のリンクから、新しいパスワードを決めてください。届かないときは、迷惑メールのところも見てください。', true);
+        buttons.forEach(b => b.disabled = false);
+        return;
+      }
+      closeModal();
+      toast(what === 'signup' ? '登録して、ログインしました' : 'ログインしました');
+    } catch(err){
+      msg(authMessage(err));
+      buttons.forEach(b => b.disabled = false);
+    }
+  };
+  form.addEventListener('submit', e => { e.preventDefault(); run('login'); });
+  form.addEventListener('click', e => { const b = e.target.closest('[data-login]'); if (b) run(b.dataset.login); });
+  form.email.focus();
+}
+
+async function logout(){
+  const doIt = async () => {
+    closeModal();
+    try { await Cloud.U.signOut(Cloud.auth); toast('ログアウトしました。このブラウザの中の記録を表示しています'); }
+    catch(err){ toast(authMessage(err)); }
+  };
+  if (Account.pending()){
+    openModal(`<h2>まだ送っていない記録があります</h2>
+      <p>電波がないため、アカウントに送れていない記録があります。いまログアウトすると、その分が届かないことがあります。</p>
+      <p class="small muted">電波のあるところで「☁️ 保存済み」になってから、ログアウトしてください。</p>
+      <button type="button" class="btn primary block" data-modal="close">ログアウトしない</button>
+      <button type="button" class="btn danger block" id="logout-anyway">それでもログアウトする</button>`);
+    $('#logout-anyway').addEventListener('click', doIt);
+    return;
+  }
+  openModal(`<h2>ログアウトしますか？</h2>
+    <p>アカウントの記録は消えません。もう一度ログインすれば、また見られます。</p>
+    <p class="small muted">ログアウトしたあとは、このブラウザの中の記録（ログインする前の記録）が表示されます。</p>
+    <button type="button" class="btn primary block" id="logout-yes">ログアウトする</button>
+    <button type="button" class="btn block" data-modal="close">やめる</button>`);
+  $('#logout-yes').addEventListener('click', doIt);
+}
+
+// ブラウザの中の記録を、アカウントへ引っ越す（ブラウザの中の記録は消さない）
+async function offerMove(auto){
+  if (Account.state !== 'on' || DataStore.where !== 'cloud') return;
+  const uid = Account.user.uid;
+  const moved = readJSON(MOVED_KEY, {});
+  if (auto && moved[uid]) return;
+  const local = (await LocalBackend.getAll()).filter(isBean).map(migrateBean);
+  const localMeta = normalizeMeta(await LocalBackend.getMeta());
+  const plan = mergeBeans(DataStore.beans, local, 'add');
+  const newGear = localMeta.gear.filter(g => !DataStore.meta.gear.some(x => x.id === g.id || (x.kind === g.kind && x.name === g.name)));
+  if (!plan.changed.length && !newGear.length){
+    moved[uid] = 'done'; writeJSON(MOVED_KEY, moved);
+    if (!auto) toast(local.length ? 'このブラウザの記録は、もう全部アカウントに入っています' : 'このブラウザの中には、記録がありません');
+    return;
+  }
+  // 称号のお祝いなどの小窓が出ていたら、引っ越しの確認を先に出す
+  openModal(`<h2>このブラウザの記録を、アカウントに引っ越しますか？</h2>
+    <p>このブラウザの中の記録：<b>${local.length}</b>件<br>アカウントにある記録：<b>${DataStore.beans.length}</b>件</p>
+    <p>アカウントに新しく入る記録：<b>${plan.added}</b>件${plan.changed.length > plan.added ? `（新しくなおした記録 ${plan.changed.length - plan.added}件も入れかえ）` : ''}${newGear.length ? `<br>マイ器具：${newGear.length}件` : ''}</p>
+    <p class="small muted">引っ越すと、パソコンでもスマホでも見られるようになります。同じ記録は二重になりません。<br>このブラウザの中の記録は、消さずにそのまま残します。</p>
+    <button type="button" class="btn primary block" id="move-yes">引っ越す</button>
+    <button type="button" class="btn block" id="move-no">今はしない</button>
+    <p class="small muted">あとからでも「設定」の「このブラウザの記録をアカウントに移す」でできます。</p>`);
+  $('#move-no').addEventListener('click', () => { moved[uid] = 'later'; writeJSON(MOVED_KEY, moved); closeModal(); });
+  $('#move-yes').addEventListener('click', () => {
+    closeModal();
+    if (Account.state !== 'on' || Account.user.uid !== uid) return;
+    // その間にほかの機器から増えた分も考えて、もう一度合わせ直す
+    const again = mergeBeans(DataStore.beans, local, 'add');
+    Cloud.saveBeans(again.changed);
+    DataStore.beans = again.next;
+    // 写真は、この機器の中に控える
+    local.forEach(b => { if (b.photo){ const c = DataStore.get(b.id) || DataStore.beans.find(x => beanSignature(x) === beanSignature(b)); if (c && !c.photo){ c.photo = b.photo; DevicePhotos.put(uid, c.id, b.photo); } } });
+    // 称号・スタンプ・マイ器具・モードも合わせる
+    const m = DataStore.meta;
+    Object.entries(localMeta.titles).forEach(([k, v]) => { if (!m.titles[k] || v < m.titles[k]) m.titles[k] = v; });
+    m.stampsSeen = [...new Set([...m.stampsSeen, ...localMeta.stampsSeen])];
+    localMeta.gear.forEach(g => { if (!m.gear.some(x => x.id === g.id || (x.kind === g.kind && x.name === g.name))) m.gear.push(g); });
+    if (!m.settings.mode && localMeta.settings.mode) m.settings = {...localMeta.settings};
+    DataStore.saveMeta();
+    gearVersion++;
+    moved[uid] = 'done'; writeJSON(MOVED_KEY, moved);
+    showData();
+    toast(`${again.added}件の記録をアカウントに引っ越しました`);
+  });
+}
+
+function renderAccount(){
+  const box = $('#account-box'); if (!box) return;
+  $('#photo-note').hidden = DataStore.where !== 'cloud';
+  const notice = $('#storage-notice');
+  if (Account.state === 'on'){
+    notice.innerHTML = `記録はアカウントに保存されています。同じアカウントでログインすれば、パソコンでもスマホでも同じ記録が見られます。<br>
+      電波がないときはこの機器に一時保存して、つながったら自動で送ります。<br>
+      写真はこの機器の中だけに保存されます。`;
+  } else {
+    notice.innerHTML = `記録はこのスマホのこのブラウザの中にだけ保存されます。<br>
+        機種変更やブラウザのデータ削除の前に、バックアップを書き出してください。<br>
+        SafariとChromeでは記録が別々になるので、いつも同じブラウザで開いてください。`;
+  }
+  if (location.protocol === 'file:'){
+    box.innerHTML = `<p class="small">ログインは、公開しているアドレスで開いたときに使えます。<br><a href="${PUBLIC_URL}">${PUBLIC_URL}</a></p>`;
+    return;
+  }
+  if (Account.state === 'on'){
+    const u = Account.user;
+    const how = u.providerData?.some(p => p.providerId === 'google.com') ? 'Google' : 'メールアドレス';
+    const status = DataStore.where === 'loading' ? '読み込んでいます…'
+      : Account.pending() ? (navigator.onLine ? 'アカウントに送っています…' : '電波がないので、この機器に一時保存しています。つながったら自動で送ります。')
+      : 'すべてアカウントに保存しました。';
+    box.innerHTML = `<p class="account-who">ログイン中：<b>${esc(u.email || u.displayName || '')}</b></p>
+      <p class="small muted" style="margin:0">（${how}でログイン）</p>
+      <p class="account-state small">☁️ ${status}</p>
+      <button type="button" class="btn block" id="btn-move">⇪ このブラウザの記録をアカウントに移す</button>
+      <p class="small muted">ログインする前に、このブラウザの中に書いた記録を、アカウントに入れます。同じ記録は二重になりません。</p>
+      <button type="button" class="btn block" id="btn-logout">ログアウト</button>`;
+    $('#btn-move').addEventListener('click', () => offerMove(false));
+    $('#btn-logout').addEventListener('click', logout);
+    return;
+  }
+  if (Account.state === 'booting'){
+    box.innerHTML = `<p class="small">ログインの準備をしています…</p>`;
+    return;
+  }
+  box.innerHTML = `<p class="small" style="margin-top:0">ログインすると、記録がアカウントに保存され、パソコンでもスマホでも同じ記録が見られます。<br>ログインしなくても、今まで通りこのブラウザの中で使えます。</p>
+    ${Account.state === 'failed' ? `<p class="small" style="color:var(--danger)">ログインの仕組みを読み込めませんでした。電波のあるところで、もう一度ためしてください。</p>` : ''}
+    <button type="button" class="btn google block" id="btn-google">Googleでログイン</button>
+    <button type="button" class="btn block" id="btn-email">✉ メールアドレスでログイン・登録</button>`;
+  $('#btn-google').addEventListener('click', loginGoogle);
+  $('#btn-email').addEventListener('click', openEmailLogin);
 }
 
 /* ============================================================
@@ -2842,6 +3374,12 @@ function refreshAll(){
   buildFormParts();
   buildBrewParts();
   await DataStore.init();
+  renderAccount();
+  // 前回ログインしていたら、アカウントの記録を読み込む（終わると画面が切り替わる）
+  const usingAccount = !!Account.hint();
+  if (usingAccount){ DataStore.where = 'loading'; DataStore.beans = []; updatePill(); }
+  Account.boot();
+  if (usingAccount){ applyVisibility(); buildSortOptions(); refreshAll(); return; }
   applyVisibility();
   buildSortOptions();
   refreshAll();

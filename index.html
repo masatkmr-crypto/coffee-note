@@ -334,6 +334,86 @@ textarea.f-input{min-height:96px;resize:vertical}
 @keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 .celebrate .got-name{font-size:22px;font-weight:700;color:var(--accent);margin:4px 0}
 .notice{background:#fff7e6;border:1.5px solid #e2c48f;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.7}
+
+/* ---- 項目の表示・非表示 ---- */
+.fhide{display:none !important}
+
+/* ---- 絞り込みのラベル ---- */
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchips:empty{display:none}
+.fchip{
+  display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:var(--paper);
+  border:0;border-radius:999px;padding:4px 6px 4px 12px;font-size:15px;min-height:36px;
+}
+.fchip b{display:inline-flex;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);align-items:center;justify-content:center;font-size:15px}
+#btn-filter.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.match-brews{margin-top:6px;border-top:1px dotted var(--line);padding-top:4px}
+.match-brew{font-size:14px;color:var(--ink2);line-height:1.5;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.match-brew::before{content:"↳";color:var(--accent)}
+.filter-row{margin-bottom:6px}
+.filter-row .f{margin-top:10px}
+.rate-min{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.rate-min button{min-height:46px;border:1.5px solid var(--line);background:#fff;border-radius:8px;font-size:15px}
+.rate-min button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+
+/* ---- 淹れ方のラベル・豆マーク ---- */
+.mtag{display:inline-block;color:#fff;border-radius:6px;padding:0 8px;font-size:13px;font-weight:700;line-height:1.7;white-space:nowrap}
+.bm{width:13px;height:18px;vertical-align:-3px}
+.bm ellipse{fill:#e3d8c5}
+.bm.on ellipse{fill:#6b3e1f}
+.bm path{stroke:#fffaf1;fill:none;stroke-width:1.8}
+.bm.on path{stroke:#e9c9a0}
+.rate-num{font-weight:700;color:#6b3e1f;font-size:15px;margin-left:4px}
+.method-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.method-pick button{min-height:46px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:0 12px;font-size:16px}
+.method-pick button.on{color:#fff;font-weight:700}
+.bean-rate{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.bean-rate button{min-height:58px;border:1.5px solid var(--line);background:#fff;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;padding:2px}
+.bean-rate button .bm{width:18px;height:25px}
+.bean-rate button.on{border-color:#6b3e1f;background:#f6e8d6}
+.time-row{display:flex;align-items:center;gap:8px}
+.time-row .f-input{width:6em;display:inline-block}
+
+/* ---- 淹れた記録の一覧 ---- */
+.brew{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;cursor:pointer}
+.brew.best{border:2px solid var(--gold)}
+.brew-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.best-badge{background:var(--gold);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:0 8px}
+.brew-note{white-space:pre-wrap;margin-top:4px;font-size:16px}
+.brew-pro{font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.6}
+.brew-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+
+/* ---- 設定 ---- */
+.mode-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.mode-card{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:110px}
+.mode-card b{font-size:18px}
+.mode-card span{font-size:14px;color:var(--ink2);line-height:1.5}
+.mode-card.on{border-color:var(--ink);background:#f3e6d2;box-shadow:inset 0 0 0 1px var(--ink)}
+.gear-row{display:flex;align-items:center;gap:8px;border-bottom:1px dotted var(--line);padding:8px 0}
+.gear-row .gname{flex:1;min-width:0;word-break:break-word}
+.gear-row .gkind{font-size:13px;background:var(--paper2);border-radius:999px;padding:0 8px;margin-right:4px}
+.gear-row button{min-height:40px;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:0 10px;font-size:14px}
+.field-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:14px}
+.field-group h3{margin:8px 0 4px;font-size:18px}
+.field-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dotted var(--line);font-size:17px}
+.field-row:last-child{border-bottom:0}
+.field-row small{color:var(--ink2);font-size:13px;display:block}
+.switch{position:relative;width:58px;height:34px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
+.switch span{position:absolute;inset:0;border-radius:999px;background:#cdbfa8;transition:background .2s}
+.switch span::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch input:checked + span{background:var(--ink)}
+.switch input:checked + span::after{transform:translateX(24px)}
+.switch input:focus-visible + span{outline:3px solid var(--gold)}
+
+/* ---- 地図の検索表示 ---- */
+.map-search{
+  position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:450;width:max-content;max-width:calc(100% - 70px);
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 6px 4px 14px;font-size:14px;display:flex;align-items:center;gap:6px;
+}
+.map-search button{border:0;background:rgba(255,255,255,.2);color:var(--paper);border-radius:999px;min-height:30px;padding:0 10px;font-size:13px}
+.stamp.dim{opacity:.3}
+.stamp.hit{box-shadow:0 0 0 4px rgba(224,162,90,.65),0 1px 3px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -345,27 +425,12 @@ textarea.f-input{min-height:96px;resize:vertical}
   <section id="view-list" class="view active" aria-label="ノート">
     <div class="wrap">
       <div class="toolbar">
-        <input type="search" id="q" placeholder="🔍 銘柄・お店・メモで探す" aria-label="さがす">
+        <input type="search" id="q" placeholder="🔍 さがす（例：ゲイシャ パナマ）" aria-label="さがす" enterkeyhint="search">
         <div class="row2">
-          <select id="f-country" aria-label="国でしぼる"><option value="">すべての国</option></select>
-          <select id="f-roast" aria-label="焙煎度でしぼる"><option value="">すべての焙煎度</option></select>
+          <button type="button" id="btn-filter" class="chip">⚙ 絞り込み</button>
+          <select id="sort" aria-label="ならべかえ"></select>
         </div>
-        <div class="row2">
-          <button type="button" id="f-fav" class="chip" aria-pressed="false">★ お気に入りだけ</button>
-          <select id="sort" aria-label="ならべかえ">
-            <option value="date-desc">購入日が新しい順</option>
-            <option value="date-asc">購入日が古い順</option>
-            <option value="score-desc">評価が高い順</option>
-            <option value="aroma-desc">香りが強い順</option>
-            <option value="acidity-desc">酸味が強い順</option>
-            <option value="bitterness-desc">苦味が強い順</option>
-            <option value="sweetness-desc">甘みが強い順</option>
-            <option value="body-desc">コクが強い順</option>
-            <option value="roast-asc">浅煎りから順に</option>
-            <option value="roast-desc">深煎りから順に</option>
-            <option value="price-asc">100gあたりが安い順</option>
-          </select>
-        </div>
+        <div class="fchips" id="fchips"></div>
       </div>
       <div class="list-count" id="list-count"></div>
       <ul class="bean-list" id="bean-list"></ul>
@@ -384,6 +449,7 @@ textarea.f-input{min-height:96px;resize:vertical}
     <div class="map-stats">
       <span>集めた産地<b id="stat-areas">0</b>/<span id="stat-areas-all">0</span></span><span>達成した国<b id="stat-countries">0</b>か国</span>
     </div>
+    <div class="map-search" id="map-search" hidden></div>
     <div id="map"></div>
     <details class="map-legend"><summary>色の見かた</summary><div id="map-legend"></div></details>
   </section>
@@ -398,7 +464,7 @@ textarea.f-input{min-height:96px;resize:vertical}
   </section>
 
   <!-- 保存・バックアップ -->
-  <section id="view-settings" class="view" aria-label="保存">
+  <section id="view-settings" class="view" aria-label="設定">
     <div class="wrap settings">
       <div class="notice">
         記録はこのスマホのこのブラウザの中にだけ保存されます。<br>
@@ -406,6 +472,21 @@ textarea.f-input{min-height:96px;resize:vertical}
         SafariとChromeでは記録が別々になるので、いつも同じブラウザで開いてください。
       </div>
       <div class="card" style="margin-top:14px">
+        <h2>使い方のモード</h2>
+        <div class="mode-pick" id="mode-pick">
+          <button type="button" class="mode-card" data-mode="easy"><b>かんたんモード</b><span>豆の名前、お店、評価、感想など、基本の項目だけ</span></button>
+          <button type="button" class="mode-card" data-mode="pro"><b>こだわりモード</b><span>ミルの目盛り、湯温、抽出時間などの細かい項目も</span></button>
+        </div>
+        <button type="button" class="btn block" id="btn-fields">☑ 表示する項目を選ぶ</button>
+        <p class="small muted">モードを切り替えたり項目を隠したりしても、入力した内容は消えません。表示を戻せば、また見えます。</p>
+      </div>
+      <div class="card">
+        <h2>マイ器具</h2>
+        <p class="small muted" style="margin-top:0">一度登録すると、淹れた記録で選ぶだけで入力できます。</p>
+        <div id="gear-list"></div>
+        <button type="button" class="btn block" id="btn-gear-add">＋ 器具を登録する</button>
+      </div>
+      <div class="card">
         <h2>バックアップ</h2>
         <button type="button" class="btn primary block" id="btn-export">⬇ バックアップを書き出す</button>
         <p class="small muted">全部の記録を1つのファイルにして保存します。iPhoneでは、出てきた画面で「"ファイル"に保存」を選んでください。</p>
@@ -431,7 +512,7 @@ textarea.f-input{min-height:96px;resize:vertical}
   <button type="button" data-view="map"><span class="ic">🗺️</span>地図</button>
   <button type="button" id="nav-add" class="add"><span class="ic">＋</span>記録する</button>
   <button type="button" data-view="titles"><span class="ic">🏅</span>称号</button>
-  <button type="button" data-view="settings"><span class="ic">💾</span>保存</button>
+  <button type="button" data-view="settings"><span class="ic">⚙️</span>設定</button>
 </nav>
 
 <!-- 詳細 -->
@@ -444,6 +525,118 @@ textarea.f-input{min-height:96px;resize:vertical}
   <div class="sheet-body" id="detail-body"></div>
 </div>
 
+<!-- 淹れた記録 -->
+<div class="sheet" id="sheet-brew" hidden role="dialog" aria-modal="true">
+  <div class="sheet-head">
+    <button type="button" data-close>やめる</button>
+    <h2 id="brew-title">淹れた記録</h2>
+    <button type="submit" form="brew-form">保存</button>
+  </div>
+  <div class="sheet-body">
+    <p class="small muted" id="brew-bean" style="margin:0 0 8px"></p>
+    <form id="brew-form" autocomplete="off">
+      <fieldset data-autohide>
+        <legend>淹れたときのこと</legend>
+        <label class="f" data-field="b.at">日時
+          <input class="f-input" name="at" type="datetime-local">
+        </label>
+        <div data-field="b.method">
+          <label class="f">淹れ方</label>
+          <div class="method-pick" id="method-pick"></div>
+          <label class="f" id="method-other-wrap" hidden>淹れ方の名前
+            <input class="f-input" name="methodOther" placeholder="例：サイフォン">
+          </label>
+        </div>
+        <div data-field="b.rating">
+          <label class="f">評価 <span class="hint">（豆マーク10段階。もう一度押すと消せます）</span></label>
+          <div class="bean-rate" id="bean-rate"></div>
+        </div>
+        <label class="f" data-field="b.note">感想メモ
+          <textarea class="f-input" name="note" rows="4" placeholder="味、香り、次に変えたいこと など"></textarea>
+        </label>
+      </fieldset>
+      <fieldset data-autohide>
+        <legend>こだわりの条件</legend>
+        <div data-field="b.mill">
+          <label class="f">ミル
+            <select class="f-input gear-sel" name="mill" data-kind="mill"></select>
+          </label>
+          <div class="gear-new" data-for="mill" hidden>
+            <div class="f-grid">
+              <label class="f">新しいミルの名前<input class="f-input" name="millNewName"></label>
+              <label class="f">最大のノッチ数<input class="f-input" name="millNewMax" type="number" inputmode="numeric" min="1"></label>
+            </div>
+          </div>
+          <label class="f">ノッチ（目盛り）の数 <span class="hint" id="notch-max"></span>
+            <input class="f-input" name="notch" type="number" inputmode="decimal" min="0" step="any">
+          </label>
+        </div>
+        <div class="f-grid">
+          <label class="f" data-field="b.dose">豆の量（g）<input class="f-input" name="dose" type="number" inputmode="decimal" min="0" step="any"></label>
+          <label class="f" data-field="b.temp">湯温・水温（℃）<input class="f-input" name="temp" type="number" inputmode="decimal" min="0" step="any"></label>
+          <label class="f" data-field="b.water">投入量（ml）<input class="f-input" name="water" type="number" inputmode="decimal" min="0" step="any"></label>
+          <label class="f" data-field="b.bloom">蒸らし（秒）<input class="f-input" name="bloom" type="number" inputmode="numeric" min="0"></label>
+          <label class="f" data-field="b.pours">注いだ回数<input class="f-input" name="pours" type="number" inputmode="numeric" min="0"></label>
+        </div>
+        <div data-field="b.time">
+          <label class="f">抽出時間</label>
+          <div class="time-row">
+            <input class="f-input" name="timeMin" type="number" inputmode="numeric" min="0" aria-label="分"><span>分</span>
+            <input class="f-input" name="timeSec" type="number" inputmode="numeric" min="0" max="59" aria-label="秒"><span>秒</span>
+          </div>
+        </div>
+        <div data-field="b.dripper">
+          <label class="f">ドリッパー
+            <select class="f-input gear-sel" name="dripper" data-kind="dripper"></select>
+          </label>
+          <div class="gear-new" data-for="dripper" hidden>
+            <label class="f">新しいドリッパーの名前<input class="f-input" name="dripperNewName"></label>
+          </div>
+        </div>
+        <div data-field="b.filter">
+          <label class="f">フィルター
+            <select class="f-input gear-sel" name="filter" data-kind="filter"></select>
+          </label>
+          <div class="gear-new" data-for="filter" hidden>
+            <label class="f">新しいフィルターの名前<input class="f-input" name="filterNewName"></label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="form-actions">
+        <button type="submit" class="btn primary block">保存する</button>
+        <button type="button" class="btn danger block" id="btn-brew-delete" hidden>この淹れた記録を消す</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 絞り込み -->
+<div class="sheet" id="sheet-filter" hidden role="dialog" aria-modal="true">
+  <div class="sheet-head">
+    <button type="button" data-close>とじる</button>
+    <h2>絞り込み</h2>
+    <button type="button" id="filter-clear">全部外す</button>
+  </div>
+  <div class="sheet-body">
+    <div class="card" id="filter-body"></div>
+    <button type="button" class="btn primary block" id="filter-apply">この条件で見る</button>
+  </div>
+</div>
+
+<!-- 表示する項目 -->
+<div class="sheet" id="sheet-fields" hidden role="dialog" aria-modal="true">
+  <div class="sheet-head">
+    <button type="button" data-close>‹ もどる</button>
+    <h2>表示する項目を選ぶ</h2>
+    <span style="min-width:76px"></span>
+  </div>
+  <div class="sheet-body">
+    <p class="small muted" style="margin-top:0">オフにした項目は入力画面や記録の画面に出なくなります。入力した内容は消えません。</p>
+    <div id="fields-body"></div>
+    <button type="button" class="btn block" id="fields-reset">いまのモードの最初の状態にもどす</button>
+  </div>
+</div>
+
 <!-- 入力 -->
 <div class="sheet" id="sheet-form" hidden role="dialog" aria-modal="true">
   <div class="sheet-head">
@@ -453,52 +646,66 @@ textarea.f-input{min-height:96px;resize:vertical}
   </div>
   <div class="sheet-body">
     <form id="bean-form" autocomplete="off">
-      <fieldset>
-        <legend>豆の名前と産地</legend>
-        <label class="f">銘柄 <span class="hint">（例：エチオピア イルガチェフェ）</span>
-          <input class="f-input" name="name" required placeholder="袋に書いてある名前">
+      <fieldset data-autohide>
+        <legend>豆のこと</legend>
+        <label class="f">銘柄（豆の名前） <span class="hint">（例：エチオピア イルガチェフェ）</span>
+          <input class="f-input" name="name" placeholder="袋に書いてある名前">
         </label>
-        <label class="f">国
-          <select class="f-input" name="country" id="f-country-input"></select>
-        </label>
-        <label class="f" id="other-country-wrap" hidden>国の名前 <span class="hint">（地図にはのりません）</span>
-          <input class="f-input" name="countryOther">
-        </label>
-        <label class="f" id="area-wrap" hidden>産地 <span class="hint">（えらぶとスタンプが押されます）</span>
-          <select class="f-input" name="area" id="f-area-input"></select>
-        </label>
+        <div data-field="country">
+          <label class="f">産地の国
+            <select class="f-input" name="country" id="f-country-input"></select>
+          </label>
+          <label class="f" id="other-country-wrap" hidden>国の名前 <span class="hint">（地図にはのりません）</span>
+            <input class="f-input" name="countryOther">
+          </label>
+          <label class="f" id="area-wrap" hidden>産地 <span class="hint">（えらぶとスタンプが押されます）</span>
+            <select class="f-input" name="area" id="f-area-input"></select>
+          </label>
+        </div>
         <label class="f" id="region-wrap">地域 <span class="hint">わかれば</span>
           <input class="f-input" name="region" placeholder="例：イルガチェフェ">
         </label>
-        <label class="f">農園 <span class="hint">わかれば</span>
+        <div class="kn-box" id="form-knowledge" data-field="knowledge"></div>
+        <div data-field="roast">
+          <label class="f">焙煎度</label>
+          <div class="seg" id="seg-roast"></div>
+        </div>
+        <label class="f" data-field="shop">買ったお店
+          <input class="f-input" name="shop" list="dl-shop">
+        </label>
+        <label class="f" data-field="date">購入日
+          <input class="f-input" name="date" type="date">
+        </label>
+        <div data-field="overall">
+          <label class="f">好み（総合）</label>
+          <div class="rate-row"><span class="lb">好み</span><div class="dots" id="rate-overall"></div></div>
+        </div>
+        <label class="f" data-field="memo">ひとことメモ
+          <textarea class="f-input" name="memo" placeholder="飲んだ感じ、また買いたいか など"></textarea>
+        </label>
+        <div data-field="photo">
+          <label class="f">写真 <span class="hint">（豆の袋など1枚）</span></label>
+          <div class="photo-box">
+            <img id="photo-preview" alt="" hidden>
+            <label class="btn" for="photo-input">📷 写真をえらぶ</label>
+            <button type="button" class="btn danger" id="photo-clear" hidden>写真を外す</button>
+            <input type="file" id="photo-input" accept="image/*" hidden>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset data-autohide>
+        <legend>こだわりの記録</legend>
+        <label class="f" data-field="farm">農園
           <input class="f-input" name="farm">
         </label>
-        <label class="f">品種 <span class="hint">（ゲイシャ、ブルボン など）</span>
+        <label class="f" data-field="variety">品種 <span class="hint">（ゲイシャ、ブルボン など）</span>
           <input class="f-input" name="variety" list="dl-variety">
         </label>
-        <label class="f">精製方法 <span class="hint">（ウォッシュト、ナチュラル など）</span>
+        <label class="f" data-field="process">精製方法 <span class="hint">（ウォッシュト、ナチュラル など）</span>
           <input class="f-input" name="process" list="dl-process">
         </label>
-        <div class="kn-box" id="form-knowledge"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>焙煎と挽き方</legend>
-        <label class="f">焙煎度</label>
-        <div class="seg" id="seg-roast"></div>
-        <label class="f">挽き方</label>
-        <div class="seg" id="seg-grind"></div>
-        <label class="f">使った器具
-          <input class="f-input" name="tool" list="dl-tool" placeholder="例：ハンドドリップ">
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>買ったときのこと</legend>
-        <label class="f">お店
-          <input class="f-input" name="shop">
-        </label>
-        <div class="f-grid">
+        <div class="f-grid" data-field="priceGrams">
           <label class="f">値段（円）
             <input class="f-input" name="price" type="number" inputmode="numeric" min="0">
           </label>
@@ -506,37 +713,24 @@ textarea.f-input{min-height:96px;resize:vertical}
             <input class="f-input" name="grams" type="number" inputmode="numeric" min="0">
           </label>
         </div>
-        <label class="f">購入日
-          <input class="f-input" name="date" type="date">
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>味の評価</legend>
-        <p class="small muted" style="margin:0">1（弱い）〜 5（強い）。もう一度押すと消せます。</p>
-        <div id="rates"></div>
-        <label class="f">総合の好み</label>
-        <div class="rate-row"><span class="lb">好み</span><div class="dots" id="rate-overall"></div></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>メモと写真</legend>
-        <label class="f">ひとことメモ
-          <textarea class="f-input" name="memo" placeholder="飲んだ感じ、また買いたいか など"></textarea>
-        </label>
-        <label class="f">特徴の自分メモ <span class="hint">（データがない豆のときなどに）</span>
+        <div data-field="taste">
+          <label class="f">味の評価 <span class="hint">1（弱い）〜 5（強い）。もう一度押すと消せます</span></label>
+          <div id="rates"></div>
+        </div>
+        <div data-field="grindTool">
+          <label class="f">挽き方 <span class="hint">（豆ごとのメモ）</span></label>
+          <div class="seg" id="seg-grind"></div>
+          <label class="f">使った器具
+            <input class="f-input" name="tool" list="dl-tool" placeholder="例：ハンドドリップ">
+          </label>
+        </div>
+        <label class="f" data-field="myNotes">特徴の自分メモ <span class="hint">（データがない豆のときなどに）</span>
           <textarea class="f-input" name="myNotes" placeholder="お店で聞いた説明、袋に書いてあった味の説明 など"></textarea>
         </label>
-        <label class="f">写真 <span class="hint">（豆の袋など1枚）</span></label>
-        <div class="photo-box">
-          <img id="photo-preview" alt="" hidden>
-          <label class="btn" for="photo-input">📷 写真をえらぶ</label>
-          <button type="button" class="btn danger" id="photo-clear" hidden>写真を外す</button>
-          <input type="file" id="photo-input" accept="image/*" hidden>
-        </div>
       </fieldset>
 
-      <button type="button" class="fav-toggle" id="fav-toggle">☆ お気に入りにする</button>
+      <button type="button" class="fav-toggle" id="fav-toggle" data-field="fav">☆ お気に入りにする</button>
+      <p class="small muted" style="margin:10px 2px 0">どの項目も、空のままで保存できます。淹れた記録は、保存したあとの画面から足せます。</p>
 
       <div class="form-actions">
         <button type="submit" class="btn primary block">保存する</button>
@@ -547,6 +741,7 @@ textarea.f-input{min-height:96px;resize:vertical}
 </div>
 
 <datalist id="dl-variety"></datalist>
+<datalist id="dl-shop"></datalist>
 <datalist id="dl-process"></datalist>
 <datalist id="dl-tool">
   <option value="ハンドドリップ"><option value="ネルドリップ"><option value="フレンチプレス">
@@ -1220,7 +1415,7 @@ function migrateBean(b){
 ============================================================ */
 const LocalBackend = {
   KEY: 'coffeeNote.beans.v1',      // 豆の記録（最初の版から同じ場所）
-  META_KEY: 'coffeeNote.meta.v1',  // 称号・スタンプ
+  META_KEY: 'coffeeNote.meta.v1',  // 称号・スタンプ・モード・マイ器具
   async getAll(){
     try { const v = JSON.parse(localStorage.getItem(this.KEY) || '[]'); return Array.isArray(v) ? v : []; }
     catch(e){ return []; }
@@ -1234,16 +1429,17 @@ const LocalBackend = {
 };
 
 function beanSignature(b){ return [norm(b.name), b.date || '', norm(countryOf(b)), norm(b.shop)].join('|'); }
-function isBean(b){ return b && typeof b === 'object' && typeof b.name === 'string' && b.name.trim(); }
+function isBean(b){ return !!b && typeof b === 'object' && !Array.isArray(b) && (!!b.id || (typeof b.name === 'string' && !!b.name.trim())); }
 
 const DataStore = {
   backend: LocalBackend,
   beans: [],
-  meta: {titles: {}, stampsSeen: []},
+  meta: {titles: {}, stampsSeen: [], settings: {mode: '', fields: {}}, gear: []},
   async init(){
     const raw = await this.backend.getAll();
     const m = await this.backend.getMeta();
-    this.meta = {titles: m.titles || {}, stampsSeen: m.stampsSeen || []};
+    this.meta = {titles: m.titles || {}, stampsSeen: m.stampsSeen || [],
+      settings: {mode: m.settings?.mode || '', fields: m.settings?.fields || {}}, gear: Array.isArray(m.gear) ? m.gear : []};
     this.beans = raw.filter(isBean).map(migrateBean);
     if (raw.some(b => b && b.schema !== SCHEMA)){
       try { await this.backend.putAll(this.beans); } catch(e){ /* 書けなくても、表示はできる */ }
@@ -1336,6 +1532,7 @@ function newId(){ return 'b' + Date.now().toString(36) + Math.random().toString(
 function todayStr(){ const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
 function fmtDate(s){ if(!s) return ''; const [y,m,d] = s.split('-'); return `${y}年${+m}月${+d}日`; }
 function yen(n){ return (n === '' || n == null || isNaN(n)) ? '' : Number(n).toLocaleString('ja-JP') + '円'; }
+function beanTitle(b){ return (b.name || '').trim() || '（名前なし）'; }
 function countryOf(b){ return b.country === 'その他' ? (b.countryOther || 'その他') : (b.country || ''); }
 function avgScore(b){
   const v = TASTES.map(t => b.ratings?.[t.k]).filter(Boolean);
@@ -1370,77 +1567,200 @@ function closeSheet(el){ el.hidden = true; if ($$('.sheet').every(s => s.hidden)
 $$('.sheet [data-close]').forEach(b => b.addEventListener('click', () => closeSheet(b.closest('.sheet'))));
 
 /* ============================================================
-  一覧
+  一覧・検索・絞り込み
 ============================================================ */
-const listState = {q:'', country:'', roast:'', fav:false, sort:'date-desc'};
-
-function fillRoastFilter(){
-  $('#f-roast').insertAdjacentHTML('beforeend', ROASTS.map((r,i) => `<option value="${i+1}">${r}</option>`).join(''));
+// 表記ゆれ：全角半角・大文字小文字（norm）＋ カタカナ→ひらがな
+function kataToHira(s){ return s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); }
+function snorm(s){ return kataToHira(norm(s)); }
+// 英語とカタカナなど、同じものの別の書き方をまとめた表（特徴データ・産地・淹れ方から作る）
+let aliasCache = null;
+const aliasGroups = () => aliasCache ||= (() => {
+  const groups = [];
+  const add = keys => { const g = [...new Set(keys.map(snorm).filter(k => k.length >= 2))]; if (g.length > 1) groups.push(g); };
+  Object.values(COFFEE_KNOWLEDGE).forEach(list => list.forEach(e => add([e.name.replace(/（.*）/, ''), ...e.keys])));
+  Object.values(COFFEE_AREAS).forEach(list => list.forEach(a => add([a.name, ...a.keys])));
+  METHODS.forEach(m => add([m.label, ...m.keys]));
+  return groups;
+})();
+function expandAliases(text){
+  let extra = '';
+  aliasGroups().forEach(g => { if (g.some(k => text.includes(k))) extra += ' ' + g.join(' '); });
+  return text + extra;
 }
-function fillCountryFilter(){
-  const sel = $('#f-country'), cur = sel.value;
-  const names = [...new Set(DataStore.beans.map(countryOf).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'ja'));
-  sel.innerHTML = '<option value="">すべての国</option>' + names.map(n => `<option>${esc(n)}</option>`).join('');
-  sel.value = names.includes(cur) ? cur : '';
-  listState.country = sel.value;
+// 検索用の文字（豆ごとに作って、変わるまで使い回す）
+const searchCache = new Map();
+function searchIndex(b){
+  const key = (b.updatedAt || '') + '|' + gearVersion;
+  const hit = searchCache.get(b.id);
+  if (hit && hit.key === key) return hit;
+  const beanText = expandAliases(snorm([
+    b.name, b.shop, b.variety, countryOf(b), areaName(b), b.region, b.farm, b.process,
+    b.roast ? ROASTS[b.roast - 1] : '', b.memo, b.myNotes, b.grind ? GRINDS[b.grind - 1] : '', b.tool
+  ].join(' ')));
+  const brews = brewsOf(b).map(br => ({br, text: expandAliases(snorm([
+    methodLabel(br), br.note, gearName(br, 'mill'), gearName(br, 'dripper'), gearName(br, 'filter')
+  ].join(' ')))}));
+  const entry = {key, beanText, brews};
+  searchCache.set(b.id, entry);
+  return entry;
 }
 
-function sortBeans(arr, how){
-  const byDate = (a,b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || '');
-  const [k, dir] = how.split('-');
-  const val = b => {
-    if (k === 'score') return avgScore(b);
-    if (k === 'roast') return b.roast || 0;
-    if (k === 'price') return per100(b);
-    return b.ratings?.[k] || 0;
-  };
-  return arr.sort((a,b) => {
-    if (k === 'date') return dir === 'desc' ? byDate(a,b) : -byDate(a,b);
-    let va = val(a), vb = val(b);
-    if (k === 'price' || k === 'roast'){
-      // 値がないものは最後に
-      if (!va && vb) return 1; if (va && !vb) return -1;
-      if (!va && !vb) return byDate(a,b);
+const listState = {q:'', sort:'recent'};
+const FILTER_DEF = [
+  {k:'shop',    label:'お店',     field:'shop'},
+  {k:'name',    label:'豆の種類', field:'name'},
+  {k:'variety', label:'品種',     field:'variety'},
+  {k:'country', label:'産地の国', field:'country'},
+  {k:'area',    label:'産地',     field:'country'},
+  {k:'roast',   label:'焙煎度',   field:'roast'},
+  {k:'method',  label:'淹れ方',   field:'b.method', brew:true},
+  {k:'gear',    label:'器具',     field:['b.mill','b.dripper','b.filter'], brew:true},
+  {k:'rating',  label:'評価',     field:'b.rating', brew:true},
+  {k:'from',    label:'いつから', field:null},
+  {k:'to',      label:'いつまで', field:null},
+  {k:'fav',     label:'お気に入り', field:'fav'}
+];
+const filters = {};
+function filterUsable(d){ return !d.field || (Array.isArray(d.field) ? d.field.some(visible) : visible(d.field)); }
+function activeFilters(){ return FILTER_DEF.filter(d => filters[d.k] && filterUsable(d)); }
+function isFiltering(){ return !!listState.q.trim() || activeFilters().length > 0; }
+function filterValueLabel(d, v){
+  if (d.k === 'roast') return ROASTS[v - 1];
+  if (d.k === 'method') return METHOD[v]?.label || v;
+  if (d.k === 'gear') return gearById(v)?.name || v;
+  if (d.k === 'rating') return `豆マーク${v}以上`;
+  if (d.k === 'area') return AREA_BY_ID[v]?.name || v;
+  if (d.k === 'from') return fmtDate(v) + 'から';
+  if (d.k === 'to') return fmtDate(v) + 'まで';
+  if (d.k === 'fav') return '★ お気に入り';
+  return v;
+}
+function brewDate(br){ return (br.at || '').slice(0, 10); }
+function inPeriod(d){
+  if (!d) return false;
+  if (filters.from && d < filters.from) return false;
+  if (filters.to && d > filters.to) return false;
+  return true;
+}
+// 1つの豆が条件に合うか。合うときは、当てはまった淹れた記録も返す
+function matchBean(b, terms, act){
+  const has = k => act.some(d => d.k === k);
+  if (has('shop') && b.shop !== filters.shop) return null;
+  if (has('name') && b.name !== filters.name) return null;
+  if (has('variety') && snorm(b.variety) !== snorm(filters.variety)) return null;
+  if (has('country') && countryOf(b) !== filters.country) return null;
+  if (has('area') && areaOf(b)?.id !== filters.area) return null;
+  if (has('roast') && String(b.roast || '') !== String(filters.roast)) return null;
+  if (has('fav') && !b.fav) return null;
+  const idx = searchIndex(b);
+  const periodOn = has('from') || has('to');
+  const brewFilterOn = has('method') || has('gear') || has('rating');
+  // 淹れた記録の条件
+  let brews = idx.brews.filter(({br}) =>
+    (!has('method') || br.method === filters.method) &&
+    (!has('gear') || [br.millId, br.dripperId, br.filterId].includes(filters.gear)) &&
+    (!has('rating') || (br.rating || 0) >= +filters.rating));
+  if (brewFilterOn && !brews.length) return null;
+  if (periodOn){
+    const beanIn = inPeriod(b.date);
+    const inBrews = brews.filter(({br}) => inPeriod(brewDate(br)));
+    if (!beanIn && !inBrews.length) return null;
+    if (!beanIn) brews = inBrews;
+  }
+  // 言葉の検索：全部の言葉が、豆の記録か淹れた記録のどこかに入っていること
+  let shown = brewFilterOn ? brews : [];
+  if (terms.length){
+    const pool = brewFilterOn ? brews : idx.brews;
+    const all = idx.beanText + ' ' + pool.map(x => x.text).join(' ');
+    if (!terms.every(t => all.includes(t))) return null;
+    const brewOnly = terms.filter(t => !idx.beanText.includes(t));
+    if (brewOnly.length){
+      shown = pool.filter(x => brewOnly.some(t => x.text.includes(t)));
     }
-    const d = dir === 'desc' ? vb - va : va - vb;
-    return d || byDate(a,b);
-  });
+  }
+  return {b, brews: shown.map(x => x.br)};
 }
+function filteredResults(){
+  const terms = listState.q.split(/[\s　]+/).map(snorm).filter(Boolean);
+  const act = activeFilters();
+  const out = [];
+  DataStore.beans.forEach(b => { const r = matchBean(b, terms, act); if (r) out.push(r); });
+  return out;
+}
+
+function recentDate(b){ return brewsOf(b).reduce((m, br) => (brewDate(br) > m ? brewDate(br) : m), b.date || ''); }
+function sortBeans(arr, how){
+  const byRecent = (a, b) => recentDate(b).localeCompare(recentDate(a)) || (b.createdAt || '').localeCompare(a.createdAt || '');
+  const rating = b => bestRating(b) || (b.ratings?.overall ? b.ratings.overall * 2 : 0);
+  const cmp = {
+    'recent': byRecent,
+    'date-desc': byRecent,
+    'old': (a, b) => -byRecent(a, b),
+    'rating': (a, b) => rating(b) - rating(a) || byRecent(a, b),
+    'shop': (a, b) => (!a.shop) - (!b.shop) || (a.shop || '').localeCompare(b.shop || '', 'ja') || byRecent(a, b),
+    'acidity': (a, b) => (b.ratings?.acidity || 0) - (a.ratings?.acidity || 0) || byRecent(a, b),
+    'aroma': (a, b) => (b.ratings?.aroma || 0) - (a.ratings?.aroma || 0) || byRecent(a, b),
+    'bitterness': (a, b) => (b.ratings?.bitterness || 0) - (a.ratings?.bitterness || 0) || byRecent(a, b),
+    'sweetness': (a, b) => (b.ratings?.sweetness || 0) - (a.ratings?.sweetness || 0) || byRecent(a, b),
+    'body': (a, b) => (b.ratings?.body || 0) - (a.ratings?.body || 0) || byRecent(a, b),
+    'price': (a, b) => (per100(a) == null) - (per100(b) == null) || (per100(a) || 0) - (per100(b) || 0) || byRecent(a, b)
+  };
+  return arr.sort(cmp[how] || byRecent);
+}
+function buildSortOptions(){
+  const opts = [['recent','新しい順'], ['old','古い順'], ['rating','評価が高い順'], ['shop','お店の名前順']];
+  if (visible('taste')) opts.push(['aroma','香りが強い順'], ['acidity','酸味が強い順'], ['bitterness','苦味が強い順'], ['sweetness','甘みが強い順'], ['body','コクが強い順']);
+  if (visible('priceGrams')) opts.push(['price','100gあたりが安い順']);
+  if (!opts.some(o => o[0] === listState.sort)) listState.sort = 'recent';
+  $('#sort').innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+  $('#sort').value = listState.sort;
+}
+
+function renderChips(){
+  const act = activeFilters();
+  $('#fchips').innerHTML = act.map(d =>
+    `<button type="button" class="fchip" data-unf="${d.k}" aria-label="${esc(d.label)}の条件を外す">${esc(filterValueLabel(d, filters[d.k]))}<b>×</b></button>`).join('');
+  $('#btn-filter').classList.toggle('on', act.length > 0);
+  $('#btn-filter').textContent = act.length ? `⚙ 絞り込み（${act.length}）` : '⚙ 絞り込み';
+}
+$('#fchips').addEventListener('click', e => {
+  const c = e.target.closest('[data-unf]'); if (!c) return;
+  delete filters[c.dataset.unf];
+  if (c.dataset.unf === 'country') delete filters.area;
+  renderList(); renderMap(false);
+});
 
 function renderList(){
   const all = DataStore.beans;
-  const q = norm(listState.q);
-  let arr = all.filter(b => {
-    if (listState.country && countryOf(b) !== listState.country) return false;
-    if (listState.roast && String(b.roast) !== listState.roast) return false;
-    if (listState.fav && !b.fav) return false;
-    if (q){
-      const hay = norm([b.name, countryOf(b), areaName(b), b.region, b.farm, b.variety, b.process, b.shop, b.memo, b.myNotes, b.tool].join(' '));
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-  sortBeans(arr, listState.sort);
-
+  const results = filteredResults();
+  const byId = new Map(results.map(r => [r.b.id, r]));
+  const arr = sortBeans(results.map(r => r.b), listState.sort);
+  renderChips();
   $('#empty-list').hidden = all.length > 0;
   $('#empty-filter').hidden = !(all.length > 0 && arr.length === 0);
-  $('#list-count').textContent = all.length ? `${arr.length}件 ／ 全部で${all.length}件` : '';
+  $('#list-count').textContent = !all.length ? '' : isFiltering() ? `当てはまる豆 ${arr.length}件 ／ 全部で${all.length}件` : `全部で${all.length}件`;
 
   $('#bean-list').innerHTML = arr.map(b => {
-    const color = b.roast ? ROAST_COLORS[b.roast-1] : '#b9a58a';
-    const thumb = b.photo
-      ? `<img class="thumb" src="${b.photo}" alt="">`
+    const color = b.roast ? ROAST_COLORS[b.roast - 1] : '#b9a58a';
+    const thumb = b.photo && visible('photo')
+      ? `<img class="thumb" src="${b.photo}" alt="" loading="lazy" decoding="async">`
       : `<div class="thumb" style="background:${color}">☕</div>`;
-    const sub1 = [countryOf(b), areaName(b), b.roast ? ROASTS[b.roast-1] : '', b.process].filter(Boolean).map(esc).join('・');
-    const sc = avgScore(b);
-    const overall = b.ratings?.overall ? '好み ' + '●'.repeat(b.ratings.overall) + '○'.repeat(5 - b.ratings.overall) : '';
+    const sub1 = [visible('country') ? countryOf(b) : '', visible('country') ? areaName(b) : '', visible('roast') && b.roast ? ROASTS[b.roast - 1] : '', visible('process') ? b.process : ''].filter(Boolean).map(esc).join('・');
+    const sub2 = [visible('date') ? fmtDate(b.date) : '', visible('shop') ? b.shop : ''].filter(Boolean).map(esc).join('　');
+    const best = visible('b.rating') ? bestRating(b) : 0;
+    const n = brewsOf(b).length;
+    const scoreLine = [best ? `ベスト ${beanMarksShort(best)}` : '', n ? `淹れた記録 ${n}回` : '',
+      !best && visible('overall') && b.ratings?.overall ? '好み ' + '●'.repeat(b.ratings.overall) + '○'.repeat(5 - b.ratings.overall) : ''].filter(Boolean).join('　');
+    const mb = byId.get(b.id).brews;
+    const matched = mb.length ? `<div class="match-brews">${mb.slice(0, 3).map(br => `<div class="match-brew">${methodTag(br)}<span>${esc(fmtDateTime(br.at))}</span>${br.rating ? beanMarksShort(br.rating) : ''}<span>${esc((br.note || '').slice(0, 30))}</span></div>`).join('')}${mb.length > 3 ? `<div class="small muted">ほか${mb.length - 3}回</div>` : ''}</div>` : '';
     return `<li class="bean-item" data-id="${esc(b.id)}" tabindex="0">
       ${thumb}
       <div class="bean-main">
-        <div class="bean-name">${b.fav ? '<span class="fav-mark">★</span> ' : ''}${esc(b.name)}</div>
-        <div class="bean-sub">${sub1 || '&nbsp;'}</div>
-        <div class="bean-sub">${esc(fmtDate(b.date))}${b.shop ? '　' + esc(b.shop) : ''}</div>
-        ${overall ? `<div class="score">${overall}</div>` : (sc ? `<div class="score">味の平均 ${sc.toFixed(1)}</div>` : '')}
+        <div class="bean-name">${b.fav && visible('fav') ? '<span class="fav-mark">★</span> ' : ''}${esc(beanTitle(b))}</div>
+        ${sub1 ? `<div class="bean-sub">${sub1}</div>` : ''}
+        ${sub2 ? `<div class="bean-sub">${sub2}</div>` : ''}
+        ${scoreLine ? `<div class="score">${scoreLine}</div>` : ''}
+        ${matched}
       </div>
     </li>`;
   }).join('');
@@ -1451,13 +1771,60 @@ $('#bean-list').addEventListener('click', e => {
 $('#bean-list').addEventListener('keydown', e => {
   if (e.key === 'Enter'){ const li = e.target.closest('.bean-item'); if (li) openDetail(li.dataset.id); }
 });
-$('#q').addEventListener('input', debounce(e => { listState.q = e.target.value; renderList(); }, 200));
-$('#f-country').addEventListener('change', e => { listState.country = e.target.value; renderList(); });
-$('#f-roast').addEventListener('change', e => { listState.roast = e.target.value; renderList(); });
+$('#q').addEventListener('input', debounce(e => { listState.q = e.target.value; renderList(); renderMap(false); }, 150));
 $('#sort').addEventListener('change', e => { listState.sort = e.target.value; renderList(); });
-$('#f-fav').addEventListener('click', e => {
-  listState.fav = !listState.fav; e.currentTarget.setAttribute('aria-pressed', listState.fav); renderList();
+
+/* ---- 絞り込みの画面 ---- */
+function uniq(list){ return [...new Set(list.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ja')); }
+function selectHTML(k, label, options, placeholder = 'こだわらない'){
+  return `<label class="f">${label}<select class="f-input" data-fk="${k}"><option value="">${placeholder}</option>${
+    options.map(([v, l]) => `<option value="${esc(v)}" ${String(filters[k] ?? '') === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+}
+function renderFilterSheet(){
+  const beans = DataStore.beans;
+  const usable = k => filterUsable(FILTER_DEF.find(d => d.k === k));
+  const parts = [];
+  if (usable('shop')) parts.push(selectHTML('shop', 'お店', uniq(beans.map(b => b.shop)).map(v => [v, v])));
+  parts.push(selectHTML('name', '豆の種類（銘柄）', uniq(beans.map(b => b.name)).map(v => [v, v])));
+  if (usable('variety')) parts.push(selectHTML('variety', '品種', uniq(beans.map(b => b.variety)).map(v => [v, v])));
+  if (usable('country')){
+    parts.push(selectHTML('country', '産地の国', uniq(beans.map(countryOf)).map(v => [v, v])));
+    const areas = filters.country ? (COFFEE_AREAS[filters.country] || []) : [];
+    if (areas.length) parts.push(selectHTML('area', '産地', areas.map(a => [a.id, a.name])));
+  }
+  if (usable('roast')) parts.push(selectHTML('roast', '焙煎度', ROASTS.map((r, i) => [i + 1, r])));
+  if (usable('method')) parts.push(selectHTML('method', '淹れ方', METHODS.map(m => [m.k, m.label])));
+  if (usable('gear')){
+    const gear = DataStore.meta.gear.filter(g => (g.kind === 'mill' && visible('b.mill')) || (g.kind === 'dripper' && visible('b.dripper')) || (g.kind === 'filter' && visible('b.filter')) || g.kind === 'other');
+    if (gear.length) parts.push(selectHTML('gear', '器具', gear.map(g => [g.id, `${GEAR_KINDS[g.kind]}：${g.name}`])));
+  }
+  if (usable('rating')) parts.push(`<label class="f">評価（淹れた記録の豆マーク）</label><div class="rate-min" id="rate-min">${
+    [0, 6, 7, 8, 9].map(n => `<button type="button" data-rmin="${n}" class="${(+filters.rating || 0) === n ? 'on' : ''}">${n ? n + '以上' : 'こだわらない'}</button>`).join('')}</div>`);
+  parts.push(`<div class="f-grid"><label class="f">いつから<input class="f-input" type="date" data-fk="from" value="${esc(filters.from || '')}"></label>
+    <label class="f">いつまで<input class="f-input" type="date" data-fk="to" value="${esc(filters.to || '')}"></label></div>
+    <p class="small muted" style="margin:4px 0 0">購入日か、淹れた日が入っている豆を出します。</p>`);
+  if (usable('fav')) parts.push(`<label class="field-row" style="margin-top:8px"><span>★ お気に入りだけ</span><span class="switch"><input type="checkbox" data-fk="fav" ${filters.fav ? 'checked' : ''}><span></span></span></label>`);
+  $('#filter-body').innerHTML = parts.join('');
+}
+$('#btn-filter').addEventListener('click', () => { renderFilterSheet(); openSheet($('#sheet-filter')); });
+$('#filter-body').addEventListener('change', e => {
+  const k = e.target.dataset.fk; if (!k) return;
+  const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+  if (v) filters[k] = v; else delete filters[k];
+  if (k === 'country'){ delete filters.area; renderFilterSheet(); }
+  renderList(); renderMap(false);
 });
+$('#filter-body').addEventListener('click', e => {
+  const b = e.target.closest('[data-rmin]'); if (!b) return;
+  if (+b.dataset.rmin) filters.rating = b.dataset.rmin; else delete filters.rating;
+  $$('#rate-min button').forEach(x => x.classList.toggle('on', x === b));
+  renderList(); renderMap(false);
+});
+$('#filter-clear').addEventListener('click', () => {
+  Object.keys(filters).forEach(k => delete filters[k]);
+  renderFilterSheet(); renderList(); renderMap(false);
+});
+$('#filter-apply').addEventListener('click', () => { closeSheet($('#sheet-filter')); window.scrollTo(0, 0); });
 
 /* ============================================================
   レーダーチャート（味の評価）
@@ -1515,60 +1882,67 @@ function knowledgeHTML(res, emptyMsg){
 let detailId = null;
 async function openDetail(id){
   const b = DataStore.get(id); if (!b) return;
+  const keepScroll = detailId === id && !$('#sheet-detail').hidden ? $('#sheet-detail').scrollTop : 0;
   detailId = id;
+  const v = visible;
   const roastBar = b.roast
     ? `${ROASTS[b.roast-1]}<div class="roast-bar">${ROAST_COLORS.map((c,i) => `<i class="${i < b.roast ? 'on' : ''}" style="background:${c}"></i>`).join('')}</div>`
     : '';
   const p100 = per100(b);
+  // 入力されていない項目・隠している項目は出さない
   const rows = [
-    ['国', esc(countryOf(b))],
-    ['産地', areaOf(b) ? '<span style="color:#b5562c;font-weight:700">✓ ' + esc(areaName(b)) + '</span>' : ''],
-    ['地域', b.region && b.region !== areaName(b) ? esc(b.region) : ''], ['農園', esc(b.farm)],
-    ['品種', esc(b.variety)], ['精製方法', esc(b.process)],
-    ['焙煎度', roastBar],
-    ['挽き方', esc([b.grind ? GRINDS[b.grind-1] : '', b.tool].filter(Boolean).join('／'))],
-    ['お店', esc(b.shop)],
-    ['値段', esc([yen(b.price), b.grams ? b.grams + 'g' : ''].filter(Boolean).join('／')) + (p100 ? `<br><span class="small muted">100gあたり 約${Math.round(p100).toLocaleString('ja-JP')}円</span>` : '')],
-    ['購入日', esc(fmtDate(b.date))],
-    ['好み', b.ratings?.overall ? '●'.repeat(b.ratings.overall) + '○'.repeat(5 - b.ratings.overall) : '']
-  ].filter(r => r[1]);
+    v('country') && ['国', esc(countryOf(b))],
+    v('country') && ['産地', areaOf(b) ? '<span style="color:#b5562c;font-weight:700">✓ ' + esc(areaName(b)) + '</span>' : ''],
+    ['地域', b.region && b.region !== areaName(b) && (v('region') || (COFFEE_AREAS[b.country] && !areaOf(b))) ? esc(b.region) : ''],
+    v('farm') && ['農園', esc(b.farm)],
+    v('variety') && ['品種', esc(b.variety)],
+    v('process') && ['精製方法', esc(b.process)],
+    v('roast') && ['焙煎度', roastBar],
+    v('grindTool') && ['挽き方', esc([b.grind ? GRINDS[b.grind-1] : '', b.tool].filter(Boolean).join('／'))],
+    v('shop') && ['お店', esc(b.shop)],
+    v('priceGrams') && ['値段', esc([yen(b.price), b.grams ? b.grams + 'g' : ''].filter(Boolean).join('／')) + (p100 ? `<br><span class="small muted">100gあたり 約${Math.round(p100).toLocaleString('ja-JP')}円</span>` : '')],
+    v('date') && ['購入日', esc(fmtDate(b.date))],
+    v('overall') && ['好み', b.ratings?.overall ? '●'.repeat(b.ratings.overall) + '○'.repeat(5 - b.ratings.overall) : '']
+  ].filter(r => r && r[1]);
   const hasRatings = TASTES.some(t => b.ratings?.[t.k]);
   $('#detail-body').innerHTML = `
-    ${b.photo ? `<img class="d-photo" src="${b.photo}" alt="豆の写真">` : ''}
-    <h2 class="d-title">${esc(b.name)}</h2>
-    <button type="button" class="fav-toggle ${b.fav ? 'on' : ''}" id="d-fav">${b.fav ? '★ お気に入り' : '☆ お気に入りにする'}</button>
-    <div class="card" style="margin-top:14px">
-      <table class="d-table">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
-    </div>
-    <div class="card">
-      <h3 style="margin:0 0 4px">味の評価</h3>
-      ${hasRatings ? `<div class="radar-wrap">${radarSVG(b.ratings)}</div>` : '<p class="muted">まだ評価がありません。「なおす」からつけられます。</p>'}
-    </div>
-    ${b.memo ? `<div class="card"><h3 style="margin:0 0 4px">ひとことメモ</h3><div class="memo">${esc(b.memo)}</div></div>` : ''}
-    <div class="card">
+    ${b.photo && v('photo') ? `<img class="d-photo" src="${b.photo}" alt="豆の写真">` : ''}
+    <h2 class="d-title">${esc(beanTitle(b))}</h2>
+    ${v('fav') ? `<button type="button" class="fav-toggle ${b.fav ? 'on' : ''}" id="d-fav">${b.fav ? '★ お気に入り' : '☆ お気に入りにする'}</button>` : ''}
+    ${rows.length ? `<div class="card" style="margin-top:14px"><table class="d-table">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>` : ''}
+    ${v('memo') && b.memo ? `<div class="card"><h3 style="margin:0 0 4px">ひとことメモ</h3><div class="memo">${esc(b.memo)}</div></div>` : ''}
+    <div id="d-brews">${brewsSectionHTML(b)}</div>
+    ${v('taste') && hasRatings ? `<div class="card"><h3 style="margin:0 0 4px">味の評価</h3><div class="radar-wrap">${radarSVG(b.ratings)}</div></div>` : ''}
+    ${v('knowledge') || (v('myNotes') && b.myNotes) ? `<div class="card">
       <h3 style="margin:0 0 4px">この豆の特徴</h3>
-      <div id="d-knowledge"><p class="muted">さがしています…</p></div>
-      ${b.myNotes ? `<div class="kn" style="border-left-color:var(--gold)"><span class="kind">自分メモ</span><div class="memo" style="margin-top:4px">${esc(b.myNotes)}</div></div>` : ''}
-    </div>
+      ${v('knowledge') ? '<div id="d-knowledge"><p class="muted">さがしています…</p></div>' : ''}
+      ${v('myNotes') && b.myNotes ? `<div class="kn" style="border-left-color:var(--gold)"><span class="kind">自分メモ</span><div class="memo" style="margin-top:4px">${esc(b.myNotes)}</div></div>` : ''}
+    </div>` : ''}
     <div class="d-actions">
-      <button type="button" class="btn" id="d-edit2">✎ なおす</button>
+      <button type="button" class="btn" id="d-edit2">✎ 豆の記録をなおす</button>
       <button type="button" class="btn" id="d-map">🗺️ 地図で見る</button>
     </div>
   `;
-  $('#d-fav').addEventListener('click', async () => {
+  $('#d-fav')?.addEventListener('click', async () => {
     const cur = DataStore.get(id);
     try { await DataStore.upsert({...cur, fav: !cur.fav}); } catch(e){ return toast('保存できませんでした'); }
     refreshAll(); openDetail(id);
   });
   $('#d-edit2').addEventListener('click', () => openForm(id));
+  $('#brew-add').addEventListener('click', () => openBrewForm(id, null, null));
+  $('#brew-copy')?.addEventListener('click', () => openBrewForm(id, null, latestBrew(DataStore.get(id))));
+  $('#d-brews').addEventListener('click', e => { const c = e.target.closest('[data-brew]'); if (c) openBrewForm(id, c.dataset.brew); });
+  $('#d-brews').addEventListener('keydown', e => { const c = e.target.closest('[data-brew]'); if (c && e.key === 'Enter') openBrewForm(id, c.dataset.brew); });
   const mapBtn = $('#d-map');
   if (!COUNTRY_BY_NAME[b.country]) mapBtn.disabled = true, mapBtn.style.opacity = .4;
   mapBtn.addEventListener('click', () => { closeSheet($('#sheet-detail')); showView('map'); focusCountry(b.country); });
   openSheet($('#sheet-detail'));
+  if (keepScroll) $('#sheet-detail').scrollTop = keepScroll;
 
+  if (!v('knowledge')) return;
   const res = await Knowledge.lookup({...b, region: [areaName(b), b.region].join(' '), country: countryOf(b)});
-  if (detailId === id) $('#d-knowledge').innerHTML = knowledgeHTML(res,
-    b.myNotes ? '下の自分メモを見てください。' : '「なおす」から「特徴の自分メモ」に書いておけます。');
+  if (detailId === id && $('#d-knowledge')) $('#d-knowledge').innerHTML = knowledgeHTML(res,
+    b.myNotes && v('myNotes') ? '下の自分メモを見てください。' : '「豆の記録をなおす」から「特徴の自分メモ」に書いておけます（こだわりモード）。');
 }
 $('#d-edit').addEventListener('click', () => detailId && openForm(detailId));
 
@@ -1626,7 +2000,7 @@ function paintForm(){
   $('#photo-clear').hidden = !formState.photo;
   $('#other-country-wrap').hidden = form.country.value !== 'その他';
   const hasAreas = !!COFFEE_AREAS[form.country.value];
-  $('#region-wrap').hidden = hasAreas && form.area.value !== 'other';
+  $('#region-wrap').hidden = hasAreas ? form.area.value !== 'other' : !visible('region');
   $('#region-wrap').firstChild.textContent = hasAreas ? '産地の名前 ' : '地域 ';
 }
 
@@ -1683,6 +2057,7 @@ const updateFormKnowledge = debounce(async () => {
     variety: form.variety.value, process: form.process.value
   };
   const box = $('#form-knowledge');
+  if (!visible('knowledge')){ box.innerHTML = ''; return; }
   if (!Object.values(q).some(v => v && v.trim())){ box.innerHTML = ''; return; }
   const res = await Knowledge.lookup(q);
   box.innerHTML = `<p class="small" style="margin:0;font-weight:700">この豆の特徴（自動で表示）</p>` +
@@ -1705,6 +2080,8 @@ function openForm(id){
   formState = {roast: b.roast || 0, grind: b.grind || 0, ratings: {...(b.ratings || {})}, fav: !!b.fav, photo: b.photo || ''};
   $('#btn-delete').hidden = !editing;
   $('#form-knowledge').innerHTML = '';
+  $('#dl-shop').innerHTML = uniq(DataStore.beans.map(x => x.shop)).map(v => `<option value="${esc(v)}">`).join('');
+  applyVisibility($('#sheet-form'));
   paintForm();
   updateFormKnowledge();
   openSheet($('#sheet-form'));
@@ -1713,7 +2090,6 @@ function openForm(id){
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const name = form.name.value.trim();
-  if (!name){ toast('銘柄を入れてください'); form.name.focus(); return; }
   const num = v => v === '' ? null : Math.max(0, Number(v));
   const ratings = {};
   Object.entries(formState.ratings).forEach(([k, v]) => { if (v) ratings[k] = v; });
@@ -1749,10 +2125,362 @@ form.addEventListener('submit', async e => {
 
 $('#btn-delete').addEventListener('click', async () => {
   if (!editing) return;
-  if (!confirm(`「${editing.name}」の記録を消します。よろしいですか？`)) return;
+  if (!confirm(`「${beanTitle(editing)}」の記録を消します。よろしいですか？`)) return;
   await DataStore.remove(editing.id);
   closeSheet($('#sheet-form')); closeSheet($('#sheet-detail'));
   refreshAll(); toast('記録を消しました');
+});
+
+/* ============================================================
+  かんたん／こだわり と 表示する項目
+  easy:true の項目は、かんたんモードでも表示。fixed は隠せない項目。
+  隠しても記録の中身は消さない（表示しないだけ）
+============================================================ */
+const FIELDS = [
+  {k:'name',       g:'豆の記録', label:'銘柄（豆の名前）', fixed:true},
+  {k:'country',    g:'豆の記録', label:'産地の国・産地', easy:true},
+  {k:'knowledge',  g:'豆の記録', label:'銘柄・産地の特徴（自動で表示）', easy:true},
+  {k:'roast',      g:'豆の記録', label:'焙煎度', easy:true},
+  {k:'shop',       g:'豆の記録', label:'買ったお店', easy:true},
+  {k:'date',       g:'豆の記録', label:'購入日', easy:true},
+  {k:'overall',    g:'豆の記録', label:'好み（総合）', easy:true},
+  {k:'memo',       g:'豆の記録', label:'ひとことメモ', easy:true},
+  {k:'photo',      g:'豆の記録', label:'写真', easy:true},
+  {k:'fav',        g:'豆の記録', label:'お気に入り', easy:true},
+  {k:'region',     g:'豆の記録', label:'地域', hint:'産地の一覧がない国のとき'},
+  {k:'farm',       g:'豆の記録', label:'農園'},
+  {k:'variety',    g:'豆の記録', label:'品種'},
+  {k:'process',    g:'豆の記録', label:'精製方法'},
+  {k:'priceGrams', g:'豆の記録', label:'値段・量'},
+  {k:'taste',      g:'豆の記録', label:'味の評価（香り・酸味など5項目）'},
+  {k:'grindTool',  g:'豆の記録', label:'挽き方・器具（豆ごとのメモ）'},
+  {k:'myNotes',    g:'豆の記録', label:'特徴の自分メモ'},
+  {k:'b.at',       g:'淹れた記録', label:'日時', easy:true},
+  {k:'b.method',   g:'淹れた記録', label:'淹れ方', easy:true},
+  {k:'b.rating',   g:'淹れた記録', label:'評価（豆マーク10段階）', easy:true},
+  {k:'b.note',     g:'淹れた記録', label:'感想メモ', easy:true},
+  {k:'b.mill',     g:'淹れた記録', label:'ミル・ノッチ'},
+  {k:'b.dose',     g:'淹れた記録', label:'豆の量'},
+  {k:'b.temp',     g:'淹れた記録', label:'湯温・水温'},
+  {k:'b.time',     g:'淹れた記録', label:'抽出時間'},
+  {k:'b.water',    g:'淹れた記録', label:'投入量'},
+  {k:'b.bloom',    g:'淹れた記録', label:'蒸らしの時間'},
+  {k:'b.pours',    g:'淹れた記録', label:'お湯を注いだ回数'},
+  {k:'b.dripper',  g:'淹れた記録', label:'ドリッパー'},
+  {k:'b.filter',   g:'淹れた記録', label:'フィルター'}
+];
+const FIELD = Object.fromEntries(FIELDS.map(f => [f.k, f]));
+function appSettings(){ return DataStore.meta.settings; }
+function visible(k){
+  const f = FIELD[k]; if (!f || f.fixed) return true;
+  const st = appSettings();
+  if (Object.prototype.hasOwnProperty.call(st.fields, k)) return !!st.fields[k];
+  return st.mode === 'pro' || !!f.easy;
+}
+function applyVisibility(root = document){
+  $$('[data-field]', root).forEach(el => el.classList.toggle('fhide', !visible(el.dataset.field)));
+  $$('fieldset[data-autohide]', root).forEach(fs =>
+    fs.classList.toggle('fhide', !$$('[data-field]', fs).some(el => !el.classList.contains('fhide'))));
+}
+async function setMode(mode){
+  const st = appSettings();
+  st.mode = mode; st.fields = {};          // 項目の個別設定は、そのモードの最初の状態にもどす
+  await DataStore.saveMeta();
+  afterSettingsChange();
+}
+function afterSettingsChange(){
+  applyVisibility();
+  buildSortOptions();
+  renderSettings();
+  refreshAll();
+  if (!$('#sheet-fields').hidden) renderFieldsSheet();
+}
+function askMode(then){
+  openModal(`<h2>どちらのモードで使いますか？</h2>
+    <p class="small muted">あとから「設定」でいつでも変えられます。</p>
+    <div class="mode-pick" style="grid-template-columns:1fr">
+      <button type="button" class="mode-card" data-askmode="easy"><b>かんたんモード</b><span>豆の名前、お店、評価、感想メモなど、基本の項目だけで気軽に</span></button>
+      <button type="button" class="mode-card" data-askmode="pro"><b>こだわりモード</b><span>ミルのノッチ数、湯温、抽出時間なども細かく記録したい人に</span></button>
+    </div>`);
+  $$('[data-askmode]', $('#modal-box')).forEach(b => b.addEventListener('click', async () => {
+    closeModal(); await setMode(b.dataset.askmode); toast(b.dataset.askmode === 'pro' ? 'こだわりモードにしました' : 'かんたんモードにしました'); then && then();
+  }));
+}
+$('#mode-pick').addEventListener('click', async e => {
+  const b = e.target.closest('[data-mode]'); if (!b) return;
+  await setMode(b.dataset.mode);
+  toast(b.dataset.mode === 'pro' ? 'こだわりモードにしました' : 'かんたんモードにしました');
+});
+$('#btn-fields').addEventListener('click', () => { renderFieldsSheet(); openSheet($('#sheet-fields')); });
+function renderFieldsSheet(){
+  const groups = {};
+  FIELDS.filter(f => !f.fixed).forEach(f => (groups[f.g] ||= []).push(f));
+  $('#fields-body').innerHTML = `<p class="small" style="margin:0 0 10px">いまのモード：<b>${appSettings().mode === 'pro' ? 'こだわりモード' : 'かんたんモード'}</b></p>` +
+    Object.entries(groups).map(([g, list]) => `<div class="field-group"><h3>${g}</h3>${list.map(f => `
+      <label class="field-row"><span>${esc(f.label)}${f.hint ? `<small>${esc(f.hint)}</small>` : ''}</span>
+        <span class="switch"><input type="checkbox" data-fk="${f.k}" ${visible(f.k) ? 'checked' : ''}><span></span></span></label>`).join('')}</div>`).join('');
+}
+$('#fields-body').addEventListener('change', async e => {
+  const k = e.target.dataset.fk; if (!k) return;
+  appSettings().fields[k] = e.target.checked;
+  await DataStore.saveMeta();
+  afterSettingsChange();
+});
+$('#fields-reset').addEventListener('click', async () => {
+  appSettings().fields = {}; await DataStore.saveMeta(); afterSettingsChange(); toast('最初の状態にもどしました');
+});
+
+/* ============================================================
+  マイ器具
+============================================================ */
+const GEAR_KINDS = {mill:'ミル', dripper:'ドリッパー', filter:'フィルター', other:'そのほか'};
+function gearList(kind){ return DataStore.meta.gear.filter(g => !kind || g.kind === kind); }
+function gearById(id){ return DataStore.meta.gear.find(g => g.id === id); }
+function renderGear(){
+  const list = DataStore.meta.gear;
+  $('#gear-list').innerHTML = list.length ? Object.keys(GEAR_KINDS).flatMap(k => gearList(k)).map(g => `
+    <div class="gear-row"><span class="gname"><span class="gkind">${GEAR_KINDS[g.kind] || ''}</span>${esc(g.name)}${g.kind === 'mill' && g.maxNotch ? `<span class="small muted">（最大 ${esc(g.maxNotch)}）</span>` : ''}</span>
+      <button type="button" data-gedit="${esc(g.id)}">なおす</button><button type="button" data-gdel="${esc(g.id)}">消す</button></div>`).join('')
+    : '<p class="muted small">まだ登録がありません。</p>';
+}
+function gearDialog(g){
+  const cur = g || {kind:'mill', name:'', maxNotch:''};
+  openModal(`<h2>${g ? '器具をなおす' : '器具を登録する'}</h2>
+    <div style="text-align:left">
+      <label class="f">種類<select class="f-input" id="gd-kind">${Object.entries(GEAR_KINDS).map(([k, v]) => `<option value="${k}" ${k === cur.kind ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label class="f">名前<input class="f-input" id="gd-name" value="${esc(cur.name)}" placeholder="例：コマンダンテ C40"></label>
+      <label class="f" id="gd-max-wrap">最大のノッチ数 <span class="hint">（ミルのとき）</span><input class="f-input" id="gd-max" type="number" inputmode="numeric" min="1" value="${esc(cur.maxNotch ?? '')}"></label>
+    </div>
+    <button type="button" class="btn primary block" id="gd-save">保存する</button>
+    <button type="button" class="btn block" data-modal="close">やめる</button>`);
+  const paint = () => { $('#gd-max-wrap').hidden = $('#gd-kind').value !== 'mill'; };
+  $('#gd-kind').addEventListener('change', paint); paint();
+  $('#gd-save').addEventListener('click', async () => {
+    const name = $('#gd-name').value.trim();
+    if (!name) return toast('名前を入れてください');
+    const kind = $('#gd-kind').value;
+    const max = kind === 'mill' && $('#gd-max').value ? Number($('#gd-max').value) : null;
+    if (g){ Object.assign(g, {kind, name, maxNotch: max}); }
+    else DataStore.meta.gear.push({id: 'g' + newId().slice(1), kind, name, maxNotch: max});
+    await DataStore.saveMeta(); gearVersion++;
+    closeModal(); renderGear(); refreshAll(); toast('登録しました');
+  });
+}
+$('#btn-gear-add').addEventListener('click', () => gearDialog(null));
+$('#gear-list').addEventListener('click', async e => {
+  const ed = e.target.closest('[data-gedit]'), del = e.target.closest('[data-gdel]');
+  if (ed) gearDialog(gearById(ed.dataset.gedit));
+  if (del){
+    const g = gearById(del.dataset.gdel);
+    if (!g || !confirm(`「${g.name}」を消します。これまでの淹れた記録には名前が残ります。`)) return;
+    DataStore.meta.gear = DataStore.meta.gear.filter(x => x !== g);
+    await DataStore.saveMeta(); gearVersion++; renderGear(); refreshAll();
+  }
+});
+let gearVersion = 0;
+
+/* ============================================================
+  淹れた記録（1つの豆の中に何回でも）
+  bean.brews = [{id, at, method, methodOther, rating(1-10), note,
+                 millId, millName, notch, dose, temp, time(秒), water, bloom, pours,
+                 dripperId, dripperName, filterId, filterName, updatedAt}]
+============================================================ */
+const METHODS = [
+  {k:'hand',     label:'ハンドドリップ', c:'#a0522d', keys:['ハンドドリップ','ドリップ','handdrip','pourover','drip']},
+  {k:'press',    label:'フレンチプレス', c:'#5b6b3a', keys:['フレンチプレス','frenchpress','プレス']},
+  {k:'aero',     label:'エアロプレス',   c:'#4f6d7a', keys:['エアロプレス','aeropress']},
+  {k:'espresso', label:'エスプレッソ',   c:'#3b2314', keys:['エスプレッソ','espresso']},
+  {k:'nel',      label:'ネルドリップ',   c:'#8a6d3b', keys:['ネルドリップ','ネル','nel','flannel']},
+  {k:'cold',     label:'水出し',         c:'#3d7a8a', keys:['水出し','coldbrew','コールドブリュー','アイス']},
+  {k:'other',    label:'その他',         c:'#7d7468', keys:[]}
+];
+const METHOD = Object.fromEntries(METHODS.map(m => [m.k, m]));
+function methodLabel(br){ return br.method === 'other' ? (br.methodOther || 'その他') : (METHOD[br.method]?.label || ''); }
+function methodTag(br){
+  if (!br.method) return '';
+  return `<span class="mtag" style="background:${METHOD[br.method]?.c || '#7d7468'}">${esc(methodLabel(br))}</span>`;
+}
+const BEAN_ICON = on => `<svg class="bm${on ? ' on' : ''}" viewBox="0 0 20 28" aria-hidden="true"><ellipse cx="10" cy="14" rx="8" ry="12"/><path d="M10 3 C 5 10, 15 18, 10 25"/></svg>`;
+function beanMarks(n){ return n ? `<span title="${n} / 10">${Array.from({length:10}, (_, i) => BEAN_ICON(i < n)).join('')}<span class="rate-num">${n}</span></span>` : ''; }
+function beanMarksShort(n){ return n ? `${BEAN_ICON(true)}<span class="rate-num">${n}/10</span>` : ''; }
+function brewsOf(b){ return Array.isArray(b.brews) ? b.brews : []; }
+function bestBrew(b){
+  let best = null;
+  brewsOf(b).forEach(br => { if (br.rating && (!best || br.rating > best.rating || (br.rating === best.rating && (br.at || '') > (best.at || '')))) best = br; });
+  return best;
+}
+function bestRating(b){ return bestBrew(b)?.rating || 0; }
+function latestBrew(b){ return brewsOf(b).slice().sort((x, y) => (y.at || '').localeCompare(x.at || ''))[0] || null; }
+function nowLocal(){ const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); }
+function fmtDateTime(s){
+  if (!s) return '';
+  const [d, t] = s.split('T');
+  return fmtDate(d) + (t ? ' ' + t.slice(0, 5).replace(/^0/, '') : '');
+}
+function fmtTime(sec){ if (sec == null || sec === '') return ''; const m = Math.floor(sec / 60), s = sec % 60; return (m ? m + '分' : '') + (s || !m ? s + '秒' : ''); }
+function gearName(br, kind){
+  const g = gearById(br[kind + 'Id']);
+  return g ? g.name : (br[kind + 'Name'] || '');
+}
+function millText(br){
+  const g = gearById(br.millId);
+  const max = g?.maxNotch;
+  const name = gearName(br, 'mill');
+  const notch = br.notch != null && br.notch !== '' ? (max ? `${br.notch}/${max}` : `${br.notch}`) : '';
+  return [name, notch ? `ノッチ ${notch}` : ''].filter(Boolean).join(' ');
+}
+// こだわりの条件を、見えている項目だけ1行にまとめる
+function brewProText(br){
+  const parts = [];
+  if (visible('b.mill') && millText(br)) parts.push('ミル：' + millText(br));
+  if (visible('b.dose') && br.dose != null) parts.push(`豆 ${br.dose}g`);
+  if (visible('b.temp') && br.temp != null) parts.push(`${br.temp}℃`);
+  if (visible('b.time') && br.time != null) parts.push(`抽出 ${fmtTime(br.time)}`);
+  if (visible('b.water') && br.water != null) parts.push(`${br.water}ml`);
+  if (visible('b.bloom') && br.bloom != null) parts.push(`蒸らし ${br.bloom}秒`);
+  if (visible('b.pours') && br.pours != null) parts.push(`注ぎ ${br.pours}回`);
+  if (visible('b.dripper') && gearName(br, 'dripper')) parts.push('ドリッパー：' + gearName(br, 'dripper'));
+  if (visible('b.filter') && gearName(br, 'filter')) parts.push('フィルター：' + gearName(br, 'filter'));
+  return parts.map(esc).join(' ・ ');
+}
+function brewCardHTML(b, br, isBest){
+  const top = [
+    visible('b.method') ? methodTag(br) : '',
+    visible('b.at') && br.at ? `<span>${esc(fmtDateTime(br.at))}</span>` : '',
+    isBest ? '<span class="best-badge">ベスト</span>' : ''
+  ].filter(Boolean).join('');
+  const pro = brewProText(br);
+  return `<div class="brew${isBest ? ' best' : ''}" data-brew="${esc(br.id)}" tabindex="0">
+    ${top ? `<div class="brew-top">${top}</div>` : ''}
+    ${visible('b.rating') && br.rating ? `<div>${beanMarks(br.rating)}</div>` : ''}
+    ${visible('b.note') && br.note ? `<div class="brew-note">${esc(br.note)}</div>` : ''}
+    ${pro ? `<div class="brew-pro">${pro}</div>` : ''}
+    ${!top && !br.rating && !br.note && !pro ? '<div class="small muted">（中身のない記録）</div>' : ''}
+  </div>`;
+}
+function brewsSectionHTML(b){
+  const list = brewsOf(b).slice().sort((x, y) => (y.at || '').localeCompare(x.at || ''));
+  const best = list.filter(br => br.rating).length > 1 ? bestBrew(b) : null;   // 2回以上評価したときにベスト
+  return `<div class="card">
+    <h3 style="margin:0 0 4px">淹れた記録 <span class="small muted">${list.length ? list.length + '回' : ''}</span></h3>
+    ${list.length ? list.map(br => brewCardHTML(b, br, best && br.id === best.id)).join('') : '<p class="muted small" style="margin:4px 0">まだありません。淹れたら記録してみましょう。</p>'}
+    <div class="brew-actions">
+      <button type="button" class="btn primary block" id="brew-add">＋ 淹れた記録を足す</button>
+      ${list.length ? '<button type="button" class="btn block" id="brew-copy">⎘ 前回の条件をコピーして淹れる</button>' : ''}
+    </div>
+  </div>`;
+}
+
+/* ---- 淹れた記録の入力 ---- */
+const brewForm = $('#brew-form');
+let brewCtx = null;   // {beanId, brewId}
+let brewState = {method:'', rating:0};
+function buildBrewParts(){
+  $('#method-pick').innerHTML = METHODS.map(m => `<button type="button" data-m="${m.k}" style="--mc:${m.c}">${m.label}</button>`).join('');
+  $('#bean-rate').innerHTML = Array.from({length:10}, (_, i) => `<button type="button" data-v="${i + 1}" aria-label="評価 ${i + 1}">${BEAN_ICON(false)}${i + 1}</button>`).join('');
+}
+function fillGearSelect(sel, kind, id, fallbackName){
+  const list = gearList(kind);
+  let opts = '<option value="">（なし）</option>' + list.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
+  if (id && !gearById(id) && fallbackName) opts += `<option value="${esc(id)}">${esc(fallbackName)}（消した器具）</option>`;
+  opts += '<option value="__new">＋ 新しく登録する</option>';
+  sel.innerHTML = opts;
+  sel.value = id || '';
+}
+function paintBrewForm(){
+  $$('#method-pick button').forEach(b => {
+    const on = b.dataset.m === brewState.method;
+    b.classList.toggle('on', on);
+    b.style.background = on ? METHOD[b.dataset.m].c : '';
+    b.style.borderColor = on ? METHOD[b.dataset.m].c : '';
+  });
+  $('#method-other-wrap').hidden = brewState.method !== 'other';
+  $$('#bean-rate button').forEach(b => { const on = +b.dataset.v <= brewState.rating; b.classList.toggle('on', on); $('.bm', b).classList.toggle('on', on); });
+  $$('.gear-sel', brewForm).forEach(sel => { $(`.gear-new[data-for="${sel.dataset.kind}"]`, brewForm).hidden = sel.value !== '__new'; });
+  const mill = gearById(brewForm.mill.value);
+  const max = brewForm.mill.value === '__new' ? brewForm.millNewMax.value : mill?.maxNotch;
+  $('#notch-max').textContent = max ? `（最大 ${max}）` : '';
+}
+$('#method-pick').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  brewState.method = brewState.method === b.dataset.m ? '' : b.dataset.m; paintBrewForm();
+});
+$('#bean-rate').addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  brewState.rating = brewState.rating === +b.dataset.v ? 0 : +b.dataset.v; paintBrewForm();
+});
+brewForm.addEventListener('change', e => { if (e.target.classList.contains('gear-sel') || e.target.name === 'millNewMax') paintBrewForm(); });
+brewForm.millNewMax.addEventListener('input', paintBrewForm);
+
+function openBrewForm(beanId, brewId, copyFrom){
+  const bean = DataStore.get(beanId); if (!bean) return;
+  const br = brewId ? brewsOf(bean).find(x => x.id === brewId) : null;
+  const src = br || copyFrom || {};
+  brewCtx = {beanId, brewId: br ? br.id : null};
+  brewForm.reset();
+  $('#brew-title').textContent = br ? '淹れた記録をなおす' : '淹れた記録を足す';
+  $('#brew-bean').textContent = beanTitle(bean) + (copyFrom ? '　（前回の条件をコピーしました）' : '');
+  brewForm.at.value = br ? (br.at || '') : nowLocal();
+  brewForm.methodOther.value = src.methodOther || '';
+  brewForm.note.value = br ? (br.note || '') : '';
+  ['notch','dose','temp','water','bloom','pours'].forEach(k => { brewForm[k].value = src[k] ?? ''; });
+  brewForm.timeMin.value = src.time != null ? Math.floor(src.time / 60) : '';
+  brewForm.timeSec.value = src.time != null ? src.time % 60 : '';
+  ['mill','dripper','filter'].forEach(k => fillGearSelect(brewForm[k], k, src[k + 'Id'], src[k + 'Name']));
+  brewState = {method: src.method || '', rating: br ? (br.rating || 0) : 0};
+  $('#btn-brew-delete').hidden = !br;
+  paintBrewForm();
+  applyVisibility($('#sheet-brew'));
+  openSheet($('#sheet-brew'));
+}
+brewForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const bean = DataStore.get(brewCtx?.beanId); if (!bean) return;
+  const num = v => v === '' || v == null ? null : Math.max(0, Number(v));
+  // 新しい器具の登録
+  const gearOut = {};
+  let gearAdded = false;
+  for (const kind of ['mill','dripper','filter']){
+    let id = brewForm[kind].value;
+    if (id === '__new'){
+      const name = brewForm[kind + 'NewName'].value.trim();
+      if (name){
+        const g = {id: 'g' + newId().slice(1), kind, name, maxNotch: kind === 'mill' ? num(brewForm.millNewMax.value) : null};
+        DataStore.meta.gear.push(g); id = g.id; gearAdded = true;
+      } else id = '';
+    }
+    gearOut[kind + 'Id'] = id;
+    gearOut[kind + 'Name'] = gearById(id)?.name || (id ? (brewsOf(bean).find(x => x[kind + 'Id'] === id)?.[kind + 'Name'] || '') : '');
+  }
+  if (gearAdded){ await DataStore.saveMeta(); gearVersion++; }
+  const tm = num(brewForm.timeMin.value), ts = num(brewForm.timeSec.value);
+  const old = brewCtx.brewId ? brewsOf(bean).find(x => x.id === brewCtx.brewId) : {};
+  const br = {
+    ...old,
+    id: brewCtx.brewId || 'r' + newId().slice(1),
+    at: brewForm.at.value || '',
+    method: brewState.method, methodOther: brewState.method === 'other' ? brewForm.methodOther.value.trim() : '',
+    rating: brewState.rating || null,
+    note: brewForm.note.value.trim(),
+    notch: num(brewForm.notch.value), dose: num(brewForm.dose.value), temp: num(brewForm.temp.value),
+    time: tm == null && ts == null ? null : (tm || 0) * 60 + (ts || 0),
+    water: num(brewForm.water.value), bloom: num(brewForm.bloom.value), pours: num(brewForm.pours.value),
+    ...gearOut,
+    updatedAt: new Date().toISOString()
+  };
+  const brews = brewsOf(bean).filter(x => x.id !== br.id).concat(br);
+  try { await DataStore.upsert({...bean, brews}); }
+  catch(err){ return toast('保存できませんでした'); }
+  closeSheet($('#sheet-brew'));
+  refreshAll(); openDetail(bean.id);
+  toast('淹れた記録を保存しました');
+  checkTitles();
+});
+$('#btn-brew-delete').addEventListener('click', async () => {
+  const bean = DataStore.get(brewCtx?.beanId); if (!bean || !brewCtx.brewId) return;
+  if (!confirm('この淹れた記録を消します。よろしいですか？')) return;
+  await DataStore.upsert({...bean, brews: brewsOf(bean).filter(x => x.id !== brewCtx.brewId)});
+  closeSheet($('#sheet-brew')); refreshAll(); openDetail(bean.id); toast('消しました');
 });
 
 /* ============================================================
@@ -1824,7 +2552,7 @@ function countryStyle(name){
 }
 function beanButtons(list){
   return sortBeans(list.slice(), 'date-desc').map(b =>
-    `<button type="button" class="pop-item" data-open="${esc(b.id)}">${b.fav ? '★ ' : ''}${esc(b.name)}
+    `<button type="button" class="pop-item" data-open="${esc(b.id)}">${b.fav ? '★ ' : ''}${esc(beanTitle(b))}
       <small>${esc([areaName(b), b.roast ? ROASTS[b.roast-1] : '', fmtDate(b.date)].filter(Boolean).join('・'))}</small></button>`).join('');
 }
 function countryPopupHTML(name){
@@ -1854,11 +2582,20 @@ function areaPopupHTML(a){
 }
 
 function renderMap(fit){
-  const beans = DataStore.beans;
   const got = collectedAreaIds();
+  // 検索・絞り込み中は、当てはまる豆の産地だけを目立たせる
+  const searching = isFiltering();
+  const beans = searching ? filteredResults().map(r => r.b) : DataStore.beans;
+  const hitAreas = searching ? collectedAreaIds(beans) : null;
+  const ms = $('#map-search');
+  ms.hidden = !searching;
+  if (searching) ms.innerHTML = `<span>🔍 当てはまる豆 ${beans.length}件の産地を表示中</span><button type="button" id="map-search-clear">解除</button>`;
   $('#stat-areas').textContent = got.size;
   $('#stat-areas-all').textContent = TOTAL_AREAS;
   $('#stat-countries').textContent = computeStats().countries;
+  if (searching) $('#map-search-clear').addEventListener('click', () => {
+    listState.q = ''; $('#q').value = ''; Object.keys(filters).forEach(k => { filters[k] = undefined; }); renderList(); renderMap(false);
+  });
   if (!map) return;
 
   Object.entries(countryLayers).forEach(([name, lyr]) => lyr.setStyle(countryStyle(name)));
@@ -1875,7 +2612,7 @@ function renderMap(fit){
     L.marker(a.ll, {
       title: a.name, zIndexOffset: on ? 200 : 0,
       icon: L.divIcon({className:'', iconSize:[20,20], iconAnchor:[10,10], popupAnchor:[0,-8],
-        html:`<div class="stamp${on ? ' on' : ''}${isNew ? ' new' : ''}"></div>`})
+        html:`<div class="stamp${on ? ' on' : ''}${isNew ? ' new' : ''}${hitAreas ? (hitAreas.has(a.id) ? ' hit' : ' dim') : ''}"></div>`})
     }).bindPopup(() => areaPopupHTML(a), {maxHeight: 320, autoPanPaddingTopLeft: [10, 60]}).addTo(stampLayer);
   });
   if (changed){ DataStore.meta.stampsSeen = [...seen]; DataStore.saveMeta(); }
@@ -2004,7 +2741,8 @@ $('#modal').addEventListener('click', e => {
 ============================================================ */
 $('#btn-export').addEventListener('click', async () => {
   const data = {app: 'coffee-bean-note', version: SCHEMA, exportedAt: new Date().toISOString(),
-                beans: DataStore.beans, titles: DataStore.meta.titles};
+                beans: DataStore.beans, titles: DataStore.meta.titles,
+                gear: DataStore.meta.gear, settings: DataStore.meta.settings};
   const fileName = `coffee-backup-${todayStr()}.json`;
   const text = JSON.stringify(data, null, 2);
   // スマホ（特にiPhoneのSafari）は「共有」から「"ファイル"に保存」できるようにする
@@ -2029,19 +2767,20 @@ let pendingImport = null;
 $('#import-file').addEventListener('change', async e => {
   const file = e.target.files[0]; e.target.value = '';
   if (!file) return;
-  let list, titles = {};
+  let list, titles = {}, gear = [];
   try {
     const data = JSON.parse(await file.text());
     list = Array.isArray(data) ? data : data.beans;   // 最初の版のファイルも読める
     if (!Array.isArray(list)) throw new Error('format');
     titles = (!Array.isArray(data) && data.titles) || {};
+    gear = (!Array.isArray(data) && Array.isArray(data.gear)) ? data.gear.filter(g => g && g.id && g.name) : [];
     list = list.filter(isBean);
   } catch(err){
     return toast('このファイルは読み込めませんでした');
   }
-  pendingImport = {list, titles};
+  pendingImport = {list, titles, gear};
   openModal(`<h2>バックアップを読み込む</h2>
-    <p>ファイルの記録：<b>${list.length}</b>件<br>いまの記録：<b>${DataStore.beans.length}</b>件</p>
+    <p>ファイルの記録：<b>${list.length}</b>件（淹れた記録 ${list.reduce((n, b) => n + brewsOf(b).length, 0)}回・マイ器具 ${gear.length}件）<br>いまの記録：<b>${DataStore.beans.length}</b>件</p>
     <button type="button" class="btn primary block" data-import="add">今の記録に追加する</button>
     <p class="small muted" style="margin-top:4px">同じ記録は二重になりません。</p>
     <button type="button" class="btn danger block" data-import="replace">置き換える</button>
@@ -2051,19 +2790,25 @@ $('#import-file').addEventListener('change', async e => {
 $('#modal').addEventListener('click', async e => {
   const b = e.target.closest('[data-import]'); if (!b || !pendingImport) return;
   const mode = b.dataset.import;
-  const {list, titles} = pendingImport; pendingImport = null;
+  const {list, titles, gear} = pendingImport; pendingImport = null;
   closeModal();
   let r;
   try { r = await DataStore.importMany(list, mode); }
   catch(err){ return toast('保存する場所がいっぱいで、読み込めませんでした'); }
-  if (mode === 'replace'){ DataStore.meta.titles = {...titles}; DataStore.meta.stampsSeen = []; }
-  else Object.entries(titles).forEach(([k, v]) => { if (!DataStore.meta.titles[k] || v < DataStore.meta.titles[k]) DataStore.meta.titles[k] = v; });
+  if (mode === 'replace'){ DataStore.meta.titles = {...titles}; DataStore.meta.stampsSeen = []; DataStore.meta.gear = gear.slice(); }
+  else {
+    Object.entries(titles).forEach(([k, v]) => { if (!DataStore.meta.titles[k] || v < DataStore.meta.titles[k]) DataStore.meta.titles[k] = v; });
+    gear.forEach(g => { if (!DataStore.meta.gear.some(x => x.id === g.id || (x.kind === g.kind && x.name === g.name))) DataStore.meta.gear.push(g); });
+  }
+  gearVersion++; renderGear();
   await DataStore.saveMeta();
   refreshAll(); renderSettings();
   toast(mode === 'replace' ? `置き換えました（${r.added}件）` : `読み込みました（追加 ${r.added}件${r.same ? `・同じ記録 ${r.same}件はそのまま` : ''}）`);
   checkTitles();
 });
 function renderSettings(){
+  $$('#mode-pick [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === appSettings().mode));
+  renderGear();
   const n = DataStore.beans.length;
   const bytes = ((localStorage.getItem(LocalBackend.KEY) || '').length + (localStorage.getItem(LocalBackend.META_KEY) || '').length) * 2;
   const photos = DataStore.beans.filter(b => b.photo).length;
@@ -2075,17 +2820,20 @@ function renderSettings(){
   はじめに
 ============================================================ */
 function refreshAll(){
-  fillCountryFilter();
   renderList();
   renderMap(false);
   if (currentView === 'titles') renderTitles();
 }
 (async function start(){
-  fillRoastFilter();
   buildFormParts();
+  buildBrewParts();
   await DataStore.init();
+  applyVisibility();
+  buildSortOptions();
   refreshAll();
-  checkTitles();
+  // 初めて開いたときは、モードを聞いてから称号を確かめる
+  if (!appSettings().mode) askMode(() => checkTitles());
+  else checkTitles();
 })();
 </script>
 </body>

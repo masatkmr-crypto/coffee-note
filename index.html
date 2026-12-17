@@ -433,6 +433,11 @@ textarea.f-input{min-height:96px;resize:vertical}
 .login-form .show-pw{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px}
 .login-form .show-pw input{width:22px;height:22px}
 .btn.google{background:#fff}
+.move-bar{height:16px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);overflow:hidden;margin:14px 0 6px}
+.move-bar span{display:block;height:100%;background:var(--accent);transition:width .3s}
+.move-count{font-size:18px}
+.move-failed{text-align:left;padding-left:1.2em;max-height:40vh;overflow:auto}
+.move-failed li{margin:6px 0}
 .or-line{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:14px;margin:12px 0 0}
 .or-line::before,.or-line::after{content:"";flex:1;border-top:1px solid var(--line)}
 </style>
@@ -1500,10 +1505,31 @@ function mergeBeans(current, incoming, mode){
       if ((b.updatedAt || '') > (next[i].updatedAt || '')){ next[i] = b; changed.push(b); }
       same++; continue;
     }
-    if (next.some(x => beanSignature(x) === beanSignature(b))){ same++; continue; }
+    const j = next.findIndex(x => beanSignature(x) === beanSignature(b));
+    if (j >= 0){
+      // IDはちがうが同じ豆：新しく直したほうを残し、淹れた記録と写真は両方から集める（消さない）
+      const cur = next[j];
+      const bNewer = (b.updatedAt || '') > (cur.updatedAt || '');
+      const newer = bNewer ? b : cur, older = bNewer ? cur : b;
+      const merged = {...newer, id: cur.id, createdAt: cur.createdAt || b.createdAt};
+      if (!merged.photo && older.photo) merged.photo = older.photo;
+      if (Array.isArray(cur.brews) || Array.isArray(b.brews)) merged.brews = unionBrews(cur, b);
+      if (JSON.stringify(merged) !== JSON.stringify(cur)){ next[j] = merged; changed.push(merged); }
+      same++; continue;
+    }
     next.push(b); changed.push(b); added++;
   }
   return {next, changed, added, same};
+}
+
+function unionBrews(a, b){
+  const map = new Map();
+  [...(a.brews || []), ...(b.brews || [])].forEach(w => {
+    const k = w.id || JSON.stringify(w);
+    const o = map.get(k);
+    if (!o || (w.updatedAt || '') > (o.updatedAt || '')) map.set(k, w);
+  });
+  return [...map.values()];
 }
 
 const DataStore = {
@@ -2821,6 +2847,7 @@ function renderTitles(){
 function openModal(html){ $('#modal-box').innerHTML = html; $('#modal').hidden = false; }
 function closeModal(){ $('#modal').hidden = true; $('#modal-box').innerHTML = ''; }
 $('#modal').addEventListener('click', e => {
+  if (modalLocked) return;   // 引っ越しの途中は閉じない
   if (e.target.id === 'modal') return closeModal();
   const b = e.target.closest('[data-modal]'); if (!b) return;
   if (b.dataset.modal === 'close') closeModal();
@@ -2835,14 +2862,18 @@ $('#btn-export').addEventListener('click', async () => {
                 beans: DataStore.beans, titles: DataStore.meta.titles,
                 gear: DataStore.meta.gear, settings: DataStore.meta.settings};
   const fileName = `coffee-backup-${todayStr()}.json`;
-  const text = JSON.stringify(data, null, 2);
-  // スマホ（特にiPhoneのSafari）は「共有」から「"ファイル"に保存」できるようにする
-  const isPhone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (isPhone && navigator.canShare){
+  const r = await saveTextFile(JSON.stringify(data, null, 2), fileName, true);
+  if (r === 'shared') toast('バックアップを書き出しました');
+  if (r === 'downloaded') toast(`「${fileName}」を書き出しました`);
+});
+function isPhoneDevice(){ return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+// ファイルとして保存する。allowShare のときスマホ（特にiPhoneのSafari）は「共有」から「"ファイル"に保存」
+async function saveTextFile(text, fileName, allowShare){
+  if (allowShare && isPhoneDevice() && navigator.canShare){
     const file = new File([text], fileName, {type: 'application/json'});
     if (navigator.canShare({files: [file]})){
-      try { await navigator.share({files: [file], title: fileName}); toast('バックアップを書き出しました'); return; }
-      catch(err){ if (err.name === 'AbortError') return; /* 共有できなければ、ふつうの保存へ */ }
+      try { await navigator.share({files: [file], title: fileName}); return 'shared'; }
+      catch(err){ if (err.name === 'AbortError') return 'cancel'; /* 共有できなければ、ふつうの保存へ */ }
     }
   }
   const blob = new Blob([text], {type: 'application/json'});
@@ -2851,8 +2882,8 @@ $('#btn-export').addEventListener('click', async () => {
   a.download = fileName;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  toast(`「${fileName}」を書き出しました`);
-});
+  return 'downloaded';
+}
 $('#btn-import').addEventListener('click', () => $('#import-file').click());
 let pendingImport = null;
 $('#import-file').addEventListener('change', async e => {
@@ -2871,8 +2902,8 @@ $('#import-file').addEventListener('change', async e => {
   }
   pendingImport = {list, titles, gear};
   openModal(`<h2>バックアップを読み込む</h2>
-    <p>ファイルの記録：<b>${list.length}</b>件（淹れた記録 ${list.reduce((n, b) => n + brewsOf(b).length, 0)}回・マイ器具 ${gear.length}件）<br>いまの記録：<b>${DataStore.beans.length}</b>件</p>
-    <button type="button" class="btn primary block" data-import="add">今の記録に追加する</button>
+    <p>ファイルの記録：<b>${list.length}</b>件（淹れた記録 ${list.reduce((n, b) => n + brewsOf(b).length, 0)}回・マイ器具 ${gear.length}件）<br>${DataStore.where === 'cloud' ? 'アカウントの記録' : 'いまの記録'}：<b>${DataStore.beans.length}</b>件</p>
+    <button type="button" class="btn primary block" data-import="add">${DataStore.where === 'cloud' ? 'アカウントに取り込む（今の記録に追加）' : '今の記録に追加する'}</button>
     <p class="small muted" style="margin-top:4px">同じ記録は二重になりません。</p>
     <button type="button" class="btn danger block" data-import="replace">置き換える</button>
     <p class="small muted" style="margin-top:4px">いまの記録はなくなり、ファイルの中身だけになります。</p>
@@ -2883,6 +2914,8 @@ $('#modal').addEventListener('click', async e => {
   const mode = b.dataset.import;
   const {list, titles, gear} = pendingImport; pendingImport = null;
   closeModal();
+  // ログイン中に「追加」するときは、進み具合を見ながらアカウントに取り込む
+  if (mode === 'add' && DataStore.where === 'cloud') return runMove({file: {list, titles, gear}});
   let r;
   try { r = await DataStore.importMany(list, mode); }
   catch(err){ return toast('保存する場所がいっぱいで、読み込めませんでした'); }
@@ -2932,7 +2965,7 @@ const firebaseConfig = {
 const FB_BASE = 'https://www.gstatic.com/firebasejs/13.5.1/';
 const PUBLIC_URL = 'https://masatkmr-crypto.github.io/coffee-note/';
 const ACCOUNT_KEY = 'coffeeNote.account.v1';   // 前回ログインしていたか（次に開いたとき、すぐアカウントの記録を出すため）
-const MOVED_KEY = 'coffeeNote.moved.v1';       // この機器で「引っ越し」を聞いたか（アカウントごと）
+const MOVED_KEY = 'coffeeNote.moved.v1';       // ひとつ前の版で使っていた「引っ越しを聞いたか」の印（読むだけ）
 
 function readJSON(key, fallback){ try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; } catch(e){ return fallback; } }
 function writeJSON(key, v){ try { localStorage.setItem(key, JSON.stringify(v)); } catch(e){} }
@@ -2955,17 +2988,26 @@ const Cloud = {
         this.app = A.initializeApp(firebaseConfig);
         this.auth = U.getAuth(this.app);
         this.auth.languageCode = 'ja';
-        try {
-          // 電波がないときも使えるように、この機器にも控えを持つ
-          this.db = F.initializeFirestore(this.app, {
-            localCache: F.persistentLocalCache({tabManager: F.persistentMultipleTabManager()}),
-            ignoreUndefinedProperties: true
-          });
-        } catch(e){ this.db = F.getFirestore(this.app); }
+        this.makeDb();
         U.onAuthStateChanged(this.auth, user => Account.onUser(user));
       }).catch(err => { this.loading = null; throw err; });
     }
     await this.loading;
+  },
+  makeDb(){
+    const F = this.F;
+    try {
+      // 電波がないときも使えるように、この機器にも控えを持つ
+      this.db = F.initializeFirestore(this.app, {
+        localCache: F.persistentLocalCache({tabManager: F.persistentMultipleTabManager()}),
+        ignoreUndefinedProperties: true
+      });
+    } catch(e){ this.db = F.getFirestore(this.app); }
+  },
+  async clearDeviceCopy(){
+    try { await this.F.terminate(this.db); await this.F.clearIndexedDbPersistence(this.db); }
+    catch(e){ console.warn(e); }
+    this.makeDb();
   },
   uid(){ return Account.user?.uid; },
   beanRef(id){ return this.F.doc(this.db, 'users', this.uid(), 'beans', id); },
@@ -3250,7 +3292,14 @@ function openEmailLogin(){
 async function logout(){
   const doIt = async () => {
     closeModal();
-    try { await Cloud.U.signOut(Cloud.auth); toast('ログアウトしました。このブラウザの中の記録を表示しています'); }
+    const keepQueued = Account.pending();
+    try {
+      await Cloud.U.signOut(Cloud.auth);
+      // 同じ機器でほかの人がログインしても見えないよう、この機器に置いたアカウントの控えを消す
+      // （まだ送れていない分があるときは、次に同じ人がログインしたとき送れるように残す）
+      if (!keepQueued) await Cloud.clearDeviceCopy();
+      toast('ログアウトしました。このブラウザの中の記録を表示しています');
+    }
     catch(err){ toast(authMessage(err)); }
   };
   if (Account.pending()){
@@ -3270,51 +3319,230 @@ async function logout(){
   $('#logout-yes').addEventListener('click', doIt);
 }
 
-// ブラウザの中の記録を、アカウントへ引っ越す（ブラウザの中の記録は消さない）
-async function offerMove(auto){
-  if (Account.state !== 'on' || DataStore.where !== 'cloud') return;
-  const uid = Account.user.uid;
-  const moved = readJSON(MOVED_KEY, {});
-  if (auto && moved[uid]) return;
-  const local = (await LocalBackend.getAll()).filter(isBean).map(migrateBean);
+/* ============================================================
+  ログインなしの記録を、アカウントへ引っ越す
+  ・ブラウザの中の記録は、どんな場合でも消さない（引っ越し済みの印をつけて残す）
+  ・同じ記録（同じID、または名前・日付・国・お店が同じ）は二重にしない。中身が違えば新しく直したほうを残す
+  ・少しずつ送り、アカウントに届いたのを確かめながら進む。途中で止まっても、次に開いたとき続きから
+============================================================ */
+const MOVE_STATE_KEY = 'coffeeNote.moveState.v1';   // {uid: {choice:'later'|'never'|'done', status:'moving'|'failed'|'done', at, ids, failed}}
+const LOCAL_MOVED_KEY = 'coffeeNote.localMoved.v1'; // ブラウザの中の記録につける「引っ越し済み」の印 {beanId: {uid, at}}
+const MOVE_BATCH = 10;
+
+function deviceWord(){ return isPhoneDevice() ? 'このスマホ' : 'このパソコン'; }
+function moveStates(){ return readJSON(MOVE_STATE_KEY, {}); }
+function moveState(uid){
+  const st = moveStates()[uid];
+  if (st) return st;
+  // ひとつ前の版で「引っ越した／今はしない」を選んだ人の答えを引き継ぐ
+  const old = readJSON(MOVED_KEY, {})[uid];
+  return old === 'done' ? {choice: 'done'} : old === 'later' ? {choice: 'later'} : {};
+}
+function setMoveState(uid, patch){ const all = moveStates(); all[uid] = {...(all[uid] || {}), ...patch}; writeJSON(MOVE_STATE_KEY, all); }
+function localMovedMarks(){ return readJSON(LOCAL_MOVED_KEY, {}); }
+
+// 引っ越しの中身を作る。ほかのアカウントへ引っ越し済みの記録は入れない（同じ機器でほかの人がログインしたとき用）
+async function buildMovePlan(uid){
+  const marks = localMovedMarks();
+  const all = (await LocalBackend.getAll()).filter(isBean).map(migrateBean);
+  const local = all.filter(b => !marks[b.id] || marks[b.id].uid === uid);
+  const othersCount = all.length - local.length;
   const localMeta = normalizeMeta(await LocalBackend.getMeta());
+  if (othersCount){
+    // ほかの人が引っ越した記録がある機器では、称号やマイ器具はその人のものなので入れない
+    localMeta.titles = {}; localMeta.stampsSeen = [];
+    if (!local.length) localMeta.gear = [];
+  }
   const plan = mergeBeans(DataStore.beans, local, 'add');
   const newGear = localMeta.gear.filter(g => !DataStore.meta.gear.some(x => x.id === g.id || (x.kind === g.kind && x.name === g.name)));
-  if (!plan.changed.length && !newGear.length){
-    moved[uid] = 'done'; writeJSON(MOVED_KEY, moved);
-    if (!auto) toast(local.length ? 'このブラウザの記録は、もう全部アカウントに入っています' : 'このブラウザの中には、記録がありません');
+  return {all, local, localMeta, plan, newGear, othersCount};
+}
+
+let moveRunning = false;
+const askedMoveThisVisit = new Set();   // 「あとで」を選んだ人には、アプリを開き直したときにまた聞く
+let modalLocked = false;
+
+// auto: 開いたとき・ログインしたときに自動で聞く
+async function offerMove(auto){
+  if (Account.state !== 'on' || DataStore.where !== 'cloud' || moveRunning) return;
+  const uid = Account.user.uid;
+  const st = moveState(uid);
+  // 途中で止まっていた引っ越しは、確認なしで続きから
+  if (auto && st.status === 'moving') return runMove('resume');
+  if (auto && (st.choice === 'never' || st.status === 'failed' || askedMoveThisVisit.has(uid))) return;   // 失敗が残っているときは「設定」の「もう一度試す」から
+  const p = await buildMovePlan(uid);
+  const nothing = !p.plan.changed.length && !p.newGear.length;
+  if (auto && st.choice === 'done' && nothing) return;
+  if (nothing){
+    if (!auto) toast(p.local.length ? `${deviceWord()}の記録は、もう全部アカウントに入っています` : `${deviceWord()}には、引っ越す記録がありません`);
+    if (!st.choice) setMoveState(uid, {choice: 'done', status: 'done', at: new Date().toISOString()});
     return;
   }
-  // 称号のお祝いなどの小窓が出ていたら、引っ越しの確認を先に出す
-  openModal(`<h2>このブラウザの記録を、アカウントに引っ越しますか？</h2>
-    <p>このブラウザの中の記録：<b>${local.length}</b>件<br>アカウントにある記録：<b>${DataStore.beans.length}</b>件</p>
-    <p>アカウントに新しく入る記録：<b>${plan.added}</b>件${plan.changed.length > plan.added ? `（新しくなおした記録 ${plan.changed.length - plan.added}件も入れかえ）` : ''}${newGear.length ? `<br>マイ器具：${newGear.length}件` : ''}</p>
-    <p class="small muted">引っ越すと、パソコンでもスマホでも見られるようになります。同じ記録は二重になりません。<br>このブラウザの中の記録は、消さずにそのまま残します。</p>
+  if (auto) askedMoveThisVisit.add(uid);
+  openModal(`<h2>${p.local.length ? `${deviceWord()}に保存されている記録が${p.local.length}件あります。` : `${deviceWord()}に保存されているマイ器具などがあります。`}アカウントに引っ越しますか？</h2>
+    <p class="small">アカウントにある記録：${DataStore.beans.length}件<br>
+      新しく入る記録：<b>${p.plan.added}</b>件${p.plan.changed.length > p.plan.added ? `・まとめる記録：${p.plan.changed.length - p.plan.added}件` : ''}${p.newGear.length ? `・マイ器具：${p.newGear.length}件` : ''}</p>
+    <p class="small muted">同じ記録は二重になりません。中身がちがうときは、新しく直したほうを残します。<br>
+      引っ越す前に、念のためバックアップのファイルを書き出します。${deviceWord()}の中の記録は消さずに残します。</p>
+    ${p.othersCount ? `<p class="small muted">ほかのアカウントに引っ越し済みの記録 ${p.othersCount}件は入れません。</p>` : ''}
     <button type="button" class="btn primary block" id="move-yes">引っ越す</button>
-    <button type="button" class="btn block" id="move-no">今はしない</button>
-    <p class="small muted">あとからでも「設定」の「このブラウザの記録をアカウントに移す」でできます。</p>`);
-  $('#move-no').addEventListener('click', () => { moved[uid] = 'later'; writeJSON(MOVED_KEY, moved); closeModal(); });
-  $('#move-yes').addEventListener('click', () => {
-    closeModal();
-    if (Account.state !== 'on' || Account.user.uid !== uid) return;
-    // その間にほかの機器から増えた分も考えて、もう一度合わせ直す
-    const again = mergeBeans(DataStore.beans, local, 'add');
-    Cloud.saveBeans(again.changed);
-    DataStore.beans = again.next;
-    // 写真は、この機器の中に控える
-    local.forEach(b => { if (b.photo){ const c = DataStore.get(b.id) || DataStore.beans.find(x => beanSignature(x) === beanSignature(b)); if (c && !c.photo){ c.photo = b.photo; DevicePhotos.put(uid, c.id, b.photo); } } });
+    <button type="button" class="btn block" id="move-later">あとで</button>
+    <p class="small muted" style="margin-top:4px">次にアプリを開いたとき、もう一度聞きます。</p>
+    <button type="button" class="btn block" id="move-never">引っ越さない</button>
+    <p class="small muted" style="margin-top:4px">${deviceWord()}の記録はそのまま残し、もう聞きません。あとからでも「設定」から引っ越せます。</p>`);
+  $('#move-later').addEventListener('click', () => { setMoveState(uid, {choice: 'later'}); closeModal(); });
+  $('#move-never').addEventListener('click', () => { setMoveState(uid, {choice: 'never'}); closeModal(); toast('引っ越しはしません。「設定」からいつでも引っ越せます'); });
+  $('#move-yes').addEventListener('click', () => runMove('local'));
+}
+
+function moveProgress(title, done, total, note){
+  const pct = total ? Math.round(done / total * 100) : 100;
+  openModal(`<h2>${title}</h2>
+    <div class="move-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><span style="width:${pct}%"></span></div>
+    <p class="move-count"><b>${total}</b>件中 <b>${done}</b>件 終わりました</p>
+    <p class="small muted" id="move-note">${note || 'この画面のまま、少しお待ちください。'}</p>`);
+}
+
+// 送った分が、アカウントに届いたかを確かめながら進める
+function commitWatch(promise, onSlow){
+  let slow = setTimeout(onSlow, 8000);
+  return promise.finally(() => clearTimeout(slow));
+}
+
+// source: 'local'（このスマホの記録） / 'resume'（続きから） / 'retry'（もう一度試す） / {file: {list, titles, gear}}（バックアップから）
+async function runMove(source){
+  if (moveRunning || Account.state !== 'on') return;
+  const uid = Account.user.uid;
+  const fromFile = typeof source === 'object';
+  moveRunning = true; modalLocked = true;
+  try {
+    // 1. いちばん新しいアカウントの記録を、アカウントから直接読む（ほかの機器で増えた分も合わせるため）
+    moveProgress('引っ越しの準備をしています', 0, 0, 'アカウントの記録を確かめています…');
+    if (navigator.onLine){
+      try {
+        const snap = await withTimeout(Cloud.F.getDocsFromServer(Cloud.F.collection(Cloud.db, 'users', uid, 'beans')), 15000);
+        const photos = DevicePhotos.load(uid);
+        DataStore.beans = snap.docs.map(d => { const b = migrateBean({...d.data(), id: d.id}); if (photos[b.id]) b.photo = photos[b.id]; return b; });
+      } catch(e){ /* 読めなければ、この機器の控えで合わせる（IDで二重にはならない） */ }
+    }
+    let incoming, srcMeta;
+    if (fromFile){
+      incoming = source.file.list.filter(isBean).map(b => migrateBean({...b, id: b.id || newId()}));
+      srcMeta = normalizeMeta({titles: source.file.titles, gear: source.file.gear});
+    } else {
+      const p = await buildMovePlan(uid);
+      incoming = p.local; srcMeta = p.localMeta;
+      // 2. 念のため、引っ越す前にバックアップを書き出す（最初の1回だけ）
+      if (source === 'local'){
+        const data = {app: 'coffee-bean-note', version: SCHEMA, exportedAt: new Date().toISOString(),
+          beans: p.all, titles: p.localMeta.titles, gear: p.localMeta.gear, settings: p.localMeta.settings, stampsSeen: p.localMeta.stampsSeen};
+        try { await saveTextFile(JSON.stringify(data, null, 2), `coffee-backup-${todayStr()}-before-move.json`, false); } catch(e){}
+      }
+      setMoveState(uid, {status: 'moving', choice: 'done', at: new Date().toISOString()});
+    }
+    const plan = mergeBeans(DataStore.beans, incoming, 'add');
+    const todo = plan.changed;
+    const total = todo.length;
+    const title = fromFile ? 'バックアップをアカウントに取り込んでいます' : (source === 'resume' ? '引っ越しの続きをしています' : '記録を引っ越しています');
+    let done = 0;
+    const failed = [];
+    moveProgress(title, 0, total);
+    const slowNote = () => { const n = $('#move-note'); if (n) n.textContent = navigator.onLine
+      ? '時間がかかっています。そのまま少しお待ちください。'
+      : '電波が切れているので、止まっています。つながると自動で続きます。アプリを閉じても、次に開いたときに続きから引っ越します。'; };
+
+    // 3. 少しずつ送る（届いたら次へ）
+    for (let i = 0; i < todo.length; i += MOVE_BATCH){
+      const part = [];
+      const batch = Cloud.F.writeBatch(Cloud.db);
+      todo.slice(i, i + MOVE_BATCH).forEach(b => {
+        // 送れない形の記録は、ここで分かる（ほかの記録は続けて送る）
+        try { batch.set(Cloud.beanRef(b.id), Cloud.cloudCopy(b)); part.push(b); Cloud.keepPhoto(b); }
+        catch(e){ failed.push({b, why: moveErrorText(e)}); }
+      });
+      if (part.length) try {
+        await commitWatch(batch.commit(), slowNote);
+      } catch(err){
+        // まとめて送れなかったら、1件ずつ送って、どれがだめかを調べる
+        for (const b of part){
+          try { await commitWatch(Cloud.F.setDoc(Cloud.beanRef(b.id), Cloud.cloudCopy(b)), slowNote); }
+          catch(e){ failed.push({b, why: moveErrorText(e)}); }
+        }
+      }
+      done = Math.min(total, i + MOVE_BATCH);
+      moveProgress(title, done, total);
+    }
     // 称号・スタンプ・マイ器具・モードも合わせる
-    const m = DataStore.meta;
-    Object.entries(localMeta.titles).forEach(([k, v]) => { if (!m.titles[k] || v < m.titles[k]) m.titles[k] = v; });
-    m.stampsSeen = [...new Set([...m.stampsSeen, ...localMeta.stampsSeen])];
-    localMeta.gear.forEach(g => { if (!m.gear.some(x => x.id === g.id || (x.kind === g.kind && x.name === g.name))) m.gear.push(g); });
-    if (!m.settings.mode && localMeta.settings.mode) m.settings = {...localMeta.settings};
-    DataStore.saveMeta();
+    const m = JSON.parse(JSON.stringify(DataStore.meta));
+    Object.entries(srcMeta.titles).forEach(([k, v]) => { if (!m.titles[k] || v < m.titles[k]) m.titles[k] = v; });
+    m.stampsSeen = [...new Set([...m.stampsSeen, ...srcMeta.stampsSeen])];
+    srcMeta.gear.forEach(g => { if (!m.gear.some(x => x.id === g.id || (x.kind === g.kind && x.name === g.name))) m.gear.push(g); });
+    if (!m.settings.mode && srcMeta.settings.mode) m.settings = {...srcMeta.settings};
+    let metaOk = true;
+    try { await commitWatch(Cloud.F.setDoc(Cloud.metaRef(), m), slowNote); DataStore.meta = m; }
+    catch(e){ metaOk = false; }
+
+    // 4. 全部届いたか、アカウントから読み直して確かめる
+    moveProgress('アカウントに届いたか確かめています', done, total);
+    const okIds = new Set();
+    try {
+      const snap = await withTimeout(Cloud.F.getDocsFromServer(Cloud.F.collection(Cloud.db, 'users', uid, 'beans')), 20000);
+      const server = new Map(snap.docs.map(d => [d.id, d.data()]));
+      todo.forEach(b => { const s = server.get(b.id); if (s && (s.updatedAt || '') >= (b.updatedAt || '')) okIds.add(b.id); });
+    } catch(e){ /* 確かめられなければ、印はつけない（次にまた続きから） */ }
+    todo.forEach(b => { if (!okIds.has(b.id) && !failed.some(f => f.b.id === b.id)) failed.push({b, why: 'アカウントに届いたことを確かめられませんでした'}); });
+
+    modalLocked = false;
+    if (!fromFile){
+      // 届いたことを確かめた記録に「引っ越し済み」の印（記録そのものは消さない）
+      const marks = localMovedMarks(); const at = new Date().toISOString();
+      incoming.forEach(b => {
+        const sent = todo.find(t => t.id === b.id || beanSignature(t) === beanSignature(b));
+        const ok = sent ? okIds.has(sent.id) : DataStore.beans.some(x => x.id === b.id || beanSignature(x) === beanSignature(b));
+        if (ok) marks[b.id] = {uid, at};
+      });
+      writeJSON(LOCAL_MOVED_KEY, marks);
+    }
+    if (failed.length || !metaOk){
+      if (!fromFile) setMoveState(uid, {status: 'failed', failed: failed.length});
+      openModal(`<h2>うまく${fromFile ? '取り込め' : '引っ越せ'}なかった記録があります</h2>
+        <p><b>${total}</b>件中 <b>${total - failed.length}</b>件は${fromFile ? '取り込め' : '引っ越せ'}ました。<b>${failed.length}</b>件はまだです。${metaOk ? '' : '<br>称号やマイ器具の状態も、まだ送れていません。'}</p>
+        <ul class="move-failed">${failed.slice(0, 20).map(f => `<li><b>${esc(beanTitle(f.b))}</b>（${esc(f.b.date || '')}）<br><span class="small muted">${esc(f.why)}</span></li>`).join('')}${failed.length > 20 ? `<li>ほか ${failed.length - 20}件</li>` : ''}</ul>
+        <p class="small muted">${fromFile ? 'バックアップのファイルはそのままです。' : `${deviceWord()}の中の記録は消していません。`}</p>
+        <button type="button" class="btn primary block" id="move-retry">もう一度試す</button>
+        <button type="button" class="btn block" data-modal="close">とじる</button>`);
+      $('#move-retry').addEventListener('click', () => { moveRunning = false; runMove(fromFile ? source : 'retry'); });
+    } else {
+      if (!fromFile) setMoveState(uid, {status: 'done', choice: 'done', failed: 0, at: new Date().toISOString()});
+      openModal(`<div class="celebrate"><div class="medal">📦</div>
+        <h2>${total ? `${total}件の記録を${fromFile ? 'アカウントに取り込みました' : '引っ越しました'}` : '記録は、もう全部アカウントに入っていました'}</h2>
+        <p class="small muted">${fromFile ? '' : `${deviceWord()}の中の記録も、消さずに残してあります（ログアウトすると見られます）。`}</p>
+        <button type="button" class="btn primary block" data-modal="close">とじる</button></div>`);
+    }
     gearVersion++;
-    moved[uid] = 'done'; writeJSON(MOVED_KEY, moved);
-    showData();
-    toast(`${again.added}件の記録をアカウントに引っ越しました`);
-  });
+    afterSettingsChange();
+  } catch(err){
+    console.warn(err);
+    modalLocked = false;
+    openModal(`<h2>引っ越しが止まりました</h2>
+      <p>${deviceWord()}の中の記録は消えていません。</p>
+      <button type="button" class="btn primary block" id="move-retry">もう一度試す</button>
+      <button type="button" class="btn block" data-modal="close">とじる</button>`);
+    $('#move-retry').addEventListener('click', () => { moveRunning = false; runMove(fromFile ? source : 'retry'); });
+  } finally {
+    moveRunning = false; modalLocked = false;
+  }
+}
+function withTimeout(promise, ms){
+  return Promise.race([promise, new Promise((_, ng) => setTimeout(() => ng(new Error('timeout')), ms))]);
+}
+function moveErrorText(e){
+  const code = e?.code || '';
+  if (code === 'invalid-argument') return '記録が大きすぎるか、送れない形のようです（メモがとても長いなど）';
+  if (code === 'permission-denied') return 'アカウントに書く許可がありませんでした（ログインし直してください）';
+  if (code === 'resource-exhausted') return 'アカウントの使える量をこえました';
+  if (code === 'unavailable') return '電波が不安定で送れませんでした';
+  return 'うまく送れませんでした';
 }
 
 function renderAccount(){
@@ -3343,10 +3571,13 @@ function renderAccount(){
     box.innerHTML = `<p class="account-who">ログイン中：<b>${esc(u.email || u.displayName || '')}</b></p>
       <p class="small muted" style="margin:0">（${how}でログイン）</p>
       <p class="account-state small">☁️ ${status}</p>
-      <button type="button" class="btn block" id="btn-move">⇪ このブラウザの記録をアカウントに移す</button>
-      <p class="small muted">ログインする前に、このブラウザの中に書いた記録を、アカウントに入れます。同じ記録は二重になりません。</p>
+      ${moveState(u.uid).status === 'failed' ? `<p class="small" style="color:var(--danger)">引っ越せなかった記録が${moveState(u.uid).failed || ''}件あります。</p>
+        <button type="button" class="btn primary block" id="btn-move-retry">もう一度試す</button>` : ''}
+      <button type="button" class="btn block" id="btn-move">⇪ ${deviceWord()}の記録をアカウントに引っ越す</button>
+      <p class="small muted">ログインする前に${deviceWord()}で書いた記録を、アカウントに入れます。同じ記録は二重になりません。バックアップのファイルからアカウントに取り込むときは、下の「バックアップを読み込む」を使ってください。</p>
       <button type="button" class="btn block" id="btn-logout">ログアウト</button>`;
     $('#btn-move').addEventListener('click', () => offerMove(false));
+    $('#btn-move-retry')?.addEventListener('click', () => runMove('retry'));
     $('#btn-logout').addEventListener('click', logout);
     return;
   }
@@ -3354,7 +3585,9 @@ function renderAccount(){
     box.innerHTML = `<p class="small">ログインの準備をしています…</p>`;
     return;
   }
+  const movedN = DataStore.where === 'local' ? DataStore.beans.filter(b => localMovedMarks()[b.id]).length : 0;
   box.innerHTML = `<p class="small" style="margin-top:0">ログインすると、記録がアカウントに保存され、パソコンでもスマホでも同じ記録が見られます。<br>ログインしなくても、今まで通りこのブラウザの中で使えます。</p>
+    ${movedN ? `<p class="small muted">いま表示している${deviceWord()}の記録のうち ${movedN}件は、アカウントに引っ越し済みです（消さずに残しています）。</p>` : ''}
     ${Account.state === 'failed' ? `<p class="small" style="color:var(--danger)">ログインの仕組みを読み込めませんでした。電波のあるところで、もう一度ためしてください。</p>` : ''}
     <button type="button" class="btn google block" id="btn-google">Googleでログイン</button>
     <button type="button" class="btn block" id="btn-email">✉ メールアドレスでログイン・登録</button>`;

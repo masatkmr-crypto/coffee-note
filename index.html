@@ -3150,6 +3150,14 @@ const Account = {
       this.moveChecked = true;
       offerMove(true);
     }
+    // アカウントからの返事がおそいときも、8秒たったら引っ越しの確認・続きを始める
+    if (this.shown && !this.moveChecked && !this.moveTimer){
+      const uid = this.user.uid;
+      this.moveTimer = setTimeout(() => {
+        this.moveTimer = null;
+        if (this.user?.uid === uid && !this.moveChecked){ this.moveChecked = true; offerMove(true); }
+      }, 8000);
+    }
     updatePill();
     if (currentView === 'settings') renderAccount();
   },
@@ -3358,7 +3366,70 @@ async function buildMovePlan(uid){
   return {all, local, localMeta, plan, newGear, othersCount};
 }
 
+// 引っ越しは、1回ずつ「届いた／届かなかった」がはっきり分かる送り方（Firestore のふつうの通信口）で行う。
+// アプリの中の自動同期の順番待ちに入れないので、ほかのタブの様子や電波の具合で止まったままにならない。
+const Rest = {
+  root(){ return `projects/${firebaseConfig.projectId}/databases/(default)/documents`; },
+  url(rest){ return `https://firestore.googleapis.com/v1/${this.root()}${rest}`; },
+  enc(v){
+    if (v === null || v === undefined || (typeof v === 'number' && !isFinite(v))) return {nullValue: null};
+    if (typeof v === 'boolean') return {booleanValue: v};
+    if (typeof v === 'number') return Number.isInteger(v) ? {integerValue: String(v)} : {doubleValue: v};
+    if (typeof v === 'string') return {stringValue: v};
+    if (Array.isArray(v)) return {arrayValue: {values: v.filter(x => x !== undefined).map(x => this.enc(x))}};
+    return {mapValue: {fields: this.encFields(v)}};
+  },
+  encFields(o){ const f = {}; Object.entries(o).forEach(([k, v]) => { if (v !== undefined) f[k] = this.enc(v); }); return f; },
+  dec(v){
+    if ('nullValue' in v) return null;
+    if ('booleanValue' in v) return v.booleanValue;
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return Number(v.doubleValue);
+    if ('stringValue' in v) return v.stringValue;
+    if ('timestampValue' in v) return v.timestampValue;
+    if ('arrayValue' in v) return (v.arrayValue.values || []).map(x => this.dec(x));
+    if ('mapValue' in v) return this.decFields(v.mapValue.fields || {});
+    return null;
+  },
+  decFields(f){ const o = {}; Object.entries(f || {}).forEach(([k, v]) => { o[k] = this.dec(v); }); return o; },
+  async call(rest, opts = {}, ms = 20000, again = true){
+    const token = await withTimeout(Account.user.getIdToken(), 15000);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    let res;
+    try {
+      res = await fetch(this.url(rest), {...opts, signal: ctrl.signal,
+        headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token}});
+    } catch(e){ throw {code: 'unavailable'}; }   // 電波が切れた・時間切れ
+    finally { clearTimeout(timer); }
+    if (res.status === 401 && again){ await Account.user.getIdToken(true); return this.call(rest, opts, ms, false); }
+    if (res.status === 404) return null;
+    if (!res.ok){
+      const codes = {400: 'invalid-argument', 403: 'permission-denied', 429: 'resource-exhausted'};
+      throw {code: codes[res.status] || (res.status >= 500 ? 'unavailable' : 'unknown')};
+    }
+    return res.json();
+  },
+  // 書く（まとめて1回。全部届くか、全部届かないか）
+  commit(uid, beans, meta){
+    const writes = beans.map(b => ({update: {name: `${this.root()}/users/${uid}/beans/${b.id}`, fields: this.encFields(Cloud.cloudCopy(b))}}));
+    if (meta) writes.push({update: {name: `${this.root()}/users/${uid}/meta/main`, fields: this.encFields(meta)}});
+    return this.call(':commit', {method: 'POST', body: JSON.stringify({writes})});
+  },
+  async listBeans(uid){
+    const out = []; let token = '';
+    do {
+      const r = await this.call(`/users/${uid}/beans?pageSize=300${token ? '&pageToken=' + encodeURIComponent(token) : ''}`);
+      (r?.documents || []).forEach(d => out.push(migrateBean({...this.decFields(d.fields), id: d.name.split('/').pop()})));
+      token = r?.nextPageToken || '';
+    } while (token);
+    return out;
+  },
+  async getMeta(uid){ const r = await this.call(`/users/${uid}/meta/main`); return r ? this.decFields(r.fields) : null; }
+};
+
 let moveRunning = false;
+let movePaused = false;
 const askedMoveThisVisit = new Set();   // 「あとで」を選んだ人には、アプリを開き直したときにまた聞く
 let modalLocked = false;
 
@@ -3403,12 +3474,6 @@ function moveProgress(title, done, total, note){
     <p class="small muted" id="move-note">${note || 'この画面のまま、少しお待ちください。'}</p>`);
 }
 
-// 送った分が、アカウントに届いたかを確かめながら進める
-function commitWatch(promise, onSlow){
-  let slow = setTimeout(onSlow, 8000);
-  return promise.finally(() => clearTimeout(slow));
-}
-
 // source: 'local'（このスマホの記録） / 'resume'（続きから） / 'retry'（もう一度試す） / {file: {list, titles, gear}}（バックアップから）
 async function runMove(source){
   if (moveRunning || Account.state !== 'on') return;
@@ -3418,13 +3483,13 @@ async function runMove(source){
   try {
     // 1. いちばん新しいアカウントの記録を、アカウントから直接読む（ほかの機器で増えた分も合わせるため）
     moveProgress('引っ越しの準備をしています', 0, 0, 'アカウントの記録を確かめています…');
-    if (navigator.onLine){
-      try {
-        const snap = await withTimeout(Cloud.F.getDocsFromServer(Cloud.F.collection(Cloud.db, 'users', uid, 'beans')), 15000);
-        const photos = DevicePhotos.load(uid);
-        DataStore.beans = snap.docs.map(d => { const b = migrateBean({...d.data(), id: d.id}); if (photos[b.id]) b.photo = photos[b.id]; return b; });
-      } catch(e){ /* 読めなければ、この機器の控えで合わせる（IDで二重にはならない） */ }
-    }
+    movePaused = false;
+    try {
+      const photos = DevicePhotos.load(uid);
+      DataStore.beans = (await Rest.listBeans(uid)).map(b => { if (photos[b.id]) b.photo = photos[b.id]; return b; });
+      const sm = await Rest.getMeta(uid);
+      if (sm) DataStore.meta = normalizeMeta(sm);
+    } catch(e){ /* 読めなければ、この機器の控えで合わせる（IDで二重にはならない） */ }
     let incoming, srcMeta;
     if (fromFile){
       incoming = source.file.list.filter(isBean).map(b => migrateBean({...b, id: b.id || newId()}));
@@ -3447,26 +3512,42 @@ async function runMove(source){
     let done = 0;
     const failed = [];
     moveProgress(title, 0, total);
-    const slowNote = () => { const n = $('#move-note'); if (n) n.textContent = navigator.onLine
-      ? '時間がかかっています。そのまま少しお待ちください。'
-      : '電波が切れているので、止まっています。つながると自動で続きます。アプリを閉じても、次に開いたときに続きから引っ越します。'; };
+    // 時間がかかるときのお知らせと「あとで続ける」ボタン
+    const slowNote = () => {
+      const n = $('#move-note'); if (!n || $('#move-pause')) return;
+      n.innerHTML = (navigator.onLine
+        ? '時間がかかっています。自動でやり直しているので、そのまま少しお待ちください。'
+        : '電波が切れているので、止まっています。つながると自動で続きます。')
+        + `<button type="button" class="btn block" id="move-pause">あとで続ける</button><span class="small">（次にアプリを開いたとき、続きから引っ越します）</span>`;
+      $('#move-pause').addEventListener('click', () => { movePaused = true; });
+    };
+    // 1回送る。電波が切れたり時間切れのときは、少し待って自動でやり直す（同じIDで書くので二重にはならない）
+    const send = async (beans, meta) => {
+      let wait = 2000;
+      for (;;){
+        if (movePaused) throw {code: 'paused'};
+        const slow = setTimeout(slowNote, 6000);
+        try { await Rest.commit(uid, beans, meta); return; }
+        catch(e){
+          if (e.code !== 'unavailable' && e.code !== 'resource-exhausted') throw e;
+          slowNote();
+          await waitOnline(wait); wait = Math.min(wait * 2, 15000);
+        } finally { clearTimeout(slow); }
+      }
+    };
 
     // 3. 少しずつ送る（届いたら次へ）
     for (let i = 0; i < todo.length; i += MOVE_BATCH){
-      const part = [];
-      const batch = Cloud.F.writeBatch(Cloud.db);
-      todo.slice(i, i + MOVE_BATCH).forEach(b => {
-        // 送れない形の記録は、ここで分かる（ほかの記録は続けて送る）
-        try { batch.set(Cloud.beanRef(b.id), Cloud.cloudCopy(b)); part.push(b); Cloud.keepPhoto(b); }
-        catch(e){ failed.push({b, why: moveErrorText(e)}); }
-      });
-      if (part.length) try {
-        await commitWatch(batch.commit(), slowNote);
+      const part = todo.slice(i, i + MOVE_BATCH);
+      part.forEach(b => Cloud.keepPhoto(b));
+      try {
+        await send(part);
       } catch(err){
-        // まとめて送れなかったら、1件ずつ送って、どれがだめかを調べる
+        if (err.code === 'paused') throw err;
+        // まとめて送れなかったら、1件ずつ送って、どれがだめかを調べる（ほかの記録は続けて送る）
         for (const b of part){
-          try { await commitWatch(Cloud.F.setDoc(Cloud.beanRef(b.id), Cloud.cloudCopy(b)), slowNote); }
-          catch(e){ failed.push({b, why: moveErrorText(e)}); }
+          try { await send([b]); }
+          catch(e){ if (e.code === 'paused') throw e; failed.push({b, why: moveErrorText(e)}); }
         }
       }
       done = Math.min(total, i + MOVE_BATCH);
@@ -3479,16 +3560,19 @@ async function runMove(source){
     srcMeta.gear.forEach(g => { if (!m.gear.some(x => x.id === g.id || (x.kind === g.kind && x.name === g.name))) m.gear.push(g); });
     if (!m.settings.mode && srcMeta.settings.mode) m.settings = {...srcMeta.settings};
     let metaOk = true;
-    try { await commitWatch(Cloud.F.setDoc(Cloud.metaRef(), m), slowNote); DataStore.meta = m; }
-    catch(e){ metaOk = false; }
+    try { await send([], m); DataStore.meta = m; }
+    catch(e){ if (e.code === 'paused') throw e; metaOk = false; }
 
     // 4. 全部届いたか、アカウントから読み直して確かめる
     moveProgress('アカウントに届いたか確かめています', done, total);
     const okIds = new Set();
     try {
-      const snap = await withTimeout(Cloud.F.getDocsFromServer(Cloud.F.collection(Cloud.db, 'users', uid, 'beans')), 20000);
-      const server = new Map(snap.docs.map(d => [d.id, d.data()]));
+      const list = await Rest.listBeans(uid);
+      const server = new Map(list.map(b => [b.id, b]));
       todo.forEach(b => { const s = server.get(b.id); if (s && (s.updatedAt || '') >= (b.updatedAt || '')) okIds.add(b.id); });
+      // 画面も、アカウントから読んだ最新の記録にする
+      const photos = DevicePhotos.load(uid);
+      DataStore.beans = list.map(b => { if (photos[b.id]) b.photo = photos[b.id]; return b; });
     } catch(e){ /* 確かめられなければ、印はつけない（次にまた続きから） */ }
     todo.forEach(b => { if (!okIds.has(b.id) && !failed.some(f => f.b.id === b.id)) failed.push({b, why: 'アカウントに届いたことを確かめられませんでした'}); });
 
@@ -3515,15 +3599,21 @@ async function runMove(source){
     } else {
       if (!fromFile) setMoveState(uid, {status: 'done', choice: 'done', failed: 0, at: new Date().toISOString()});
       openModal(`<div class="celebrate"><div class="medal">📦</div>
-        <h2>${total ? `${total}件の記録を${fromFile ? 'アカウントに取り込みました' : '引っ越しました'}` : '記録は、もう全部アカウントに入っていました'}</h2>
+        <h2>${total ? `${total}件の記録を${fromFile ? 'アカウントに取り込みました' : '引っ越しました'}` : source === 'resume' ? '引っ越しは、もう終わっていました' : '記録は、もう全部アカウントに入っていました'}</h2>
         <p class="small muted">${fromFile ? '' : `${deviceWord()}の中の記録も、消さずに残してあります（ログアウトすると見られます）。`}</p>
         <button type="button" class="btn primary block" data-modal="close">とじる</button></div>`);
     }
     gearVersion++;
     afterSettingsChange();
   } catch(err){
-    console.warn(err);
     modalLocked = false;
+    if (err?.code === 'paused'){
+      closeModal();
+      toast(fromFile ? '取り込みを止めました。もう一度読み込むと、続きから入ります' : '引っ越しを止めました。次にアプリを開いたとき、続きから引っ越します');
+      refreshAll();
+      return;
+    }
+    console.warn(err);
     openModal(`<h2>引っ越しが止まりました</h2>
       <p>${deviceWord()}の中の記録は消えていません。</p>
       <button type="button" class="btn primary block" id="move-retry">もう一度試す</button>
@@ -3532,6 +3622,14 @@ async function runMove(source){
   } finally {
     moveRunning = false; modalLocked = false;
   }
+}
+function waitOnline(ms){
+  return new Promise(ok => {
+    const done = () => { clearTimeout(t); window.removeEventListener('online', soon); ok(); };
+    const soon = () => { clearTimeout(t); t = setTimeout(done, 1500); };
+    let t = setTimeout(done, ms);
+    window.addEventListener('online', soon);
+  });
 }
 function withTimeout(promise, ms){
   return Promise.race([promise, new Promise((_, ng) => setTimeout(() => ng(new Error('timeout')), ms))]);

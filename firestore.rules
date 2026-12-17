@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function groupPath(gid) { return /databases/$(database)/documents/groups/$(gid); }
+    function isMember(gid) { return signedIn() && exists(/databases/$(database)/documents/groups/$(gid)/members/$(me())); }
+    function isOwner(gid) { return signedIn() && get(groupPath(gid)).data.ownerUid == me(); }
+
+    // 自分の記録・設定・飲みたいリスト：本人だけが読み書きできる
+    match /users/{uid}/{document=**} {
+      allow read, write: if signedIn() && me() == uid;
+    }
+
+    // 招待コード：コードを知っている人だけが1件読める（一覧は出せない）
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.ownerUid == me()
+                    && getAfter(groupPath(request.resource.data.gid)).data.ownerUid == me();
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.ownerUid == me();
+    }
+
+    // グループ：メンバーだけが見られる。作った人だけが名前を変えたり、なくしたりできる
+    match /groups/{gid} {
+      allow read: if isMember(gid);
+      allow create: if signedIn() && request.resource.data.ownerUid == me();
+      allow update: if isOwner(gid) && request.resource.data.ownerUid == resource.data.ownerUid
+                    && request.resource.data.code == resource.data.code;
+      allow delete: if isOwner(gid);
+
+      // メンバー：作った人か、招待コードを知っている人だけが入れる
+      match /members/{uid} {
+        allow read: if isMember(gid);
+        allow create: if signedIn() && uid == me() && (
+              getAfter(groupPath(gid)).data.ownerUid == me()
+              || (request.resource.data.code is string
+                  && get(/databases/$(database)/documents/invites/$(request.resource.data.code)).data.gid == gid));
+        allow update: if signedIn() && uid == me() && request.resource.data.code == resource.data.code;
+        allow delete: if signedIn() && (uid == me() || isOwner(gid));
+      }
+
+      // 「グループ」にした記録の写し：メンバーだけが読める。書けるのは本人だけ
+      match /posts/{postId} {
+        allow read: if isMember(gid);
+        allow create, update: if isMember(gid) && request.resource.data.ownerUid == me()
+                              && postId.matches(me() + '_.+');
+        allow delete: if signedIn() && (postId.matches(me() + '_.+') || isOwner(gid));
+      }
+
+      // いいね：メンバーだけ。自分のいいねだけ付けたり外したりできる
+      match /likes/{likeId} {
+        allow read: if isMember(gid);
+        allow create: if isMember(gid) && request.resource.data.fromUid == me()
+                      && likeId == request.resource.data.postId + '~' + me();
+        allow delete: if signedIn() && (resource.data.fromUid == me() || isOwner(gid));
+      }
+    }
+  }
+}

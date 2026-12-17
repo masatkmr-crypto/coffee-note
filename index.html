@@ -410,7 +410,7 @@ textarea.f-input{min-height:96px;resize:vertical}
 
 /* ---- 地図の検索表示 ---- */
 .map-search{
-  position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:450;width:max-content;max-width:calc(100% - 70px);
+  position:absolute;top:96px;left:50%;transform:translateX(-50%);z-index:450;width:max-content;max-width:calc(100% - 70px);
   background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 6px 4px 14px;font-size:14px;display:flex;align-items:center;gap:6px;
 }
 .map-search button{border:0;background:rgba(255,255,255,.2);color:var(--paper);border-radius:999px;min-height:30px;padding:0 10px;font-size:13px}
@@ -440,6 +440,57 @@ textarea.f-input{min-height:96px;resize:vertical}
 .move-failed li{margin:6px 0}
 .or-line{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:14px;margin:12px 0 0}
 .or-line::before,.or-line::after{content:"";flex:1;border-top:1px solid var(--line)}
+
+/* ---- 仲間（共有） ---- */
+.tabbar .ic{position:relative}
+.tab-dot{position:absolute;top:-2px;right:-8px;width:10px;height:10px;border-radius:50%;background:#d0453a;border:2px solid var(--paper)}
+.share-pick,.seg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.share-pick button,.seg-tabs button{min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+.share-pick button.on,.seg-tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.share-row{display:flex;gap:6px;margin-top:10px}
+.share-row button{flex:1;min-height:40px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:15px}
+.share-row button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.group-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.group-head h2{margin:0;font-size:21px}
+.notice-like{background:#fdeeee;border:1px solid #efc2bd;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:15px;line-height:1.7}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.post .who{font-size:14px;color:var(--ink2);display:flex;justify-content:space-between;gap:8px}
+.post .who b{color:var(--ink)}
+.post .pname{font-size:19px;font-weight:700;margin:2px 0;cursor:pointer}
+.post .pmemo{font-size:17px;line-height:1.7;white-space:pre-wrap;cursor:pointer;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.post .prec{font-size:14px;color:var(--accent);margin-top:4px}
+.post-acts{display:flex;gap:8px;margin-top:10px}
+.post-acts button{flex:1;min-height:42px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:15px}
+.post-acts button.on{border-color:#d0453a;color:#d0453a;font-weight:700;background:#fff5f4}
+.post-acts button.on.want{border-color:var(--accent);color:var(--accent);background:#fbf2ea}
+.rec-box{background:#fff8ec;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;margin:12px 0}
+.rec-box h3{margin:0 0 6px;font-size:17px}
+.rec-box .rline{font-size:16px;line-height:1.8}
+.brew.rec{border:2px solid var(--gold);background:#fff8ec}
+.rec-badge{background:var(--accent);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:0 8px}
+.link-btn{border:0;background:none;color:var(--accent);text-decoration:underline;font-size:14px;padding:6px 0;min-height:32px}
+.other-brews summary{cursor:pointer;color:var(--ink2);font-size:15px;padding:6px 0}
+.other-brews .brew{font-size:14px;cursor:default}
+.from-box{background:#f3f0fa;border:1px solid #d8cfe9;border-radius:12px;padding:10px 12px;margin-top:12px}
+.from-box .fwho{font-weight:700;font-size:15px}
+.from-rec-btn{border-color:var(--gold);background:#fff8ec;margin-bottom:8px}
+.mark-own,.mark-want{display:inline-block;font-size:12px;border-radius:999px;padding:0 8px;margin-right:4px;font-weight:700;vertical-align:middle}
+.mark-own{background:#efe4d0;color:var(--ink)}
+.mark-want{background:#f3e3d4;color:var(--accent)}
+.list-sec{font-size:16px;margin:16px 0 8px;color:var(--ink2)}
+.member-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
+.member-row .mdot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
+.code-box{font-size:28px;letter-spacing:.15em;font-weight:700;background:#fff;border:2px dashed var(--line);border-radius:12px;padding:8px;margin:8px 0;user-select:all}
+.map-tools{position:absolute;top:52px;left:54px;right:8px;z-index:450;display:flex;gap:6px;align-items:center;flex-wrap:wrap;pointer-events:none}
+.map-tools > *{pointer-events:auto}
+.map-mode{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.map-mode button{border:0;background:none;min-height:36px;padding:0 12px;font-size:14px}
+.map-mode button.on{background:var(--ink);color:var(--paper);font-weight:700}
+#map-compare{min-height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;padding:0 8px;max-width:45%}
+.map-titles{margin-left:auto;min-height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;padding:0 12px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.map-team-info{position:absolute;bottom:calc(var(--tab-h) + 50px + env(safe-area-inset-bottom));left:8px;right:8px;z-index:450;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:14px;line-height:1.6}
+.map-team-info i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px}
+.stamp.team{border-color:#fff}
 </style>
 </head>
 <body>
@@ -460,6 +511,7 @@ textarea.f-input{min-height:96px;resize:vertical}
       </div>
       <div class="list-count" id="list-count"></div>
       <ul class="bean-list" id="bean-list"></ul>
+      <div id="want-results"></div>
       <div class="empty" id="loading-list" hidden>
         <div class="big">☁️</div>
         <p>アカウントの記録を読み込んでいます…</p>
@@ -477,8 +529,16 @@ textarea.f-input{min-height:96px;resize:vertical}
   <!-- 地図 -->
   <section id="view-map" class="view" aria-label="地図">
     <div class="map-stats">
-      <span>集めた産地<b id="stat-areas">0</b>/<span id="stat-areas-all">0</span></span><span>達成した国<b id="stat-countries">0</b>か国</span>
+      <span><span id="stat-areas-label">集めた産地</span><b id="stat-areas">0</b>/<span id="stat-areas-all">0</span></span><span id="stat-country-wrap">達成した国<b id="stat-countries">0</b>か国</span>
     </div>
+    <div class="map-tools">
+      <div class="map-mode" id="map-mode" hidden>
+        <button type="button" data-mapmode="me" class="on">自分</button><button type="button" data-mapmode="team">チーム</button><button type="button" data-mapmode="compare">くらべる</button>
+      </div>
+      <select id="map-compare" aria-label="くらべる人" hidden></select>
+      <button type="button" class="map-titles" id="btn-titles">🏅 称号</button>
+    </div>
+    <div class="map-team-info" id="map-team-info" hidden></div>
     <div class="map-search" id="map-search" hidden></div>
     <div id="map"></div>
     <details class="map-legend"><summary>色の見かた</summary><div id="map-legend"></div></details>
@@ -491,6 +551,11 @@ textarea.f-input{min-height:96px;resize:vertical}
       <p class="muted small" id="titles-count" style="margin:0 0 12px"></p>
       <div class="title-grid" id="title-grid"></div>
     </div>
+  </section>
+
+  <!-- 仲間 -->
+  <section id="view-group" class="view" aria-label="仲間">
+    <div class="wrap" id="group-body"></div>
   </section>
 
   <!-- 保存・バックアップ -->
@@ -545,11 +610,20 @@ textarea.f-input{min-height:96px;resize:vertical}
   <button type="button" data-view="list" class="active"><span class="ic">📖</span>ノート</button>
   <button type="button" data-view="map"><span class="ic">🗺️</span>地図</button>
   <button type="button" id="nav-add" class="add"><span class="ic">＋</span>記録する</button>
-  <button type="button" data-view="titles"><span class="ic">🏅</span>称号</button>
+  <button type="button" data-view="group"><span class="ic">👥<i class="tab-dot" id="group-dot" hidden></i></span>仲間</button>
   <button type="button" data-view="settings"><span class="ic">⚙️</span>設定</button>
 </nav>
 
 <!-- 詳細 -->
+<div class="sheet" id="sheet-post" hidden role="dialog" aria-modal="true">
+  <div class="sheet-head">
+    <button type="button" data-close>‹ もどる</button>
+    <h2>仲間の記録</h2>
+    <span></span>
+  </div>
+  <div class="sheet-body" id="post-body"></div>
+</div>
+
 <div class="sheet" id="sheet-detail" hidden role="dialog" aria-modal="true">
   <div class="sheet-head">
     <button type="button" data-close>‹ もどる</button>
@@ -568,6 +642,7 @@ textarea.f-input{min-height:96px;resize:vertical}
   </div>
   <div class="sheet-body">
     <p class="small muted" id="brew-bean" style="margin:0 0 8px"></p>
+    <button type="button" class="btn block from-rec-btn" id="brew-from-rec" hidden></button>
     <form id="brew-form" autocomplete="off">
       <fieldset data-autohide>
         <legend>淹れたときのこと</legend>
@@ -717,6 +792,14 @@ textarea.f-input{min-height:96px;resize:vertical}
         <label class="f" data-field="memo">ひとことメモ
           <textarea class="f-input" name="memo" placeholder="飲んだ感じ、また買いたいか など"></textarea>
         </label>
+        <div id="f-from" hidden></div>
+        <div id="f-share-wrap" hidden>
+          <label class="f">見せる相手</label>
+          <div class="share-pick" id="f-share">
+            <button type="button" data-share="private">🔒 自分だけ</button><button type="button" data-share="group">👥 グループ</button>
+          </div>
+          <p class="small muted" style="margin:4px 0 0">「グループ」にすると、感想と淹れた記録がグループの仲間に見えます。値段は見せません。</p>
+        </div>
         <div data-field="photo">
           <label class="f">写真 <span class="hint">（豆の袋など1枚）</span></label>
           <div class="photo-box">
@@ -1665,6 +1748,8 @@ function showView(name){
   if (name === 'map') showMap();
   if (name === 'settings') renderSettings();
   if (name === 'titles') renderTitles();
+  if (name === 'group') renderGroup();
+  else if (typeof Share !== 'undefined') Share.notices = [];
 }
 $$('.tabbar [data-view]').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
 $('#nav-add').addEventListener('click', () => openForm(null));
@@ -1849,6 +1934,21 @@ function renderList(){
   $('#empty-filter').hidden = !(all.length > 0 && arr.length === 0);
   $('#list-count').textContent = !all.length ? '' : isFiltering() ? `当てはまる豆 ${arr.length}件 ／ 全部で${all.length}件` : `全部で${all.length}件`;
 
+  // 検索のときは、飲みたいリストもいっしょに探す
+  const q = listState.q.trim();
+  const wantHits = q && Share.active() ? Share.wants.filter(w => {
+    const hay = expandAliases(snorm([w.name, w.shop, countryOf(w), AREA_BY_ID[w.areaId]?.name, w.memo, w.nickname, recPhrase(w.rec)].filter(Boolean).join(' ')));
+    return q.split(/[\s　]+/).map(snorm).filter(Boolean).every(t => hay.includes(t));
+  }) : [];
+  const marks = !!q && Share.active() && Share.wants.length > 0;
+  if (wantHits.length){ $('#empty-filter').hidden = true; $('#list-count').textContent += `（飲みたいリスト ${wantHits.length}件）`; }
+  $('#want-results').innerHTML = wantHits.length ? `<h3 class="list-sec">🔖 飲みたいリストから</h3><ul class="bean-list">` + wantHits.map(w => `<li class="bean-item" data-wantitem="${esc(w.id)}" tabindex="0">
+      <div class="thumb" style="background:#e9d3bd">🔖</div>
+      <div class="bean-main">
+        <div class="bean-name">${esc(beanTitle(w))}</div>
+        <div class="bean-sub"><span class="mark-want">${esc(w.nickname)}さんのおすすめ</span>${esc([countryOf(w), w.shop].filter(Boolean).join('・'))}</div>
+        ${recPhrase(w.rec) ? `<div class="bean-sub">⭐ ${esc(recPhrase(w.rec))}</div>` : ''}
+      </div></li>`).join('') + '</ul>' : '';
   $('#bean-list').innerHTML = arr.map(b => {
     const color = b.roast ? ROAST_COLORS[b.roast - 1] : '#b9a58a';
     const thumb = b.photo && visible('photo')
@@ -1865,7 +1965,7 @@ function renderList(){
     return `<li class="bean-item" data-id="${esc(b.id)}" tabindex="0">
       ${thumb}
       <div class="bean-main">
-        <div class="bean-name">${b.fav && visible('fav') ? '<span class="fav-mark">★</span> ' : ''}${esc(beanTitle(b))}</div>
+        <div class="bean-name">${marks ? '<span class="mark-own">📖 自分</span>' : ''}${b.fav && visible('fav') ? '<span class="fav-mark">★</span> ' : ''}${esc(beanTitle(b))}${b.share === 'group' && Share.gid ? ' <span class="small muted">👥</span>' : ''}</div>
         ${sub1 ? `<div class="bean-sub">${sub1}</div>` : ''}
         ${sub2 ? `<div class="bean-sub">${sub2}</div>` : ''}
         ${scoreLine ? `<div class="score">${scoreLine}</div>` : ''}
@@ -2018,6 +2118,8 @@ async function openDetail(id){
     ${b.photo && v('photo') ? `<img class="d-photo" src="${b.photo}" alt="豆の写真">` : ''}
     <h2 class="d-title">${esc(beanTitle(b))}</h2>
     ${v('fav') ? `<button type="button" class="fav-toggle ${b.fav ? 'on' : ''}" id="d-fav">${b.fav ? '★ お気に入り' : '☆ お気に入りにする'}</button>` : ''}
+    ${Share.active() && Share.gid ? `<div class="share-row" id="d-share"><button type="button" data-setshare="private" class="${b.share !== 'group' ? 'on' : ''}">🔒 自分だけ</button><button type="button" data-setshare="group" class="${b.share === 'group' ? 'on' : ''}">👥 グループ</button></div>` : ''}
+    ${fromBoxHTML(b)}
     ${rows.length ? `<div class="card" style="margin-top:14px"><table class="d-table">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>` : ''}
     ${v('memo') && b.memo ? `<div class="card"><h3 style="margin:0 0 4px">ひとことメモ</h3><div class="memo">${esc(b.memo)}</div></div>` : ''}
     <div id="d-brews">${brewsSectionHTML(b)}</div>
@@ -2038,9 +2140,26 @@ async function openDetail(id){
     refreshAll(); openDetail(id);
   });
   $('#d-edit2').addEventListener('click', () => openForm(id));
+  $('#d-share')?.addEventListener('click', async e => {
+    const t = e.target.closest('[data-setshare]'); if (!t) return;
+    const cur = DataStore.get(id); const share = t.dataset.setshare;
+    if ((cur.share || 'private') === share) return;
+    try { await DataStore.upsert({...cur, share, ...(share === 'group' ? {sharedAt: new Date().toISOString()} : {})}); } catch(err){ return toast('保存できませんでした'); }
+    refreshAll(); openDetail(id);
+    toast(share === 'group' ? '👥 グループの仲間に見えるようにしました' : '🔒 自分だけにしました');
+  });
   $('#brew-add').addEventListener('click', () => openBrewForm(id, null, null));
   $('#brew-copy')?.addEventListener('click', () => openBrewForm(id, null, latestBrew(DataStore.get(id))));
-  $('#d-brews').addEventListener('click', e => { const c = e.target.closest('[data-brew]'); if (c) openBrewForm(id, c.dataset.brew); });
+  $('#d-brews').addEventListener('click', async e => {
+    const r = e.target.closest('[data-rec]');
+    if (r){
+      const cur = DataStore.get(id);
+      try { await DataStore.upsert({...cur, recBrewId: r.dataset.rec}); } catch(err){ return toast('保存できませんでした'); }
+      refreshAll(); openDetail(id); toast('⭐ この淹れ方をおすすめにしました');
+      return;
+    }
+    const c = e.target.closest('[data-brew]'); if (c) openBrewForm(id, c.dataset.brew);
+  });
   $('#d-brews').addEventListener('keydown', e => { const c = e.target.closest('[data-brew]'); if (c && e.key === 'Enter') openBrewForm(id, c.dataset.brew); });
   const mapBtn = $('#d-map');
   if (!COUNTRY_BY_NAME[b.country]) mapBtn.disabled = true, mapBtn.style.opacity = .4;
@@ -2095,6 +2214,7 @@ function fillAreaSelect(country, selected){
 }
 
 function paintForm(){
+  $$('#f-share button').forEach(b => b.classList.toggle('on', b.dataset.share === (formState.share || 'private')));
   $$('#seg-roast button').forEach(b => b.classList.toggle('on', +b.dataset.v === formState.roast));
   $$('#seg-grind button').forEach(b => b.classList.toggle('on', +b.dataset.v === formState.grind));
   $$('.dots').forEach(d => {
@@ -2174,9 +2294,10 @@ const updateFormKnowledge = debounce(async () => {
 }, 300);
 ['name','region','farm','countryOther','variety','process'].forEach(n => form[n].addEventListener('input', updateFormKnowledge));
 
-function openForm(id){
+$('#f-share').addEventListener('click', e => { const b = e.target.closest('[data-share]'); if (!b) return; formState.share = b.dataset.share; paintForm(); });
+function openForm(id, prefill){
   editing = id ? DataStore.get(id) : null;
-  const b = editing || {};
+  const b = editing || prefill || {};
   form.reset();
   $('#form-title').textContent = editing ? '記録をなおす' : '豆を記録する';
   ['name','region','farm','variety','process','tool','shop','memo','myNotes','countryOther'].forEach(n => form[n].value = b[n] || '');
@@ -2186,7 +2307,12 @@ function openForm(id){
   form.date.value = b.date || todayStr();
   const a = areaOf(b);
   fillAreaSelect(form.country.value, a ? a.id : (b.region && COFFEE_AREAS[form.country.value] ? 'other' : ''));
-  formState = {roast: b.roast || 0, grind: b.grind || 0, ratings: {...(b.ratings || {})}, fav: !!b.fav, photo: b.photo || ''};
+  formState = {roast: b.roast || 0, grind: b.grind || 0, ratings: {...(b.ratings || {})}, fav: !!b.fav, photo: b.photo || '',
+    share: b.share || 'private', from: b.from || null};
+  // 見せる相手（ログインしてグループに入っているときだけ）と、だれのおすすめか
+  $('#f-share-wrap').hidden = !(Share.active() && Share.gid);
+  $('#f-from').hidden = !formState.from;
+  $('#f-from').innerHTML = formState.from ? fromBoxHTML({from: formState.from}) + (prefill ? '<p class="small muted" style="margin:4px 0 0">豆の名前・産地・お店は入れておきました。感想を書き足してください。</p>' : '') : '';
   $('#btn-delete').hidden = !editing;
   $('#form-knowledge').innerHTML = '';
   $('#dl-shop').innerHTML = uniq(DataStore.beans.map(x => x.shop)).map(v => `<option value="${esc(v)}">`).join('');
@@ -2220,8 +2346,10 @@ form.addEventListener('submit', async e => {
     shop: form.shop.value.trim(), price: num(form.price.value), grams: num(form.grams.value),
     date: form.date.value || todayStr(),
     ratings, memo: form.memo.value.trim(), myNotes: form.myNotes.value.trim(),
-    photo: formState.photo || '', fav: formState.fav
+    photo: formState.photo || '', fav: formState.fav,
+    share: formState.share || 'private', from: formState.from || null
   };
+  if (bean.share === 'group' && editing?.share !== 'group') bean.sharedAt = new Date().toISOString();
   const before = collectedAreaIds();
   try {
     await DataStore.upsert(bean);
@@ -2232,6 +2360,7 @@ form.addEventListener('submit', async e => {
   closeSheet($('#sheet-form'));
   refreshAll();
   const newAreas = [...collectedAreaIds()].filter(id => !before.has(id));
+  if (bean.from?.wantId && Share.active()) markWantBought(bean);
   toast(newAreas.length ? `📍 新しい産地「${AREA_BY_ID[newAreas[0]].name}」のスタンプ！地図で見てみましょう` : (editing ? 'なおしました' : '記録しました'));
   openDetail(bean.id);
   checkTitles();
@@ -2476,8 +2605,23 @@ function brewCardHTML(b, br, isBest){
   </div>`;
 }
 function brewsSectionHTML(b){
-  const list = brewsOf(b).slice().sort((x, y) => (y.at || '').localeCompare(x.at || ''));
+  let list = brewsOf(b).slice().sort((x, y) => (y.at || '').localeCompare(x.at || ''));
   const best = list.filter(br => br.rating).length > 1 ? bestBrew(b) : null;   // 2回以上評価したときにベスト
+  // グループに見せている豆：おすすめの淹れ方をいちばん上に。ほかの淹れ方は「おすすめにする」で変えられる
+  const shared = b.share === 'group' && Share.active() && Share.gid;
+  const rec = shared ? recBrewOf(b) : null;
+  if (rec) list = [rec, ...list.filter(x => x !== rec)];
+  if (shared) return `<div class="card">
+    <h3 style="margin:0 0 4px">淹れた記録 <span class="small muted">${list.length ? list.length + '回' : ''}</span></h3>
+    ${list.length ? `<p class="small muted" style="margin:0">⭐ おすすめの淹れ方が、仲間にいちばん大きく見えます。</p>` : '<p class="muted small" style="margin:4px 0">淹れた記録がないときは、仲間には感想だけが見えます。</p>'}
+    ${list.map(br => br === rec
+      ? brewCardHTML(b, br, best && br.id === best.id).replace('class="brew', 'class="brew rec').replace('<div class="brew-top">', '<div class="brew-top"><span class="rec-badge">⭐ おすすめ</span>')
+      : brewCardHTML(b, br, best && br.id === best.id) + `<button type="button" class="link-btn" data-rec="${esc(br.id)}">⭐ この淹れ方をおすすめにする</button>`).join('')}
+    <div class="brew-actions">
+      <button type="button" class="btn primary block" id="brew-add">＋ 淹れた記録を足す</button>
+      ${list.length ? '<button type="button" class="btn block" id="brew-copy">⎘ 前回の条件をコピーして淹れる</button>' : ''}
+    </div>
+  </div>`;
   return `<div class="card">
     <h3 style="margin:0 0 4px">淹れた記録 <span class="small muted">${list.length ? list.length + '回' : ''}</span></h3>
     ${list.length ? list.map(br => brewCardHTML(b, br, best && br.id === best.id)).join('') : '<p class="muted small" style="margin:4px 0">まだありません。淹れたら記録してみましょう。</p>'}
@@ -2529,6 +2673,14 @@ $('#bean-rate').addEventListener('click', e => {
 brewForm.addEventListener('change', e => { if (e.target.classList.contains('gear-sel') || e.target.name === 'millNewMax') paintBrewForm(); });
 brewForm.millNewMax.addEventListener('input', paintBrewForm);
 
+$('#brew-from-rec').addEventListener('click', () => {
+  const bean = DataStore.get(brewCtx?.beanId); const fr = bean?.from?.rec; if (!fr) return;
+  const {millName, dripperName, filterName, ...rest} = fr;
+  openBrewForm(bean.id, null, {...rest, __fromRec: true});
+  // ミルなどの器具は名前だけなので、メモに書いておく
+  const gear = [millName && `ミル：${millName}`, dripperName && `ドリッパー：${dripperName}`, filterName && `フィルター：${filterName}`].filter(Boolean).join('、');
+  if (gear) brewForm.note.value = `（${bean.from.nickname}さんの器具：${gear}）`;
+});
 function openBrewForm(beanId, brewId, copyFrom){
   const bean = DataStore.get(beanId); if (!bean) return;
   const br = brewId ? brewsOf(bean).find(x => x.id === brewId) : null;
@@ -2546,6 +2698,10 @@ function openBrewForm(beanId, brewId, copyFrom){
   ['mill','dripper','filter'].forEach(k => fillGearSelect(brewForm[k], k, src[k + 'Id'], src[k + 'Name']));
   brewState = {method: src.method || '', rating: br ? (br.rating || 0) : 0};
   $('#btn-brew-delete').hidden = !br;
+  const fr = bean.from?.rec;
+  $('#brew-from-rec').hidden = !(fr && !br);
+  if (fr) $('#brew-from-rec').textContent = `⭐ ${bean.from.nickname}さんのおすすめの淹れ方で淹れる`;
+  if (copyFrom && copyFrom.__fromRec) $('#brew-bean').textContent = beanTitle(bean) + `　（${bean.from.nickname}さんのおすすめの条件を入れました）`;
   paintBrewForm();
   applyVisibility($('#sheet-brew'));
   openSheet($('#sheet-brew'));
@@ -2608,6 +2764,7 @@ const BELT_TEXT = '<h3>コーヒーベルト</h3><p style="margin:0">コーヒ�
 let map = null, stampLayer = null, markerLayer = null, countryLayers = {}, markersByCountry = {};
 
 function showMap(){
+  updateMapTools();
   if (!window.L){
     $('#map').innerHTML = '<div class="map-msg">地図を読み込めませんでした。<br>インターネットにつながっているか確かめて、ページを開き直してください。</div>';
     return;
@@ -2659,7 +2816,12 @@ function countryProgress(name){
   const n = list.filter(a => got.has(a.id)).length;
   return {total: list.length, got: n, complete: list.length > 0 && n === list.length};
 }
-function countryStyle(name){
+function countryStyle(name, teamAreas){
+  if (teamAreas){
+    const list = COFFEE_AREAS[name] || [];
+    const n = list.filter(a => teamAreas.has(a.id)).length;
+    return {color:'#a89272', weight:1, fillColor: list.length && n === list.length ? '#d0914f' : n ? '#efcd98' : '#d9d3c7', fillOpacity:1};
+  }
   const pr = countryProgress(name);
   const hasBeans = DataStore.beans.some(b => b.country === name);
   let fill = '#d9d3c7';                       // まだ：グレー
@@ -2673,6 +2835,7 @@ function beanButtons(list){
       <small>${esc([areaName(b), b.roast ? ROASTS[b.roast-1] : '', fmtDate(b.date)].filter(Boolean).join('・'))}</small></button>`).join('');
 }
 function countryPopupHTML(name){
+  if (teamReady() && mapMode !== 'me') return teamCountryPopupHTML(name);
   const list = COFFEE_AREAS[name];
   const beans = DataStore.beans.filter(b => b.country === name);
   const got = collectedAreaIds();
@@ -2700,6 +2863,27 @@ function areaPopupHTML(a){
 
 function renderMap(fit){
   const got = collectedAreaIds();
+  // チーム・くらべる のときは、メンバーが集めた産地で色をつける
+  const mode = teamReady() ? mapMode : 'me';
+  const owners = mode !== 'me' ? teamAreaOwners() : null;
+  const friendAreas = mode === 'compare' ? new Set((Share.members[compareUid]?.areas) || []) : null;
+  const teamAreas = mode === 'team' ? new Set(owners.keys()) : mode === 'compare' ? new Set([...got, ...friendAreas]) : null;
+  const memberN = Share.memberList().length;
+  const heat = mode === 'team' && memberN > 6;
+  const maxCount = owners ? Math.max(1, ...[...owners.values()].map(l => l.length)) : 1;
+  $('#stat-areas-label').textContent = mode === 'team' ? 'チームで集めた産地' : mode === 'compare' ? 'ふたりで集めた産地' : '集めた産地';
+  $('#stat-country-wrap').hidden = mode !== 'me';
+  const info = $('#map-team-info');
+  info.hidden = mode === 'me';
+  $('.map-legend').hidden = mode !== 'me';
+  if (mode === 'team') info.innerHTML = heat
+    ? `メンバー ${memberN}人：色が濃い産地ほど、たくさんの人が記録しています`
+    : Share.memberList().map(m => `<i style="background:${Share.memberColor(m.id)}"></i>${esc(m.nickname)}`).join('');
+  if (mode === 'compare'){
+    const fr = Share.members[compareUid];
+    const both = [...got].filter(a => friendAreas.has(a)).length;
+    info.innerHTML = fr ? `<i style="background:#b5562c"></i>あなただけ ${got.size - both}<i style="background:#3f74b5"></i>${esc(fr.nickname)}さんだけ ${friendAreas.size - both}<i style="background:#8a55b5"></i>ふたりとも ${both}` : 'くらべる仲間がまだいません';
+  }
   // 検索・絞り込み中は、当てはまる豆の産地だけを目立たせる
   const searching = isFiltering();
   const beans = searching ? filteredResults().map(r => r.b) : DataStore.beans;
@@ -2707,7 +2891,7 @@ function renderMap(fit){
   const ms = $('#map-search');
   ms.hidden = !searching;
   if (searching) ms.innerHTML = `<span>🔍 当てはまる豆 ${beans.length}件の産地を表示中</span><button type="button" id="map-search-clear">解除</button>`;
-  $('#stat-areas').textContent = got.size;
+  $('#stat-areas').textContent = teamAreas ? teamAreas.size : got.size;
   $('#stat-areas-all').textContent = TOTAL_AREAS;
   $('#stat-countries').textContent = computeStats().countries;
   if (searching) $('#map-search-clear').addEventListener('click', () => {
@@ -2715,7 +2899,7 @@ function renderMap(fit){
   });
   if (!map) return;
 
-  Object.entries(countryLayers).forEach(([name, lyr]) => lyr.setStyle(countryStyle(name)));
+  Object.entries(countryLayers).forEach(([name, lyr]) => lyr.setStyle(countryStyle(name, teamAreas)));
 
   // 産地スタンプ：初めて色がつくものには、押したようなアニメーション（地図を見ているときだけ）
   const visible = currentView === 'map';
@@ -2723,6 +2907,26 @@ function renderMap(fit){
   let changed = false;
   stampLayer.clearLayers();
   Object.values(AREA_BY_ID).forEach(a => {
+    if (mode !== 'me'){
+      const ids = owners.get(a.id) || [];
+      let bg = '';
+      if (mode === 'team' && ids.length){
+        if (heat) bg = `rgba(160,82,45,${(0.3 + 0.7 * ids.length / maxCount).toFixed(2)})`;
+        else { const cs = ids.map(id => Share.memberColor(id)); bg = cs.length === 1 ? cs[0] : `conic-gradient(${cs.map((c, i) => `${c} ${i / cs.length * 360}deg ${(i + 1) / cs.length * 360}deg`).join(',')})`; }
+      }
+      if (mode === 'compare'){
+        const mine = got.has(a.id), his = friendAreas.has(a.id);
+        bg = mine && his ? '#8a55b5' : mine ? '#b5562c' : his ? '#3f74b5' : '';
+      }
+      const names = ids.map(id => Share.members[id]?.nickname || '').filter(Boolean);
+      L.marker(a.ll, {title: a.name, zIndexOffset: bg ? 200 : 0,
+        icon: L.divIcon({className:'', iconSize:[20,20], iconAnchor:[10,10], popupAnchor:[0,-8],
+          html:`<div class="stamp${bg ? ' on team' : ''}"${bg ? ` style="background:${bg}"` : ''}></div>`})
+      }).bindPopup(() => `<h3>${esc(a.name)}</h3><div class="small muted">${esc(a.country)}</div>` +
+        (names.length ? `<div class="pop-progress">${names.length}人：${names.map(n => esc(n) + 'さん').join('、')}</div>` : '<p class="small" style="margin:6px 0 0">まだ誰も記録していません。</p>'),
+        {maxHeight: 320, autoPanPaddingTopLeft: [10, 60]}).addTo(stampLayer);
+      return;
+    }
     const on = got.has(a.id);
     const isNew = on && visible && !seen.has(a.id);
     if (isNew){ seen.add(a.id); changed = true; }
@@ -2734,8 +2938,9 @@ function renderMap(fit){
   });
   if (changed){ DataStore.meta.stampsSeen = [...seen]; DataStore.saveMeta(); }
 
-  // 国ごとのピン（豆の数、色は焙煎度）
+  // 国ごとのピン（豆の数、色は焙煎度）。チーム・くらべる のときは出さない
   markerLayer.clearLayers(); markersByCountry = {};
+  if (mode !== 'me') return;
   const byCountry = {};
   beans.forEach(b => { if (COUNTRY_BY_NAME[b.country]) (byCountry[b.country] ||= []).push(b); });
   const pts = [];
@@ -2963,6 +3168,8 @@ const firebaseConfig = {
   appId: "1:290022009202:web:a9f7d72a107ed7536e95eb"
 };
 const FB_BASE = 'https://www.gstatic.com/firebasejs/13.5.1/';
+// ためし用（このパソコンの中だけで動く Firebase のまね）。公開ページでは使わない
+const EMU = location.hostname === 'localhost' && /[?&]emu\b/.test(location.search);
 const PUBLIC_URL = 'https://masatkmr-crypto.github.io/coffee-note/';
 const ACCOUNT_KEY = 'coffeeNote.account.v1';   // 前回ログインしていたか（次に開いたとき、すぐアカウントの記録を出すため）
 const MOVED_KEY = 'coffeeNote.moved.v1';       // ひとつ前の版で使っていた「引っ越しを聞いたか」の印（読むだけ）
@@ -2988,6 +3195,7 @@ const Cloud = {
         this.app = A.initializeApp(firebaseConfig);
         this.auth = U.getAuth(this.app);
         this.auth.languageCode = 'ja';
+        if (EMU) U.connectAuthEmulator(this.auth, 'http://127.0.0.1:9099', {disableWarnings: true});
         this.makeDb();
         U.onAuthStateChanged(this.auth, user => Account.onUser(user));
       }).catch(err => { this.loading = null; throw err; });
@@ -3003,6 +3211,21 @@ const Cloud = {
         ignoreUndefinedProperties: true
       });
     } catch(e){ this.db = F.getFirestore(this.app); }
+    if (EMU) try { F.connectFirestoreEmulator(this.db, '127.0.0.1', 8081); } catch(e){}
+  },
+  // いくつかの書きこみを、まとめて送る（終わるのは待たない。止まったら確実な送り方で送り直す）
+  writeOps(ops){
+    const F = this.F;
+    for (let i = 0; i < ops.length; i += 400){
+      const part = ops.slice(i, i + 400);
+      const batch = F.writeBatch(this.db);
+      part.forEach(o => o.del ? batch.delete(F.doc(this.db, o.path)) : batch.set(F.doc(this.db, o.path), o.data));
+      this.guard(batch.commit(), () => Rest.writeOps(part));
+    }
+  },
+  // 結果を待つ書きこみ（グループを作る・入る・抜けるなど）。1回ずつ結果が分かる送り方で送る
+  async writeOpsNow(ops){
+    for (let i = 0; i < ops.length; i += 400) await retryRest(() => Rest.writeOps(ops.slice(i, i + 400)));
   },
   async clearDeviceCopy(){
     try { await this.F.terminate(this.db); await this.F.clearIndexedDbPersistence(this.db); }
@@ -3130,6 +3353,7 @@ const Account = {
       const wasIn = !!this.user || DataStore.where === 'loading';
       const expired = !this.user && DataStore.where === 'loading';   // 前回ログインしていたのに、ログインが切れていた
       Cloud.stop();
+      Share.stop();
       this.user = null; this.state = 'off';
       localStorage.removeItem(ACCOUNT_KEY);
       if (wasIn){
@@ -3180,6 +3404,7 @@ const Account = {
       DataStore.where = 'cloud';
       showData();
     }
+    if (this.shown){ Share.start(); Share.scheduleSync(); }
     if (this.shown && this.serverBeans && this.serverMeta && !this.moveChecked){
       this.moveChecked = true;
       offerMove(true);
@@ -3405,7 +3630,12 @@ async function buildMovePlan(uid){
 // アプリの中の自動同期の順番待ちに入れないので、ほかのタブの様子や電波の具合で止まったままにならない。
 const Rest = {
   root(){ return `projects/${firebaseConfig.projectId}/databases/(default)/documents`; },
-  url(rest){ return `https://firestore.googleapis.com/v1/${this.root()}${rest}`; },
+  url(rest){ return `${EMU ? 'http://127.0.0.1:8081' : 'https://firestore.googleapis.com'}/v1/${this.root()}${rest}`; },
+  writeOps(ops){
+    const writes = ops.map(o => o.del ? {delete: `${this.root()}/${o.path}`} : {update: {name: `${this.root()}/${o.path}`, fields: this.encFields(o.data)}});
+    return this.call(':commit', {method: 'POST', body: JSON.stringify({writes})});
+  },
+  async getDoc(path){ const r = await this.call('/' + path); return r ? this.decFields(r.fields) : null; },
   enc(v){
     if (v === null || v === undefined || (typeof v === 'number' && !isFinite(v))) return {nullValue: null};
     if (typeof v === 'boolean') return {booleanValue: v};
@@ -3775,11 +4005,603 @@ function renderAccount(){
 }
 
 /* ============================================================
+  仲間と記録を見せ合う（共有）
+  ・ほかの人に見えるのはニックネームだけ（users/{uid}/meta/social に、本人だけが読める形で保存）
+  ・グループ：groups/{gid}（名前・作った人・招待コード）、members/{uid}（ニックネーム・集めた産地）
+  ・「グループ」にした豆は、値段などをのぞいた写しを groups/{gid}/posts/{uid}_{豆のID} に置く
+    （元の記録は自分のノートにだけある。写しは自動で作り直す・消す）
+  ・いいね：groups/{gid}/likes/{postId}~{uid}、飲みたいリスト：users/{uid}/wants/{postId}（本人だけ）
+  ・今は1人1グループ。social.groupIds を配列にしてあるので、あとで複数のグループに広げられる
+  ・公開の範囲は bean.share（'private' / 'group'）。あとで 'public'（みんな）を足せる
+============================================================ */
+const SHARE_HIDDEN = ['price', 'grams', 'fav', 'photo', 'schema', 'share', 'recBrewId', 'from', 'sharedAt', 'createdAt'];
+const MEMBER_COLORS = ['#b5562c', '#3f74b5', '#4e9a4e', '#c79a1b', '#8a55b5', '#d0587e'];
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function canon(v){ return JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x)) ? Object.fromEntries(Object.entries(x).sort()) : x); }
+function plain(o){ return JSON.parse(JSON.stringify(o)); }
+function makeCode(){ const a = new Uint32Array(8); crypto.getRandomValues(a); return [...a].map(n => CODE_CHARS[n % CODE_CHARS.length]).join(''); }
+function fmtCode(c){ return (c || '').replace(/(.{4})(?=.)/, '$1-'); }
+function cleanCode(c){ return (c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+
+// おすすめの淹れ方：自分で選んだもの → なければ評価がいちばん高い「ベスト」 → なければいちばん新しいもの
+function recBrewOf(b){
+  const list = brewsOf(b);
+  if (!list.length) return null;
+  return list.find(x => x.id === b.recBrewId) || bestBrew(b) || latestBrew(b);
+}
+// 共有用の淹れた記録：器具は名前で持つ（相手のマイ器具とは関係なく読めるように）
+function shareBrew(br){
+  const out = {...br};
+  ['mill', 'dripper', 'filter'].forEach(k => { out[k + 'Name'] = gearName(br, k); delete out[k + 'Id']; });
+  const g = gearById(br.millId);
+  if (g?.maxNotch) out.millMax = g.maxNotch;
+  return out;
+}
+function methodLabel(br){ return br.method === 'other' ? (br.methodOther || 'その他') : (METHOD[br.method]?.label || ''); }
+// 一覧に添えるひとこと（例：ハンドドリップ・ノッチ24・92℃）
+function recPhrase(br){
+  if (!br) return '';
+  const parts = [methodLabel(br),
+    br.notch != null && br.notch !== '' ? `ノッチ${br.notch}${br.millMax ? '/' + br.millMax : ''}` : '',
+    br.temp != null ? `${br.temp}℃` : '',
+    br.time != null ? fmtTime(br.time) : ''].filter(Boolean);
+  return parts.slice(0, 4).join('・');
+}
+// くわしい条件（入力してある項目だけ）
+function recLines(br){
+  if (!br) return [];
+  const mill = [br.millName, br.notch != null && br.notch !== '' ? `ノッチ ${br.notch}${br.millMax ? '/' + br.millMax : ''}` : ''].filter(Boolean).join(' ');
+  return [
+    ['淹れ方', methodLabel(br)], ['ミル', mill], ['豆の量', br.dose != null ? br.dose + 'g' : ''],
+    ['湯温', br.temp != null ? br.temp + '℃' : ''], ['抽出時間', br.time != null ? fmtTime(br.time) : ''],
+    ['お湯の量', br.water != null ? br.water + 'ml' : ''], ['蒸らし', br.bloom != null ? br.bloom + '秒' : ''],
+    ['注いだ回数', br.pours != null ? br.pours + '回' : ''], ['ドリッパー', br.dripperName || ''], ['フィルター', br.filterName || '']
+  ].filter(r => r[1]);
+}
+function recBoxHTML(br, title){
+  if (!br) return '';
+  const lines = recLines(br);
+  return `<div class="rec-box"><h3>⭐ ${esc(title || 'おすすめの淹れ方')}</h3>
+    ${br.rating ? `<div>${beanMarks(br.rating)}</div>` : ''}
+    ${br.note ? `<div class="memo" style="margin:4px 0">${esc(br.note)}</div>` : ''}
+    ${lines.length ? `<div class="rline">${lines.map(([k, v]) => `<span class="muted">${k}</span> ${esc(v)}`).join('<br>')}</div>` : ''}
+  </div>`;
+}
+
+const Share = {
+  uid: null, social: null, gid: null, group: null, members: {}, posts: [], likes: [], wants: [],
+  unsubUser: [], unsubGroup: [], gotPosts: false, gotMembers: false, lastWritten: {}, likesBooted: false,
+  tab: 'feed',
+
+  active(){ return Account.state === 'on' && DataStore.where === 'cloud' && !!this.uid; },
+  nickname(){ return this.social?.nickname || ''; },
+  start(){
+    const uid = Account.user?.uid;
+    if (!uid || this.uid === uid) return;
+    this.stop();
+    this.uid = uid;
+    const F = Cloud.F;
+    this.unsubUser.push(F.onSnapshot(F.doc(Cloud.db, 'users', uid, 'meta', 'social'), snap => {
+      this.social = snap.exists() ? snap.data() : {nickname: '', groupIds: []};
+      const gid = (this.social.groupIds || [])[0] || null;
+      if (gid !== this.gid) this.openGroup(gid);
+      this.afterChange();
+      this.askNicknameIfNeeded();
+    }, err => console.warn(err)));
+    this.unsubUser.push(F.onSnapshot(F.collection(Cloud.db, 'users', uid, 'wants'), snap => {
+      this.wants = snap.docs.map(d => ({id: d.id, ...d.data()}));
+      this.afterChange();
+    }, err => console.warn(err)));
+  },
+  stop(){
+    this.unsubUser.forEach(u => u()); this.unsubUser = [];
+    this.closeGroup();
+    Object.assign(this, {uid: null, social: null, wants: [], mapReset: true});
+    mapMode = 'me';
+    this.afterChange();
+  },
+  openGroup(gid){
+    this.closeGroup();
+    this.gid = gid;
+    if (!gid) return;
+    const F = Cloud.F, base = ['groups', gid];
+    const lost = err => { console.warn(err); this.lostGroup(); };
+    this.unsubGroup.push(F.onSnapshot(F.doc(Cloud.db, ...base), snap => {
+      if (!snap.exists()) return this.lostGroup();
+      this.group = snap.data(); this.afterChange();
+    }, lost));
+    this.unsubGroup.push(F.onSnapshot(F.collection(Cloud.db, ...base, 'members'), snap => {
+      this.members = Object.fromEntries(snap.docs.map(d => [d.id, {id: d.id, ...d.data()}]));
+      if (this.gotMembers && !this.members[this.uid]) return this.lostGroup();
+      this.gotMembers = true; this.afterChange(); this.scheduleSync();
+    }, lost));
+    this.unsubGroup.push(F.onSnapshot(F.collection(Cloud.db, ...base, 'posts'), snap => {
+      this.posts = snap.docs.map(d => ({id: d.id, ...d.data()}));
+      this.gotPosts = true; this.afterChange(); this.scheduleSync();
+    }, lost));
+    this.unsubGroup.push(F.onSnapshot(F.collection(Cloud.db, ...base, 'likes'), snap => {
+      const seen = this.social?.likesSeenAt || '';
+      if (this.likesBooted) snap.docChanges().forEach(c => {
+        const l = c.doc.data();
+        if (c.type === 'added' && l.toUid === this.uid && l.fromUid !== this.uid && (l.at || '') > seen)
+          toast(`❤️ ${this.nick(l.fromUid, l.nickname)}さんがいいねしました`);
+      });
+      this.likesBooted = true;
+      this.likes = snap.docs.map(d => ({id: d.id, ...d.data()}));
+      this.afterChange();
+    }, lost));
+  },
+  closeGroup(){
+    this.unsubGroup.forEach(u => u()); this.unsubGroup = [];
+    Object.assign(this, {gid: null, group: null, members: {}, posts: [], likes: [], gotPosts: false, gotMembers: false, likesBooted: false});
+  },
+  // グループがなくなった、または外されたとき
+  lostGroup(){
+    if (!this.gid) return;
+    const name = this.group?.name || '';
+    this.closeGroup();
+    if (this.social && (this.social.groupIds || []).length){
+      Cloud.writeOps([{path: `users/${this.uid}/meta/social`, data: {...this.social, groupIds: []}}]);
+    }
+    toast(name ? `「${name}」から外れました` : 'グループから外れました');
+    mapMode = 'me';
+    this.afterChange();
+  },
+  nick(uid, fallback){ return this.members[uid]?.nickname || fallback || '（だれか）'; },
+  memberList(){
+    return Object.values(this.members).sort((a, b) => (a.joinedAt || '').localeCompare(b.joinedAt || ''));
+  },
+  memberColor(uid){ const i = this.memberList().findIndex(m => m.id === uid); return MEMBER_COLORS[i % MEMBER_COLORS.length]; },
+  isOwner(){ return this.group?.ownerUid === this.uid; },
+  unseenLikes(){
+    const seen = this.social?.likesSeenAt || '';
+    return this.likes.filter(l => l.toUid === this.uid && l.fromUid !== this.uid && (l.at || '') > seen)
+      .sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+  },
+  afterChange: debounce(function(){
+    $('#group-dot').hidden = !Share.unseenLikes().length;
+    if (currentView === 'group') renderGroup();
+    if (currentView === 'map') renderMap(false);
+    updateMapTools();
+    if (listState.q.trim()) renderList();
+    if (!$('#sheet-post').hidden && postOpenId) openPost(postOpenId, true);
+  }, 80),
+
+  // 「グループ」にした豆の写しと、集めた産地を、いまの記録に合わせる
+  scheduleSync: debounce(function(){ Share.syncNow(); }, 1200),
+  syncNow(){
+    if (!this.active() || !this.gid || !this.gotPosts || !this.gotMembers || !this.members[this.uid]) return;
+    const me = this.uid, gid = this.gid;
+    const mine = new Map(this.posts.filter(p => p.ownerUid === me).map(p => [p.id, p]));
+    const ops = [];
+    DataStore.beans.filter(b => b.share === 'group').forEach(b => {
+      const id = `${me}_${b.id}`;
+      const data = this.buildPost(b);
+      const cur = mine.get(id); mine.delete(id);
+      const {id: _, ...curData} = cur || {};
+      const h = canon(data);
+      if (cur && canon(curData) === h) return;
+      if (this.lastWritten[id] === h) return;   // 同じ内容を何度も送らない
+      this.lastWritten[id] = h;
+      ops.push({path: `groups/${gid}/posts/${id}`, data});
+    });
+    mine.forEach((p, id) => { if (this.lastWritten[id] !== 'del'){ this.lastWritten[id] = 'del'; ops.push({path: `groups/${gid}/posts/${id}`, del: true}); } });
+    // 集めた産地（豆の中身は出さず、産地の名前だけ）とニックネーム
+    const m = this.members[me];
+    const areas = [...collectedAreaIds()].sort();
+    if (canon(m.areas || []) !== canon(areas) || (this.nickname() && m.nickname !== this.nickname())){
+      const {id: _, ...md} = m;
+      ops.push({path: `groups/${gid}/members/${me}`, data: {...md, areas, nickname: this.nickname() || m.nickname}});
+    }
+    if (ops.length) Cloud.writeOps(ops);
+  },
+  buildPost(b){
+    const data = {};
+    Object.entries(b).forEach(([k, v]) => { if (!SHARE_HIDDEN.includes(k) && k !== 'id') data[k] = v; });
+    const rec = recBrewOf(b);
+    return plain({...data, beanId: b.id, ownerUid: this.uid, nickname: this.nickname(),
+      brews: brewsOf(b).map(shareBrew), recBrewId: rec?.id || '', fromNick: b.from?.nickname || '',
+      sharedAt: b.sharedAt || b.updatedAt || '', updatedAt: b.updatedAt || ''});
+  },
+
+  // ---- グループを作る・入る・抜ける ----
+  async createGroup(name){
+    const gid = Cloud.F.doc(Cloud.F.collection(Cloud.db, 'groups')).id;
+    const code = makeCode(), at = new Date().toISOString(), me = this.uid;
+    await Cloud.writeOpsNow([
+      {path: `groups/${gid}`, data: {name, ownerUid: me, code, createdAt: at}},
+      {path: `invites/${code}`, data: {gid, groupName: name, ownerUid: me, createdAt: at}},
+      {path: `groups/${gid}/members/${me}`, data: {nickname: this.nickname(), code, joinedAt: at, areas: [...collectedAreaIds()].sort()}},
+      {path: `users/${me}/meta/social`, data: {...this.social, groupIds: [gid]}}
+    ]);
+  },
+  async findInvite(code){ return Rest.getDoc(`invites/${code}`); },
+  async join(code, inv){
+    const at = new Date().toISOString(), me = this.uid;
+    await Cloud.writeOpsNow([
+      {path: `groups/${inv.gid}/members/${me}`, data: {nickname: this.nickname(), code, joinedAt: at, areas: [...collectedAreaIds()].sort()}},
+      {path: `users/${me}/meta/social`, data: {...this.social, groupIds: [inv.gid]}}
+    ]);
+  },
+  // 抜ける：自分の写しといいねを消してから抜ける（自分のノートの記録はそのまま）
+  async leave(){
+    const gid = this.gid, me = this.uid;
+    const ops = [
+      ...this.posts.filter(p => p.ownerUid === me).map(p => ({path: `groups/${gid}/posts/${p.id}`, del: true})),
+      ...this.likes.filter(l => l.fromUid === me).map(l => ({path: `groups/${gid}/likes/${l.id}`, del: true})),
+      {path: `groups/${gid}/members/${me}`, del: true},
+      {path: `users/${me}/meta/social`, data: {...this.social, groupIds: []}}
+    ];
+    this.closeGroup();
+    await Cloud.writeOpsNow(ops);
+  },
+  // 作った人がグループをなくす
+  async dissolve(){
+    const gid = this.gid, me = this.uid, g = this.group;
+    const ops = [
+      ...this.posts.map(p => ({path: `groups/${gid}/posts/${p.id}`, del: true})),
+      ...this.likes.map(l => ({path: `groups/${gid}/likes/${l.id}`, del: true})),
+      ...Object.keys(this.members).filter(id => id !== me).map(id => ({path: `groups/${gid}/members/${id}`, del: true})),
+      {path: `invites/${g.code}`, del: true},
+      {path: `groups/${gid}`, del: true},
+      {path: `groups/${gid}/members/${me}`, del: true},
+      {path: `users/${me}/meta/social`, data: {...this.social, groupIds: []}}
+    ];
+    this.closeGroup();
+    await Cloud.writeOpsNow(ops);
+  },
+  async removeMember(uid){
+    const gid = this.gid;
+    await Cloud.writeOpsNow([
+      ...this.posts.filter(p => p.ownerUid === uid).map(p => ({path: `groups/${gid}/posts/${p.id}`, del: true})),
+      ...this.likes.filter(l => l.fromUid === uid).map(l => ({path: `groups/${gid}/likes/${l.id}`, del: true})),
+      {path: `groups/${gid}/members/${uid}`, del: true}
+    ]);
+  },
+  async setNickname(name){
+    const ops = [{path: `users/${this.uid}/meta/social`, data: {groupIds: [], ...this.social, nickname: name}}];
+    await Cloud.writeOpsNow(ops);
+    this.social = {...this.social, nickname: name};
+    this.scheduleSync();
+  },
+  // ---- いいね・飲みたい ----
+  liked(postId){ return this.likes.some(l => l.postId === postId && l.fromUid === this.uid); },
+  likeCount(postId){ return this.likes.filter(l => l.postId === postId).length; },
+  toggleLike(p){
+    const id = `${p.id}~${this.uid}`;
+    if (this.liked(p.id)) Cloud.writeOps([{path: `groups/${this.gid}/likes/${id}`, del: true}]);
+    else Cloud.writeOps([{path: `groups/${this.gid}/likes/${id}`, data: {postId: p.id, toUid: p.ownerUid, fromUid: this.uid, nickname: this.nickname(), at: new Date().toISOString()}}]);
+    // 画面はすぐ変える
+    if (this.liked(p.id)) this.likes = this.likes.filter(l => l.id !== id);
+    else this.likes = [...this.likes, {id, postId: p.id, toUid: p.ownerUid, fromUid: this.uid}];
+    this.afterChange();
+  },
+  wanted(postId){ return this.wants.find(w => w.id === postId); },
+  toggleWant(p){
+    const path = `users/${this.uid}/wants/${p.id}`;
+    if (this.wanted(p.id)){
+      Cloud.writeOps([{path, del: true}]);
+      this.wants = this.wants.filter(w => w.id !== p.id);
+      toast('飲みたいリストから外しました');
+    } else {
+      const rec = (p.brews || []).find(x => x.id === p.recBrewId) || null;
+      const w = plain({postId: p.id, ownerUid: p.ownerUid, nickname: this.nick(p.ownerUid, p.nickname), name: p.name || '', country: p.country || '',
+        countryOther: p.countryOther || '', areaId: p.areaId || '', shop: p.shop || '', memo: p.memo || '', rec, addedAt: new Date().toISOString()});
+      Cloud.writeOps([{path, data: w}]);
+      this.wants = [...this.wants, {id: p.id, ...w}];
+      toast('🔖 飲みたいリストに入れました（相手には知らせません）');
+    }
+    this.afterChange();
+  },
+  markLikesSeen(){
+    if (!this.unseenLikes().length) return;
+    const at = new Date().toISOString();
+    this.social = {...this.social, likesSeenAt: at};
+    Cloud.writeOps([{path: `users/${this.uid}/meta/social`, data: {groupIds: [], ...this.social}}]);
+  },
+  askNicknameIfNeeded(){
+    if (!this.social || this.nickname() || this.askedNick) return;
+    if (!$('#modal').hidden || moveRunning){ setTimeout(() => this.askNicknameIfNeeded(), 4000); return; }
+    this.askedNick = true;
+    openNicknameModal(true);
+  }
+};
+
+function openNicknameModal(first){
+  openModal(`<h2>${first ? 'ニックネームを決めましょう' : 'ニックネームを変える'}</h2>
+    <p class="small">仲間と記録を見せ合うときに、ほかの人に見える名前です。本名やメールアドレスは見せません。</p>
+    <form id="nick-form" style="text-align:left">
+      <input class="f-input" name="nick" maxlength="20" placeholder="例：まさ" value="${esc(Share.nickname())}" required>
+      <p class="small" id="nick-msg" style="color:var(--danger)"></p>
+      <button type="submit" class="btn primary block">決める</button>
+      <button type="button" class="btn block" data-modal="close">${first ? 'あとで' : 'やめる'}</button>
+    </form>`);
+  $('#nick-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = e.target.nick.value.trim();
+    if (!v) return $('#nick-msg').textContent = 'ニックネームを入れてください。';
+    try { await Share.setNickname(v); closeModal(); toast(`ニックネームを「${v}」にしました`); renderGroup(); }
+    catch(err){ $('#nick-msg').textContent = '保存できませんでした。電波を確かめて、もう一度ためしてください。'; }
+  });
+}
+
+/* ---- 仲間の画面 ---- */
+function postTimeText(p){ return fmtDate((p.updatedAt || p.sharedAt || '').slice(0, 10)); }
+function postCardHTML(p){
+  const mine = p.ownerUid === Share.uid;
+  const rec = (p.brews || []).find(x => x.id === p.recBrewId);
+  const likes = Share.likeCount(p.id);
+  return `<div class="post" data-post="${esc(p.id)}">
+    <div class="who"><span><b>${mine ? 'あなた' : esc(Share.nick(p.ownerUid, p.nickname)) + 'さん'}</b></span><span>${esc(postTimeText(p))}</span></div>
+    <div class="pname" data-open-post="${esc(p.id)}">${esc(beanTitle(p))}</div>
+    <div class="small muted">${esc([countryOf(p), AREA_BY_ID[p.areaId]?.name || '', p.shop].filter(Boolean).join('・'))}</div>
+    ${p.memo ? `<div class="pmemo" data-open-post="${esc(p.id)}">${esc(p.memo)}</div>` : ''}
+    ${rec ? `<div class="prec">⭐ おすすめ：${esc(recPhrase(rec) || 'くわしくは開いて見てください')}</div>` : ''}
+    ${mine ? `<div class="small muted" style="margin-top:6px">❤️ いいね ${likes}</div>` : `<div class="post-acts">
+      <button type="button" data-like="${esc(p.id)}" class="${Share.liked(p.id) ? 'on' : ''}">❤️ いいね${likes ? ' ' + likes : ''}</button>
+      <button type="button" data-want="${esc(p.id)}" class="want ${Share.wanted(p.id) ? 'on' : ''}">🔖 ${Share.wanted(p.id) ? '飲みたい済み' : '飲みたい'}</button>
+    </div>`}
+  </div>`;
+}
+function wantCardHTML(w){
+  const recTxt = recPhrase(w.rec);
+  return `<div class="post" data-wantcard="${esc(w.id)}">
+    <div class="pname">${esc(beanTitle(w))}</div>
+    <div class="small muted">${esc([countryOf(w), AREA_BY_ID[w.areaId]?.name || '', w.shop].filter(Boolean).join('・'))}</div>
+    <div class="small" style="margin-top:4px"><span class="mark-want">🔖 ${esc(w.nickname)}さんのおすすめ</span></div>
+    ${w.memo ? `<div class="pmemo">${esc(w.memo)}</div>` : ''}
+    ${recTxt ? `<div class="prec">⭐ おすすめ：${esc(recTxt)}</div>` : ''}
+    <div class="post-acts">
+      ${w.beanId && DataStore.get(w.beanId) ? `<button type="button" data-want-open="${esc(w.beanId)}">✓ 記録したのを見る</button>`
+        : `<button type="button" data-want-buy="${esc(w.id)}">☕ 買った！記録する</button>`}
+      <button type="button" data-want-del="${esc(w.id)}">リストから外す</button>
+    </div>
+  </div>`;
+}
+function renderGroup(){
+  const box = $('#group-body'); if (!box) return;
+  if (Account.state !== 'on' || DataStore.where !== 'cloud'){
+    box.innerHTML = `<div class="card"><h2 style="margin-top:0">仲間と記録を見せ合う</h2>
+      <p>グループを作って、仲間と豆の感想やおすすめの淹れ方を見せ合えます。</p>
+      <p class="small muted">使うには、ログインしてください。</p>
+      <button type="button" class="btn primary block" id="g-go-login">ログインする（設定へ）</button></div>`;
+    $('#g-go-login').addEventListener('click', () => showView('settings'));
+    return;
+  }
+  if (!Share.social){ box.innerHTML = '<p class="muted">読み込んでいます…</p>'; return; }
+  if (!Share.nickname()){
+    box.innerHTML = `<div class="card"><h2 style="margin-top:0">まず、ニックネームを決めましょう</h2>
+      <p class="small">ほかの人に見えるのはニックネームだけです。</p>
+      <button type="button" class="btn primary block" id="g-nick">ニックネームを決める</button></div>`;
+    $('#g-nick').addEventListener('click', () => openNicknameModal(false));
+    return;
+  }
+  if (!Share.gid){
+    box.innerHTML = `<p>${esc(Share.nickname())}さん、仲間と記録を見せ合いましょう。</p>
+      <div class="card"><h2 style="margin-top:0">グループを作る</h2>
+        <input class="f-input" id="g-name" maxlength="30" placeholder="例：研究所コーヒー部">
+        <button type="button" class="btn primary block" id="g-create" style="margin-top:10px">作る</button>
+        <p class="small muted">作ると招待コードが出ます。仲間に教えてください。</p></div>
+      <div class="card"><h2 style="margin-top:0">招待コードで参加する</h2>
+        <input class="f-input" id="g-code" maxlength="12" placeholder="例：ABCD-EFGH" autocapitalize="characters" autocomplete="off">
+        <button type="button" class="btn block" id="g-join" style="margin-top:10px">参加する</button></div>`;
+    $('#g-create').addEventListener('click', async e => {
+      const name = $('#g-name').value.trim();
+      if (!name) return toast('グループの名前を入れてください');
+      e.target.disabled = true;
+      try { await Share.createGroup(name); toast(`「${name}」を作りました`); setTimeout(openGroupManage, 600); }
+      catch(err){ e.target.disabled = false; toast('作れませんでした。電波を確かめて、もう一度ためしてください'); }
+    });
+    $('#g-join').addEventListener('click', async e => {
+      const code = cleanCode($('#g-code').value);
+      if (code.length < 8) return toast('招待コードを入れてください（8文字）');
+      e.target.disabled = true;
+      let inv = null;
+      try { inv = await Share.findInvite(code); } catch(err){}
+      e.target.disabled = false;
+      if (!inv) return toast('この招待コードのグループは見つかりませんでした');
+      openModal(`<h2>「${esc(inv.groupName)}」に参加しますか？</h2>
+        <p class="small">参加すると、仲間が「グループ」にした記録が見られます。あなたの記録は、「グループ」にしたものだけが仲間に見えます。</p>
+        <button type="button" class="btn primary block" id="g-join-yes">参加する</button>
+        <button type="button" class="btn block" data-modal="close">やめる</button>`);
+      $('#g-join-yes').addEventListener('click', async () => {
+        closeModal();
+        try { await Share.join(code, inv); toast(`「${inv.groupName}」に参加しました`); }
+        catch(err){ toast('参加できませんでした。招待コードを確かめてください'); }
+      });
+    });
+    return;
+  }
+  const g = Share.group || {};
+  // 新しい「いいね」のお知らせ：この画面を見ている間は出したままにする
+  const fresh = Share.unseenLikes();
+  if (fresh.length) Share.notices = [...fresh, ...(Share.notices || []).filter(n => !fresh.some(f => f.id === n.id))];
+  const unseen = Share.notices || [];
+  const feed = Share.posts.slice().sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+  const wants = Share.wants.slice().sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''));
+  box.innerHTML = `<div class="group-head"><h2 class="serif">${esc(g.name || 'グループ')}</h2>
+      <button type="button" class="chip" id="g-manage">メンバー ${Share.memberList().length}人 ›</button></div>
+    ${unseen.length ? `<div class="notice-like">${unseen.slice(0, 5).map(l => {
+      const p = Share.posts.find(x => x.id === l.postId);
+      return `❤️ ${esc(Share.nick(l.fromUid, l.nickname))}さんが${p ? `「${esc(beanTitle(p))}」に` : ''}いいねしました`; }).join('<br>')}</div>` : ''}
+    <div class="seg-tabs" style="margin:12px 0"><button type="button" data-gtab="feed" class="${Share.tab === 'feed' ? 'on' : ''}">みんなの記録</button><button type="button" data-gtab="want" class="${Share.tab === 'want' ? 'on' : ''}">🔖 飲みたいリスト ${wants.length || ''}</button></div>
+    <div id="g-list">${Share.tab === 'feed'
+      ? (feed.length ? feed.map(postCardHTML).join('') : `<p class="muted">まだ記録がありません。<br>自分の豆の記録を開いて「👥 グループ」を選ぶと、ここに出ます。</p>`)
+      : (wants.length ? wants.map(wantCardHTML).join('') : `<p class="muted">まだありません。<br>仲間の記録の「🔖 飲みたい」を押すと、ここに入ります。相手には知らせません。</p>`)}</div>`;
+  $('#g-manage').addEventListener('click', openGroupManage);
+  // 上に別の画面が重なっていないときだけ「見た」にする
+  if ($$('.sheet').every(x => x.hidden)){ Share.markLikesSeen(); $('#group-dot').hidden = true; }
+}
+$('#group-body').addEventListener('click', e => {
+  const t = e.target.closest('[data-gtab],[data-like],[data-want],[data-open-post],[data-want-buy],[data-want-del],[data-want-open]');
+  if (!t) return;
+  const post = id => Share.posts.find(p => p.id === id);
+  if (t.dataset.gtab){ Share.tab = t.dataset.gtab; renderGroup(); return; }
+  if (t.dataset.like){ const p = post(t.dataset.like); if (p) Share.toggleLike(p); return; }
+  if (t.dataset.want){ const p = post(t.dataset.want); if (p) Share.toggleWant(p); return; }
+  if (t.dataset.openPost){ openPost(t.dataset.openPost); return; }
+  if (t.dataset.wantBuy){ buyFromWant(t.dataset.wantBuy); return; }
+  if (t.dataset.wantOpen){ openDetail(t.dataset.wantOpen); return; }
+  if (t.dataset.wantDel){ const w = Share.wanted(t.dataset.wantDel); if (w) Share.toggleWant({id: w.id}); return; }
+});
+
+function openGroupManage(){
+  const g = Share.group || {}, owner = Share.isOwner();
+  const list = Share.memberList();
+  openModal(`<h2>${esc(g.name || 'グループ')}</h2>
+    <p class="small" style="margin-bottom:0">招待コード（仲間に教えてください）</p>
+    <div class="code-box">${esc(fmtCode(g.code))}</div>
+    <button type="button" class="btn block" id="gm-share">📤 招待コードを送る</button>
+    <h3 style="margin:16px 0 4px;text-align:left">メンバー ${list.length}人</h3>
+    ${list.map(m => `<div class="member-row"><span><i class="mdot" style="background:${Share.memberColor(m.id)}"></i>${esc(m.nickname || '（名前なし）')}${m.id === Share.uid ? '（あなた）' : ''}${m.id === g.ownerUid ? ' <span class="small muted">作った人</span>' : ''}</span>
+      ${owner && m.id !== Share.uid ? `<button type="button" class="link-btn" data-kick="${esc(m.id)}">外す</button>` : ''}</div>`).join('')}
+    <button type="button" class="btn block" id="gm-nick" style="margin-top:14px">ニックネームを変える（いま：${esc(Share.nickname())}）</button>
+    <button type="button" class="btn danger block" id="gm-leave">${owner ? 'グループをなくす' : 'グループから抜ける'}</button>
+    <button type="button" class="btn block" data-modal="close">とじる</button>`);
+  $('#gm-share').addEventListener('click', async () => {
+    const text = `コーヒー豆ノートの「${g.name}」に参加しませんか？\n招待コード：${fmtCode(g.code)}\n${PUBLIC_URL}\n（「仲間」→「招待コードで参加する」に入れてください）`;
+    try { if (navigator.share){ await navigator.share({text}); return; } } catch(e){ if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text); toast('招待の文をコピーしました'); } catch(e){ toast('招待コード：' + fmtCode(g.code)); }
+  });
+  $('#gm-nick').addEventListener('click', () => openNicknameModal(false));
+  $$('[data-kick]').forEach(b => b.addEventListener('click', () => {
+    const m = Share.members[b.dataset.kick];
+    openModal(`<h2>${esc(m?.nickname || '')}さんを外しますか？</h2>
+      <p class="small">外すと、その人がグループに見せていた記録も、グループから見えなくなります（その人のノートの記録は消えません）。</p>
+      <button type="button" class="btn danger block" id="gm-kick-yes">外す</button>
+      <button type="button" class="btn block" data-modal="close">やめる</button>`);
+    $('#gm-kick-yes').addEventListener('click', async () => {
+      closeModal();
+      try { await Share.removeMember(b.dataset.kick); toast('外しました'); } catch(e){ toast('外せませんでした'); }
+    });
+  }));
+  $('#gm-leave').addEventListener('click', () => {
+    openModal(owner ? `<h2>「${esc(g.name)}」をなくしますか？</h2>
+        <p class="small">メンバー全員が、このグループを見られなくなります。みんなのノートの記録は消えません。</p>
+        <button type="button" class="btn danger block" id="gm-leave-yes">なくす</button>
+        <button type="button" class="btn block" data-modal="close">やめる</button>`
+      : `<h2>「${esc(g.name)}」から抜けますか？</h2>
+        <p class="small">あなたがグループに見せていた記録は、グループから見えなくなります。あなたのノートの記録は消えません。飲みたいリストも残ります。</p>
+        <button type="button" class="btn danger block" id="gm-leave-yes">抜ける</button>
+        <button type="button" class="btn block" data-modal="close">やめる</button>`);
+    $('#gm-leave-yes').addEventListener('click', async () => {
+      closeModal();
+      try { owner ? await Share.dissolve() : await Share.leave(); toast(owner ? 'グループをなくしました' : 'グループから抜けました'); renderGroup(); }
+      catch(e){ toast('うまくいきませんでした。もう一度ためしてください'); }
+    });
+  });
+}
+
+$('#want-results').addEventListener('click', e => {
+  const li = e.target.closest('[data-wantitem]'); if (!li) return;
+  Share.tab = 'want'; showView('group');
+});
+
+/* ---- 仲間の記録をくわしく見る ---- */
+let postOpenId = null;
+function openPost(id, refresh){
+  const p = Share.posts.find(x => x.id === id);
+  if (!p){ if (refresh) closeSheet($('#sheet-post')); return; }
+  postOpenId = id;
+  const mine = p.ownerUid === Share.uid;
+  const brews = (p.brews || []).slice().sort((x, y) => (y.at || '').localeCompare(x.at || ''));
+  const rec = brews.find(x => x.id === p.recBrewId);
+  const others = brews.filter(x => x !== rec);
+  const rows = [['国', countryOf(p)], ['産地', AREA_BY_ID[p.areaId]?.name || p.region || ''], ['農園', p.farm], ['品種', p.variety],
+    ['精製方法', p.process], ['焙煎度', p.roast ? ROASTS[p.roast - 1] : ''], ['お店', p.shop], ['購入日', fmtDate(p.date)]].filter(r => r[1]);
+  const likes = Share.likeCount(p.id);
+  $('#post-body').innerHTML = `
+    <div class="small muted">${mine ? 'あなた' : esc(Share.nick(p.ownerUid, p.nickname)) + 'さん'}の記録${p.fromNick ? `（${esc(p.fromNick)}さんのおすすめで買った豆）` : ''}</div>
+    <h2 class="d-title">${esc(beanTitle(p))}</h2>
+    ${p.memo ? `<div class="card" style="margin-top:10px"><h3 style="margin:0 0 4px">感想</h3><div class="memo" style="font-size:18px">${esc(p.memo)}</div></div>` : ''}
+    ${rec ? recBoxHTML(rec) : ''}
+    ${others.length ? `<details class="other-brews"><summary>ほかの淹れ方 ${others.length}回</summary>${others.map(br => {
+      const t = [methodLabel(br), br.at ? fmtDateTime(br.at) : '', br.rating ? `${br.rating}/10` : ''].filter(Boolean).join('　');
+      return `<div class="brew"><div class="brew-top">${esc(t)}</div>${br.note ? `<div class="brew-note">${esc(br.note)}</div>` : ''}${recPhrase(br) ? `<div class="brew-pro">${esc(recLines(br).map(([k, v]) => k + ' ' + v).join(' ・ '))}</div>` : ''}</div>`;
+    }).join('')}</details>` : ''}
+    ${rows.length ? `<div class="card" style="margin-top:12px"><table class="d-table">${rows.map(r => `<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}</table></div>` : ''}
+    ${mine ? `<p class="small muted">❤️ いいね ${likes}</p>` : `<div class="post-acts">
+      <button type="button" id="pp-like" class="${Share.liked(p.id) ? 'on' : ''}">❤️ いいね${likes ? ' ' + likes : ''}</button>
+      <button type="button" id="pp-want" class="want ${Share.wanted(p.id) ? 'on' : ''}">🔖 ${Share.wanted(p.id) ? '飲みたい済み' : '飲みたい'}</button></div>`}`;
+  $('#pp-like')?.addEventListener('click', () => { Share.toggleLike(p); });
+  $('#pp-want')?.addEventListener('click', () => { Share.toggleWant(p); });
+  if (!refresh) openSheet($('#sheet-post'));
+}
+
+/* ---- 飲みたいリストの豆を買ったら、ワンタップで記録 ---- */
+function buyFromWant(wid){
+  const w = Share.wanted(wid); if (!w) return;
+  openForm(null, {
+    name: w.name, country: w.country, countryOther: w.countryOther, areaId: w.areaId, shop: w.shop,
+    from: plain({wantId: w.id, ownerUid: w.ownerUid, nickname: w.nickname, memo: w.memo, rec: w.rec || null})
+  });
+}
+// 記録したら、飲みたいリストに「記録した」と印をつける
+function markWantBought(bean){
+  const wid = bean.from?.wantId; const w = wid && Share.wanted(wid);
+  if (!w || w.beanId === bean.id) return;
+  const {id, ...data} = w;
+  Cloud.writeOps([{path: `users/${Share.uid}/wants/${wid}`, data: {...data, beanId: bean.id}}]);
+}
+function fromBoxHTML(b){
+  if (!b.from) return '';
+  const f = b.from;
+  return `<div class="from-box"><div class="fwho">👤 ${esc(f.nickname)}さんのおすすめ</div>
+    ${f.memo ? `<div class="memo" style="margin-top:4px">${esc(f.memo)}</div>` : ''}
+    ${f.rec && recPhrase(f.rec) ? `<div class="small" style="margin-top:4px">⭐ おすすめの淹れ方：${esc(recPhrase(f.rec))}</div>` : ''}</div>`;
+}
+
+/* ---- 地図：自分／チーム／くらべる ---- */
+let mapMode = 'me', compareUid = '';
+function teamReady(){ return Share.active() && !!Share.gid && Share.memberList().length > 0; }
+function updateMapTools(){
+  const show = teamReady();
+  $('#map-mode').hidden = !show;
+  if (!show && mapMode !== 'me') mapMode = 'me';
+  $$('#map-mode [data-mapmode]').forEach(b => b.classList.toggle('on', b.dataset.mapmode === mapMode));
+  const sel = $('#map-compare');
+  const friends = Share.memberList().filter(m => m.id !== Share.uid);
+  sel.hidden = !(show && mapMode === 'compare');
+  if (!sel.hidden){
+    if (!friends.some(f => f.id === compareUid)) compareUid = friends[0]?.id || '';
+    sel.innerHTML = friends.length ? friends.map(f => `<option value="${esc(f.id)}">${esc(f.nickname)}さん</option>`).join('') : '<option value="">（仲間がまだいません）</option>';
+    sel.value = compareUid;
+  }
+}
+$('#map-mode').addEventListener('click', e => {
+  const b = e.target.closest('[data-mapmode]'); if (!b) return;
+  mapMode = b.dataset.mapmode; updateMapTools(); renderMap(false);
+});
+$('#map-compare').addEventListener('change', e => { compareUid = e.target.value; renderMap(false); });
+$('#btn-titles').addEventListener('click', () => showView('titles'));
+// 産地ごとに、だれが集めたか
+function teamAreaOwners(){
+  const own = new Map();
+  Share.memberList().forEach(m => {
+    const areas = m.id === Share.uid ? [...collectedAreaIds()] : (m.areas || []);
+    areas.forEach(a => { if (!own.has(a)) own.set(a, []); own.get(a).push(m.id); });
+  });
+  return own;
+}
+function teamCountryPopupHTML(name){
+  const list = COFFEE_AREAS[name] || [];
+  const owners = teamAreaOwners();
+  const n = list.filter(a => owners.has(a.id)).length;
+  return `<h3>${esc(name)}</h3>` + (list.length
+    ? `<div class="pop-progress">チームで ${list.length}か所中 <span class="${n ? 'done' : ''}">${n}か所</span></div><ul class="area-list">${list.map(a => {
+        const names = (owners.get(a.id) || []).map(id => Share.members[id]?.nickname).filter(Boolean);
+        return `<li class="${names.length ? 'got' : ''}">${esc(a.name)}${names.length ? ` <span class="small muted">${names.length}人：${names.map(esc).join('、')}</span>` : ''}</li>`;
+      }).join('')}</ul>`
+    : '<div class="small muted">産地スタンプのない国です</div>');
+}
+
+/* ============================================================
   新しい版のお知らせ
   公開ページは、ブラウザが少し前の版を覚えていることがある。
   開いたときと、アプリに戻ってきたときに新しい版があるかを確かめ、あれば読み込み直す案内を出す
 ============================================================ */
-const APP_VERSION = '2026-12-17d';
+const APP_VERSION = '2026-12-17e';
 let updateShown = false;
 async function checkNewVersion(){
   if (location.protocol === 'file:' || updateShown || !navigator.onLine) return;

@@ -3033,15 +3033,48 @@ const Cloud = {
     for (let i = 0; i < ops.length; i += 400){
       const batch = F.writeBatch(this.db);
       ops.slice(i, i + 400).forEach(([op, x]) => op === 'set' ? batch.set(this.beanRef(x.id), this.cloudCopy(x)) : batch.delete(this.beanRef(x)));
-      batch.commit().catch(err => Account.onWriteError(err));
+      const part = ops.slice(i, i + 400);
+      this.guard(batch.commit(), () => Rest.commit(this.uid(), part.filter(o => o[0] === 'set').map(o => o[1]), null, part.filter(o => o[0] === 'del').map(o => o[1])));
     }
+  },
+  // ふだんの保存：アプリの自動同期で送り、8秒たっても「届いた」返事がなければ、
+  // 1回ずつ結果が分かる送り方でも送る（iPhoneなどで返事が止まることがあるため）。同じ内容なので二重にはならない
+  outstanding: 0,
+  restUsed: false,
+  restQueue: Promise.resolve(),
+  guard(promise, restFn){
+    const job = {done: false};
+    const uid = this.uid();
+    this.outstanding++; updatePill();
+    const finish = () => {
+      if (job.done) return;
+      job.done = true; this.outstanding--; updatePill();
+      if (currentView === 'settings') renderAccount();
+    };
+    promise.then(finish, err => { if (!job.done){ Account.onWriteError(err); finish(); } });
+    setTimeout(() => {
+      if (job.done || this.uid() !== uid) return;
+      this.restUsed = true; updatePill();
+      // 順番を守るため、1つずつ送る
+      this.restQueue = this.restQueue.then(async () => {
+        let wait = 3000;
+        for (let k = 0; k < 12 && !job.done && this.uid() === uid; k++){
+          try { await restFn(); finish(); return; }
+          catch(e){
+            if (e.code !== 'unavailable' && e.code !== 'resource-exhausted') return;
+            await waitOnline(wait); wait = Math.min(wait * 2, 30000);
+          }
+        }
+      });
+    }, 8000);
   },
   removeBeans(ids){
     ids.forEach(id => DevicePhotos.put(this.uid(), id, ''));
     this.saveBeans([], ids);
   },
   saveMeta(meta){
-    this.F.setDoc(this.metaRef(), JSON.parse(JSON.stringify(meta))).catch(err => Account.onWriteError(err));
+    const m = JSON.parse(JSON.stringify(meta));
+    this.guard(this.F.setDoc(this.metaRef(), m), () => Rest.commit(this.uid(), [], m));
   }
 };
 
@@ -3083,6 +3116,7 @@ const Account = {
       if (this.user && this.user.uid === user.uid) { this.user = user; renderAccount(); return; }
       this.user = user;
       this.state = 'on';
+      Cloud.outstanding = 0; Cloud.restUsed = false;
       writeJSON(ACCOUNT_KEY, {uid: user.uid});
       Object.assign(this, {gotBeans: false, gotMeta: false, serverBeans: false, serverMeta: false,
         pendingBeans: false, pendingMeta: false, shown: false, moveChecked: false, metaJSON: ''});
@@ -3169,7 +3203,8 @@ const Account = {
     console.warn(err);
     toast('アカウントに保存できませんでした。ログインし直してみてください');
   },
-  pending(){ return this.pendingBeans || this.pendingMeta; }
+  // まだ届いていない記録があるか（確実な送り方に切り替えたあとは、そちらの結果で判断）
+  pending(){ return Cloud.outstanding > 0 || ((this.pendingBeans || this.pendingMeta) && !Cloud.restUsed); }
 };
 
 // 表示する記録が切り替わったときに、画面をすべて作り直す
@@ -3411,8 +3446,9 @@ const Rest = {
     return res.json();
   },
   // 書く（まとめて1回。全部届くか、全部届かないか）
-  commit(uid, beans, meta){
+  commit(uid, beans, meta, deleteIds = []){
     const writes = beans.map(b => ({update: {name: `${this.root()}/users/${uid}/beans/${b.id}`, fields: this.encFields(Cloud.cloudCopy(b))}}));
+    deleteIds.forEach(id => writes.push({delete: `${this.root()}/users/${uid}/beans/${id}`}));
     if (meta) writes.push({update: {name: `${this.root()}/users/${uid}/meta/main`, fields: this.encFields(meta)}});
     return this.call(':commit', {method: 'POST', body: JSON.stringify({writes})});
   },
@@ -3694,6 +3730,30 @@ function renderAccount(){
 }
 
 /* ============================================================
+  新しい版のお知らせ
+  公開ページは、ブラウザが少し前の版を覚えていることがある。
+  開いたときと、アプリに戻ってきたときに新しい版があるかを確かめ、あれば読み込み直す案内を出す
+============================================================ */
+const APP_VERSION = '2026-12-17c';
+let updateShown = false;
+async function checkNewVersion(){
+  if (location.protocol === 'file:' || updateShown || !navigator.onLine) return;
+  try {
+    const res = await fetch(location.pathname, {cache: 'reload'});   // ブラウザの覚えている版も新しくする
+    const m = (await res.text()).match(/const APP_VERSION = '([^']+)'/);
+    if (!m || m[1] === APP_VERSION) return;
+    if (moveRunning || !$('#modal').hidden){ setTimeout(checkNewVersion, 5000); return; }   // ほかの小窓が出ているときは、あとで
+    updateShown = true;
+    openModal(`<h2>新しい版があります</h2>
+      <p>このノートが新しくなりました。読み込み直すと使えます。記録は消えません。</p>
+      <button type="button" class="btn primary block" id="btn-reload">読み込み直す</button>
+      <button type="button" class="btn block" data-modal="close">あとで</button>`);
+    $('#btn-reload').addEventListener('click', () => location.reload());
+  } catch(e){}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkNewVersion(); });
+
+/* ============================================================
   はじめに
 ============================================================ */
 function refreshAll(){
@@ -3710,6 +3770,7 @@ function refreshAll(){
   const usingAccount = !!Account.hint();
   if (usingAccount){ DataStore.where = 'loading'; DataStore.beans = []; updatePill(); }
   Account.boot();
+  setTimeout(checkNewVersion, 3000);
   if (usingAccount){ applyVisibility(); buildSortOptions(); refreshAll(); return; }
   applyVisibility();
   buildSortOptions();

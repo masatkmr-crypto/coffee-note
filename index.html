@@ -2940,6 +2940,7 @@ const METHODS = [
   {k:'espresso', label:'エスプレッソ',   c:'#3b2314', keys:['エスプレッソ','espresso']},
   {k:'nel',      label:'ネルドリップ',   c:'#8a6d3b', keys:['ネルドリップ','ネル','nel','flannel']},
   {k:'cold',     label:'水出し',         c:'#3d7a8a', keys:['水出し','coldbrew','コールドブリュー','アイス']},
+  {k:'moka',     label:'マキネッタ',     c:'#7a3e48', keys:['マキネッタ','モカポット','直火式','mokapot','moka','macchinetta']},
   {k:'other',    label:'その他',         c:'#7d7468', keys:[]}
 ];
 const METHOD = Object.fromEntries(METHODS.map(m => [m.k, m]));
@@ -5009,7 +5010,7 @@ function teamCountryPopupHTML(name){
   公開ページは、ブラウザが少し前の版を覚えていることがある。
   開いたときと、アプリに戻ってきたときに新しい版があるかを確かめ、あれば読み込み直す案内を出す
 ============================================================ */
-const APP_VERSION = '2026-12-18c';
+const APP_VERSION = '2026-12-18d';
 let updateShown = false;
 async function checkNewVersion(){
   if (location.protocol === 'file:' || updateShown || !navigator.onLine) return;

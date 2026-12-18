@@ -134,6 +134,7 @@ main{padding-bottom:calc(var(--tab-h) + 24px + env(safe-area-inset-bottom))}
 .bean-main{flex:1;min-width:0}
 .bean-name{font-weight:700;font-size:19px;line-height:1.4;word-break:break-word}
 .bean-sub{font-size:15px;color:var(--ink2);line-height:1.5}
+.bean-sub.one-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fav-mark{color:var(--gold)}
 .score{font-size:15px;color:var(--accent);font-weight:700}
 
@@ -191,7 +192,7 @@ main{padding-bottom:calc(var(--tab-h) + 24px + env(safe-area-inset-bottom))}
 .sheet-body{max-width:760px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
 
 /* 入力フォーム */
-fieldset{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:0 0 16px;padding:12px 16px 16px}
+fieldset{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:0 0 16px;padding:12px 16px 16px;min-width:0}
 legend{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700;font-size:19px;padding:0 6px}
 label.f{display:block;margin-top:12px;font-weight:700;font-size:16px}
 label.f .hint{font-weight:400;color:var(--ink2);font-size:14px;margin-left:.4em}
@@ -223,6 +224,8 @@ textarea.f-input{min-height:96px;resize:vertical}
 .fav-toggle.on{background:var(--gold);color:#fff}
 .photo-box{margin-top:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .photo-box img{max-width:160px;max-height:160px;border-radius:10px;border:1px solid var(--line)}
+.photo-btns{display:flex;gap:8px;flex-wrap:wrap}
+.photo-btns .btn{min-height:48px;padding:0 14px;font-size:17px}
 .form-actions{display:flex;flex-direction:column;gap:12px;margin-top:8px}
 
 /* 特徴カード */
@@ -263,6 +266,7 @@ textarea.f-input{min-height:96px;resize:vertical}
   font-size:17px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .25s;
 }
 #toast.show{opacity:1}
+#toast.above{bottom:calc(var(--tab-h) + 120px + env(safe-area-inset-bottom))}
 
 /* ---- 5つのタブ ---- */
 .tabbar button{font-size:14px}
@@ -497,6 +501,53 @@ textarea.f-input{min-height:96px;resize:vertical}
 .map-team-info{position:absolute;bottom:calc(var(--tab-h) + 50px + env(safe-area-inset-bottom));left:8px;right:8px;z-index:450;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:14px;line-height:1.6}
 .map-team-info i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px}
 .stamp.team{border-color:#fff}
+
+/* ---- 味の言葉 ---- */
+.wp-groups{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wp-groups button,.wp-words button{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 14px;font-size:16px}
+.wp-groups button.on{border-color:var(--wc);background:var(--wc);color:#fff;font-weight:700}
+.wp-groups button.open{box-shadow:0 0 0 3px rgba(192,138,46,.35)}
+.wp-words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:10px;border-radius:12px;background:var(--paper2)}
+.wp-words button{min-height:40px;font-size:15px;padding:0 12px}
+.wp-words button.on{border-color:var(--wc);background:var(--wc);color:#fff;font-weight:700}
+.wtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.wtag{display:inline-block;border-radius:999px;padding:0 10px;font-size:13px;line-height:1.9;color:#fff;background:var(--wc,#8a7a66);white-space:nowrap}
+button.wtag{border:0;min-height:30px;font-size:14px}
+
+/* ---- いま家にある豆の棚 ---- */
+.shelf{margin:2px 0 14px}
+.shelf-head{font-size:17px;margin:0 2px 6px;font-weight:700;color:var(--ink2);letter-spacing:.05em}
+.shelf-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.shelf-item{
+  position:relative;flex:none;width:118px;scroll-snap-align:start;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;
+  display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left;
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+}
+.shelf-item:active{background:var(--paper2)}
+.sh-thumb{position:relative;width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px}
+.sh-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.sh-snow{position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#eaf3fb;color:#3f74b5;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sh-more{position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,250,241,.92);color:var(--ink);font-size:18px;font-weight:700;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sh-name{font-size:15px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;min-height:2.7em}
+.sh-last{font-size:12px;color:var(--ink2);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-brew{margin-top:2px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:700;text-align:center;line-height:2.1}
+.shelf-item.just .sh-brew{background:var(--gold)}
+.shelf-empty{margin:0 2px;font-size:14px;color:var(--ink2)}
+.shelf-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.shelf-ctl button{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 14px;font-size:15px}
+.shelf-ctl button.on{border-color:#3f74b5;color:#3f74b5;background:#eef5fc;font-weight:700}
+.shelf-ctl .lbl{font-size:15px;color:var(--ink2)}
+.snack{
+  position:fixed;left:50%;bottom:calc(var(--tab-h) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:1900;background:var(--ink);color:var(--paper);border-radius:14px;padding:10px 12px 10px 16px;
+  width:max-content;max-width:calc(100vw - 20px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+  font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.3);
+}
+.snack-btns{display:flex;gap:6px;margin-left:auto}
+.snack-btns button{min-height:40px;border:1.5px solid rgba(246,239,226,.6);background:transparent;color:var(--paper);border-radius:10px;padding:0 12px;font-size:15px;font-weight:700;white-space:nowrap}
+.menu-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.menu-list .btn{margin-top:0}
 </style>
 </head>
 <body>
@@ -515,6 +566,11 @@ textarea.f-input{min-height:96px;resize:vertical}
         </div>
         <div class="fchips" id="fchips"></div>
       </div>
+      <section class="shelf" id="shelf" hidden aria-label="いま家にある豆">
+        <h2 class="shelf-head serif">いま家にある豆</h2>
+        <div class="shelf-row" id="shelf-row"></div>
+        <p class="shelf-empty" id="shelf-empty" hidden>豆を記録すると、ここに並びます</p>
+      </section>
       <div class="list-count" id="list-count"></div>
       <ul class="bean-list" id="bean-list"></ul>
       <div id="want-results"></div>
@@ -570,7 +626,8 @@ textarea.f-input{min-height:96px;resize:vertical}
       <div class="notice" id="storage-notice">
         記録はこのスマホのこのブラウザの中にだけ保存されます。<br>
         機種変更やブラウザのデータ削除の前に、バックアップを書き出してください。<br>
-        SafariとChromeでは記録が別々になるので、いつも同じブラウザで開いてください。
+        SafariとChromeでは記録が別々になるので、いつも同じブラウザで開いてください。<br>
+        写真はこのスマホの中だけに保存されます。機種変更の前にバックアップを書き出してください。
       </div>
       <div class="card" style="margin-top:14px">
         <h2>ログイン</h2>
@@ -666,9 +723,13 @@ textarea.f-input{min-height:96px;resize:vertical}
           <label class="f">評価 <span class="hint">（豆マーク10段階。もう一度押すと消せます）</span></label>
           <div class="bean-rate" id="bean-rate"></div>
         </div>
-        <label class="f" data-field="b.note">感想メモ
-          <textarea class="f-input" name="note" rows="4" placeholder="味、香り、次に変えたいこと など"></textarea>
-        </label>
+        <div data-field="b.note">
+          <label class="f">感想</label>
+          <div class="wp" id="wp-brew"></div>
+          <label class="f">感想メモ
+            <textarea class="f-input" name="note" rows="4" placeholder="味、香り、次に変えたいこと など"></textarea>
+          </label>
+        </div>
       </fieldset>
       <fieldset data-autohide>
         <legend>こだわりの条件</legend>
@@ -795,9 +856,13 @@ textarea.f-input{min-height:96px;resize:vertical}
           <label class="f">好み（総合）</label>
           <div class="rate-row"><span class="lb">好み</span><div class="dots" id="rate-overall"></div></div>
         </div>
-        <label class="f" data-field="memo">ひとことメモ
-          <textarea class="f-input" name="memo" placeholder="飲んだ感じ、また買いたいか など"></textarea>
-        </label>
+        <div data-field="memo">
+          <label class="f">感想</label>
+          <div class="wp" id="wp-bean"></div>
+          <label class="f">ひとことメモ
+            <textarea class="f-input" name="memo" placeholder="飲んだ感じ、また買いたいか など"></textarea>
+          </label>
+        </div>
         <div id="f-from" hidden></div>
         <div id="f-share-wrap" hidden>
           <label class="f">見せる相手</label>
@@ -810,10 +875,14 @@ textarea.f-input{min-height:96px;resize:vertical}
           <label class="f">写真 <span class="hint">（豆の袋など1枚）</span></label>
           <div class="photo-box">
             <img id="photo-preview" alt="" hidden>
-            <label class="btn" for="photo-input">📷 写真をえらぶ</label>
-            <button type="button" class="btn danger" id="photo-clear" hidden>写真を外す</button>
+            <div class="photo-btns">
+              <label class="btn" for="photo-camera">📷 撮る</label>
+              <label class="btn" for="photo-input">🖼 アルバムから</label>
+              <button type="button" class="btn danger" id="photo-clear" hidden>写真を外す</button>
+            </div>
+            <input type="file" id="photo-camera" accept="image/*" capture="environment" hidden>
             <input type="file" id="photo-input" accept="image/*" hidden>
-            <p class="small muted" id="photo-note" hidden style="margin:0;flex-basis:100%">ログイン中は、写真はこの機器の中だけに保存されます（ほかの機器には出ません）。</p>
+            <p class="small muted" style="margin:0;flex-basis:100%">写真はこの機器の中だけに保存されます（アカウントや仲間には送りません）。</p>
           </div>
         </div>
       </fieldset>
@@ -878,6 +947,7 @@ textarea.f-input{min-height:96px;resize:vertical}
 </datalist>
 
 <div id="toast" role="status" aria-live="polite"></div>
+<div class="snack" id="snack" hidden role="status" aria-live="polite"><span id="snack-text"></span><span class="snack-btns" id="snack-btns"></span></div>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="modal-box" id="modal-box"></div></div>
 
@@ -1463,6 +1533,22 @@ const TASTES = [
   {k:'aroma', label:'香り'}, {k:'acidity', label:'酸味'}, {k:'bitterness', label:'苦味'},
   {k:'sweetness', label:'甘み'}, {k:'body', label:'コク'}
 ];
+/* 味の言葉（感想のボタン）
+   ここに書き足す・直すだけで、入力画面のボタンが変わります。
+   g：大きな組の名前、ic：組のしるし、c：ラベルの色、words：細かい言葉
+   ※ 前に選んだ言葉を一覧から消しても、記録の中の言葉は消えません（そのまま表示・検索できます） */
+const TASTE_WORDS = [
+  {g:'果物っぽい',   ic:'🍓', c:'#c2553f', words:['ベリー', '柑橘', 'りんご', 'ぶどう', 'トロピカル']},
+  {g:'花っぽい',     ic:'🌸', c:'#b0607f', words:['花の香り', 'ジャスミン', '紅茶っぽい']},
+  {g:'チョコ・ナッツ', ic:'🍫', c:'#6b3e1f', words:['チョコレート', 'カカオ', 'ナッツ', 'キャラメル']},
+  {g:'甘さ',         ic:'🍯', c:'#b8811f', words:['はちみつ', '黒糖', 'やさしい甘さ']},
+  {g:'口当たり',     ic:'☕', c:'#5b6f86', words:['すっきり', 'まろやか', 'しっかり', '軽い']},
+  {g:'そのほか',     ic:'🌿', c:'#5e7d4f', words:['香ばしい', 'スパイス', '苦め']}
+];
+// 言葉 → その組（大きな組の名前そのものも入れる）
+const WORD_GROUP = {};
+TASTE_WORDS.forEach(t => { WORD_GROUP[t.g] = t; t.words.forEach(w => { WORD_GROUP[w] = t; }); });
+
 // 産地の国と、地図にピンを立てる位置（コーヒーの産地あたり）
 const COUNTRIES = [
   {g:'アフリカ', name:'エチオピア', ll:[7.5,38.7]},
@@ -1546,11 +1632,28 @@ function migrateBean(b){
 const LocalBackend = {
   KEY: 'coffeeNote.beans.v1',      // 豆の記録（最初の版から同じ場所）
   META_KEY: 'coffeeNote.meta.v1',  // 称号・スタンプ・モード・マイ器具
+  // 写真は写真用の保存場所から足して返す（前の版の、記録の中にある写真もそのまま使う）
   async getAll(){
-    try { const v = JSON.parse(localStorage.getItem(this.KEY) || '[]'); return Array.isArray(v) ? v : []; }
+    let v;
+    try { v = JSON.parse(localStorage.getItem(this.KEY) || '[]'); if (!Array.isArray(v)) v = []; }
     catch(e){ return []; }
+    if (!PhotoStore.ok) return v;
+    return v.map(b => {
+      const ph = b && b.id ? PhotoStore.get('local', b.id) : '';
+      return ph ? {...b, photo: ph} : b;
+    });
   },
-  async putAll(beans){ localStorage.setItem(this.KEY, JSON.stringify(beans)); },
+  // 写真を先に写真用の保存場所へ書き、書けたら記録の箱には写真を入れずに書く
+  async putAll(beans){
+    if (PhotoStore.ok){
+      try {
+        await PhotoStore.putMany(beans.filter(b => b.id).map(b => ['local', b.id, b.photo || '']));
+        localStorage.setItem(this.KEY, JSON.stringify(beans.map(b => { if (!b.photo || !b.id) return b; const c = {...b}; delete c.photo; return c; })));
+        return;
+      } catch(e){ /* 写真用の場所に書けなければ、前の版と同じく記録の中に入れる */ }
+    }
+    localStorage.setItem(this.KEY, JSON.stringify(beans));
+  },
   async getMeta(){
     try { return JSON.parse(localStorage.getItem(this.META_KEY) || 'null') || {}; }
     catch(e){ return {}; }
@@ -1558,21 +1661,93 @@ const LocalBackend = {
   async putMeta(meta){ localStorage.setItem(this.META_KEY, JSON.stringify(meta)); }
 };
 
+/* ============================================================
+  写真の保存場所
+  写真は記録とは別に、このブラウザの中の写真用の保存場所（IndexedDB）に置きます。
+  記録の箱（localStorage、5MBほど）を写真で埋めないためです。アカウントには送りません。
+  ・ログインしていないとき：'local|豆のID'、ログイン中：'ユーザーID|豆のID'（人ごとに分ける）
+  ・前の版で記録の中や coffeeNote.photos.<uid> に入っていた写真は、ここに移し終えてから元を空けます
+  ・写真用の保存場所が使えないブラウザでは、前の版と同じ置き方のまま動きます
+============================================================ */
+const PhotoStore = {
+  ok: false, db: null, cache: new Map(),
+  async init(){
+    try {
+      if (!window.indexedDB) return;
+      this.db = await new Promise((res, rej) => {
+        const r = indexedDB.open('coffeeNote.photos', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('photos');
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+        setTimeout(() => rej(new Error('timeout')), 4000);
+      });
+      await new Promise((res, rej) => {
+        const t = this.db.transaction('photos', 'readonly');
+        const req = t.objectStore('photos').openCursor();
+        req.onsuccess = () => { const c = req.result; if (c){ this.cache.set(c.key, c.value); c.continue(); } else res(); };
+        req.onerror = () => rej(req.error);
+      });
+      this.ok = true;
+      try { navigator.storage?.persist?.(); } catch(e){}   // 消されにくくしてもらう（できるブラウザだけ）
+    } catch(e){ this.ok = false; }
+  },
+  get(scope, id){ return this.cache.get(scope + '|' + id) || ''; },
+  // まとめて書く。[[scope, id, photo or '']] 。書き終わってから戻る（失敗したら例外）
+  async putMany(list){
+    const todo = list.filter(([sc, id, ph]) => (this.cache.get(sc + '|' + id) || '') !== (ph || ''));
+    if (!todo.length) return;
+    await new Promise((res, rej) => {
+      const t = this.db.transaction('photos', 'readwrite');
+      const st = t.objectStore('photos');
+      todo.forEach(([sc, id, ph]) => ph ? st.put(ph, sc + '|' + id) : st.delete(sc + '|' + id));
+      t.oncomplete = res; t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('abort'));
+    });
+    todo.forEach(([sc, id, ph]) => ph ? this.cache.set(sc + '|' + id, ph) : this.cache.delete(sc + '|' + id));
+  },
+  bytes(scope){
+    let n = 0; this.cache.forEach((v, k) => { if (k.startsWith(scope + '|')) n += v.length; }); return n;
+  },
+  // 前の版でログイン中に置いた写真（coffeeNote.photos.<uid>）を移す。移し終えてから元を消す
+  async moveOldDevicePhotos(){
+    if (!this.ok) return;
+    for (let i = localStorage.length - 1; i >= 0; i--){
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('coffeeNote.photos.')) continue;
+      const uid = k.slice('coffeeNote.photos.'.length);
+      let map = {};
+      try { map = JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch(e){ continue; }
+      const list = Object.entries(map).filter(([id, ph]) => ph && !this.get(uid, id)).map(([id, ph]) => [uid, id, ph]);
+      try { await this.putMany(list); } catch(e){ continue; }
+      if (Object.entries(map).every(([id, ph]) => !ph || this.get(uid, id))) localStorage.removeItem(k);
+    }
+  }
+};
+
 // ログイン中の写真は、アカウントには送らず、この機器の中だけに置く（人ごとに分ける）
 const DevicePhotos = {
   key(uid){ return 'coffeeNote.photos.' + uid; },
-  load(uid){
+  loadOld(uid){
     try { const v = JSON.parse(localStorage.getItem(this.key(uid)) || '{}'); return (v && typeof v === 'object') ? v : {}; }
     catch(e){ return {}; }
   },
-  // 写真が変わったときだけ書く。いっぱいで書けなければ false
-  put(uid, id, photo){
-    const map = this.load(uid);
+  // {豆のID: 写真} の形で返す
+  load(uid){
+    const out = {...this.loadOld(uid)};
+    if (PhotoStore.ok) PhotoStore.cache.forEach((v, k) => { if (k.startsWith(uid + '|')) out[k.slice(uid.length + 1)] = v; });
+    return out;
+  },
+  // 写真が変わったときだけ書く。書けなければ false
+  async put(uid, id, photo){
+    if (PhotoStore.ok){
+      try { await PhotoStore.putMany([[uid, id, photo || '']]); return true; } catch(e){ /* 下の前の置き方へ */ }
+    }
+    const map = this.loadOld(uid);
     if ((map[id] || '') === (photo || '')) return true;
     if (photo) map[id] = photo; else delete map[id];
     try { localStorage.setItem(this.key(uid), JSON.stringify(map)); return true; }
     catch(e){ return false; }
-  }
+  },
+  bytes(uid){ return (localStorage.getItem(this.key(uid)) || '').length * 2 + PhotoStore.bytes(uid) * 2; }
 };
 
 function beanSignature(b){ return [norm(b.name), b.date || '', norm(countryOf(b)), norm(b.shop)].join('|'); }
@@ -1631,7 +1806,9 @@ const DataStore = {
     const raw = await LocalBackend.getAll();
     this.meta = normalizeMeta(await LocalBackend.getMeta());
     this.beans = raw.filter(isBean).map(migrateBean);
-    if (raw.some(b => b && b.schema !== SCHEMA)){
+    // 前の版で記録の中に入っていた写真は、写真用の保存場所へ移す（移し終えてから記録の中を空ける）
+    const inlinePhotos = PhotoStore.ok && (() => { try { return /"photo":"data:/.test(localStorage.getItem(LocalBackend.KEY) || ''); } catch(e){ return false; } })();
+    if (raw.some(b => b && b.schema !== SCHEMA) || inlinePhotos){
       try { await LocalBackend.putAll(this.beans); } catch(e){ /* 書けなくても、表示はできる */ }
     }
   },
@@ -1652,7 +1829,10 @@ const DataStore = {
     if (this.where === 'loading') throw new Error('loading');
     const next = this.beans.filter(b => b.id !== id);
     if (this.where === 'cloud') Cloud.removeBeans([id]);
-    else await LocalBackend.putAll(next);
+    else {
+      await LocalBackend.putAll(next);
+      if (PhotoStore.ok) PhotoStore.putMany([['local', id, '']]).catch(() => {});
+    }
     this.beans = next;
   },
   async saveMeta(){
@@ -1738,6 +1918,7 @@ function per100(b){ return (b.price > 0 && b.grams > 0) ? b.price / b.grams * 10
 let toastTimer;
 function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  t.classList.toggle('above', !$('#snack').hidden);   // 「淹れた」のお知らせと重ならないように
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 function debounce(fn, ms){ let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
@@ -1760,7 +1941,7 @@ function showView(name){
 $$('.tabbar [data-view]').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
 $('#nav-add').addEventListener('click', () => openForm(null));
 
-function openSheet(el){ el.hidden = false; el.scrollTop = 0; document.body.style.overflow = 'hidden'; }
+function openSheet(el){ $('#snack').hidden = true; el.hidden = false; el.scrollTop = 0; document.body.style.overflow = 'hidden'; }
 function closeSheet(el){ el.hidden = true; if ($$('.sheet').every(s => s.hidden)) document.body.style.overflow = ''; }
 $$('.sheet [data-close]').forEach(b => b.addEventListener('click', () => closeSheet(b.closest('.sheet'))));
 
@@ -1793,10 +1974,10 @@ function searchIndex(b){
   if (hit && hit.key === key) return hit;
   const beanText = expandAliases(snorm([
     b.name, b.shop, b.variety, countryOf(b), areaName(b), b.region, b.farm, b.process,
-    b.roast ? ROASTS[b.roast - 1] : '', b.memo, b.myNotes, b.grind ? GRINDS[b.grind - 1] : '', b.tool
+    b.roast ? ROASTS[b.roast - 1] : '', b.memo, wordsSearchText(wordsOf(b)), b.myNotes, b.grind ? GRINDS[b.grind - 1] : '', b.tool
   ].join(' ')));
   const brews = brewsOf(b).map(br => ({br, text: expandAliases(snorm([
-    methodLabel(br), br.note, gearName(br, 'mill'), gearName(br, 'dripper'), gearName(br, 'filter')
+    methodLabel(br), br.note, wordsSearchText(wordsOf(br)), gearName(br, 'mill'), gearName(br, 'dripper'), gearName(br, 'filter')
   ].join(' ')))}));
   const entry = {key, beanText, brews};
   searchCache.set(b.id, entry);
@@ -1929,6 +2110,7 @@ $('#fchips').addEventListener('click', e => {
 });
 
 function renderList(){
+  renderShelf();
   const all = DataStore.beans;
   const results = filteredResults();
   const byId = new Map(results.map(r => [r.b.id, r]));
@@ -1961,7 +2143,8 @@ function renderList(){
       ? `<img class="thumb" src="${b.photo}" alt="" loading="lazy" decoding="async">`
       : `<div class="thumb" style="background:${color}">☕</div>`;
     const sub1 = [visible('country') ? countryOf(b) : '', visible('country') ? areaName(b) : '', visible('roast') && b.roast ? ROASTS[b.roast - 1] : '', visible('process') ? b.process : ''].filter(Boolean).map(esc).join('・');
-    const sub2 = [visible('date') ? fmtDate(b.date) : '', visible('shop') ? b.shop : ''].filter(Boolean).map(esc).join('　');
+    const dateLine = visible('date') ? fmtDate(b.date) : '';
+    const shopLine = visible('shop') ? (b.shop || '').trim() : '';
     const best = visible('b.rating') ? bestRating(b) : 0;
     const n = brewsOf(b).length;
     const scoreLine = [best ? `ベスト ${beanMarksShort(best)}` : '', n ? `淹れた記録 ${n}回` : '',
@@ -1973,7 +2156,8 @@ function renderList(){
       <div class="bean-main">
         <div class="bean-name">${marks ? '<span class="mark-own">📖 自分</span>' : ''}${b.fav && visible('fav') ? '<span class="fav-mark">★</span> ' : ''}${esc(beanTitle(b))}${b.share === 'group' && Share.gid ? ' <span class="small muted">👥</span>' : ''}</div>
         ${sub1 ? `<div class="bean-sub">${sub1}</div>` : ''}
-        ${sub2 ? `<div class="bean-sub">${sub2}</div>` : ''}
+        ${dateLine ? `<div class="bean-sub">${esc(dateLine)}</div>` : ''}
+        ${shopLine ? `<div class="bean-sub one-line">${esc(shopLine)}</div>` : ''}
         ${scoreLine ? `<div class="score">${scoreLine}</div>` : ''}
         ${matched}
       </div>
@@ -2124,10 +2308,11 @@ async function openDetail(id){
     ${b.photo && v('photo') ? `<img class="d-photo" src="${b.photo}" alt="豆の写真">` : ''}
     <h2 class="d-title">${esc(beanTitle(b))}</h2>
     ${v('fav') ? `<button type="button" class="fav-toggle ${b.fav ? 'on' : ''}" id="d-fav">${b.fav ? '★ お気に入り' : '☆ お気に入りにする'}</button>` : ''}
+    ${shelfCtlHTML(b)}
     ${Share.active() && Share.gid ? `<div class="share-row" id="d-share"><button type="button" data-setshare="private" class="${b.share !== 'group' ? 'on' : ''}">🔒 自分だけ</button><button type="button" data-setshare="group" class="${b.share === 'group' ? 'on' : ''}">👥 グループ</button></div>` : ''}
     ${fromBoxHTML(b)}
     ${rows.length ? `<div class="card" style="margin-top:14px"><table class="d-table">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>` : ''}
-    ${v('memo') && b.memo ? `<div class="card"><h3 style="margin:0 0 4px">ひとことメモ</h3><div class="memo">${esc(b.memo)}</div></div>` : ''}
+    ${v('memo') && (b.memo || wordsOf(b).length) ? `<div class="card"><h3 style="margin:0 0 4px">感想</h3>${wordsHTML(wordsOf(b))}${b.memo ? `<div class="memo" style="margin-top:6px">${esc(b.memo)}</div>` : ''}</div>` : ''}
     <div id="d-brews">${brewsSectionHTML(b)}</div>
     ${v('taste') && hasRatings ? `<div class="card"><h3 style="margin:0 0 4px">味の評価</h3><div class="radar-wrap">${radarSVG(b.ratings)}</div></div>` : ''}
     ${v('knowledge') || (v('myNotes') && b.myNotes) ? `<div class="card">
@@ -2146,6 +2331,13 @@ async function openDetail(id){
     refreshAll(); openDetail(id);
   });
   $('#d-edit2').addEventListener('click', () => openForm(id));
+  $('#d-shelf').addEventListener('click', e => {
+    const t = e.target.closest('[data-dsh]'); if (!t) return;
+    const cur = DataStore.get(id);
+    if (t.dataset.dsh === 'frozen') setShelf(id, {frozen: !cur.frozen}, cur.frozen ? '冷凍中の印を外しました' : '❄ 冷凍中の印をつけました');
+    if (t.dataset.dsh === 'off') setShelf(id, {shelf: false}, '棚から外しました（記録はそのままです）');
+    if (t.dataset.dsh === 'on') setShelf(id, {shelf: true, shelfAt: nowLocal()}, '🫙 棚に戻しました');
+  });
   $('#d-share')?.addEventListener('click', async e => {
     const t = e.target.closest('[data-setshare]'); if (!t) return;
     const cur = DataStore.get(id); const share = t.dataset.setshare;
@@ -2179,6 +2371,161 @@ async function openDetail(id){
     b.myNotes && v('myNotes') ? '下の自分メモを見てください。' : '「豆の記録をなおす」から「特徴の自分メモ」に書いておけます（こだわりモード）。');
 }
 $('#d-edit').addEventListener('click', () => detailId && openForm(detailId));
+
+
+/* ============================================================
+  いま家にある豆の棚
+  ・豆の記録に shelf（true：棚にある／false：外した）、frozen（冷凍中）、shelfAt（棚に戻した日時）を持つ
+  ・新しく記録した豆は shelf:true。前の版からある豆（shelf がない）は、
+    SHELF_START 以降に買ったか淹れた豆だけ棚に並べる
+  ・並び順：最後に淹れた日時（淹れていなければ、記録した・棚に戻した日時）が新しい順に左から
+  ・棚から外しても、記録はそのまま。豆の記録の画面から棚に戻せる
+============================================================ */
+const SHELF_START = '2026-11-18';
+function isoToLocal(iso){
+  if (!iso) return '';
+  const d = new Date(iso); if (isNaN(d)) return '';
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16);
+}
+function onShelf(b){ return b.shelf === true || (b.shelf == null && recentDate(b) >= SHELF_START); }
+function shelfKey(b){
+  return [latestBrew(b)?.at || '', b.shelfAt || '', isoToLocal(b.createdAt), b.date || ''].reduce((m, x) => x > m ? x : m, '');
+}
+function agoText(at){
+  if (!at) return 'まだ淹れていない';
+  const days = Math.floor((new Date(todayStr()) - new Date(at.slice(0, 10))) / 86400000);
+  if (days <= 0) return '今日淹れた';
+  if (days === 1) return 'きのう淹れた';
+  if (days < 31) return `${days}日前に淹れた`;
+  return `${fmtDate(at.slice(0, 10)).replace(/^\d+年/, '')}に淹れた`;
+}
+let shelfJust = null;
+function beanThumbInner(b){
+  if (b.photo && visible('photo')) return `<img src="${b.photo}" alt="" loading="lazy" decoding="async">`;
+  return '☕';
+}
+function renderShelf(){
+  const box = $('#shelf');
+  const show = DataStore.where !== 'loading' && DataStore.beans.length > 0 && !isFiltering();
+  box.hidden = !show;
+  if (!show) return;
+  const list = DataStore.beans.filter(onShelf).sort((a, b) => shelfKey(b).localeCompare(shelfKey(a)) || (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+  $('#shelf-empty').hidden = list.length > 0;
+  $('#shelf-row').hidden = !list.length;
+  $('#shelf-row').innerHTML = list.map(b => {
+    const color = b.roast ? ROAST_COLORS[b.roast - 1] : '#b9a58a';
+    return `<div class="shelf-item${shelfJust === b.id ? ' just' : ''}" data-shelf="${esc(b.id)}" role="button" tabindex="0" aria-label="${esc(beanTitle(b))}を淹れた">
+      <div class="sh-thumb" style="background:${color}">${beanThumbInner(b)}${b.frozen ? '<span class="sh-snow" title="冷凍中" aria-label="冷凍中">❄</span>' : ''}</div>
+      <button type="button" class="sh-more" data-shelfmenu="${esc(b.id)}" aria-label="${esc(beanTitle(b))}のメニュー">⋯</button>
+      <div class="sh-name">${esc(beanTitle(b))}</div>
+      <div class="sh-last">${esc(agoText(latestBrew(b)?.at))}</div>
+      <div class="sh-brew">☕ 淹れた</div>
+    </div>`;
+  }).join('');
+}
+// 押す → 淹れた記録を残す。長押し・右クリック・「⋯」→ メニュー
+let shelfPress = null, shelfLong = false;
+$('#shelf-row').addEventListener('pointerdown', e => {
+  const it = e.target.closest('[data-shelf]'); if (!it || e.target.closest('[data-shelfmenu]')) return;
+  shelfLong = false;
+  const x = e.clientX, y = e.clientY;
+  shelfPress = {x, y, t: setTimeout(() => { shelfLong = true; openShelfMenu(it.dataset.shelf); }, 550)};
+});
+const shelfCancel = e => {
+  if (!shelfPress) return;
+  if (e.type === 'pointermove' && Math.hypot(e.clientX - shelfPress.x, e.clientY - shelfPress.y) < 10) return;
+  clearTimeout(shelfPress.t); shelfPress = null;
+};
+['pointerup', 'pointercancel', 'pointerleave', 'pointermove'].forEach(ev => $('#shelf-row').addEventListener(ev, shelfCancel));
+$('#shelf-row').addEventListener('scroll', () => { if (shelfPress){ clearTimeout(shelfPress.t); shelfPress = null; } }, {passive: true});
+$('#shelf-row').addEventListener('contextmenu', e => {
+  const it = e.target.closest('[data-shelf]'); if (!it) return;
+  e.preventDefault();
+  if (!shelfLong) openShelfMenu(it.dataset.shelf);
+  shelfLong = true;
+});
+$('#shelf-row').addEventListener('click', e => {
+  const m = e.target.closest('[data-shelfmenu]');
+  if (m) return openShelfMenu(m.dataset.shelfmenu);
+  const it = e.target.closest('[data-shelf]'); if (!it) return;
+  if (shelfLong){ shelfLong = false; return; }
+  quickBrew(it.dataset.shelf);
+});
+$('#shelf-row').addEventListener('keydown', e => {
+  const it = e.target.closest('[data-shelf]');
+  if (it && e.key === 'Enter' && e.target === it) quickBrew(it.dataset.shelf);
+});
+
+async function quickBrew(id){
+  const bean = DataStore.get(id); if (!bean) return;
+  const br = {id: 'r' + newId().slice(1), at: nowLocal(), method: '', rating: null, note: '', words: [], updatedAt: new Date().toISOString()};
+  try { await DataStore.upsert({...bean, brews: [...brewsOf(bean), br]}); }
+  catch(e){ return toast('保存できませんでした'); }
+  shelfJust = id;
+  refreshAll();
+  $('#shelf-row').scrollTo({left: 0, behavior: 'smooth'});
+  snack(`☕ 淹れた記録を残しました（${beanTitle(bean)}）`, [
+    {label: '感想を足す', fn: () => openBrewForm(id, br.id)},
+    {label: '取り消す', fn: async () => {
+      const cur = DataStore.get(id); if (!cur) return;
+      try { await DataStore.upsert({...cur, brews: brewsOf(cur).filter(x => x.id !== br.id)}); } catch(e){ return toast('取り消せませんでした'); }
+      shelfJust = null; refreshAll(); toast('取り消しました');
+    }}
+  ]);
+  setTimeout(() => { if (shelfJust === id){ shelfJust = null; renderShelf(); } }, 8000);
+  checkTitles();
+}
+
+let snackTimer = null;
+function snack(text, actions){
+  const el = $('#snack');
+  $('#snack-text').textContent = text;
+  const btns = $('#snack-btns'); btns.innerHTML = '';
+  actions.forEach(a => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = a.label;
+    b.addEventListener('click', () => { el.hidden = true; clearTimeout(snackTimer); a.fn(); });
+    btns.appendChild(b);
+  });
+  el.hidden = false;
+  clearTimeout(snackTimer); snackTimer = setTimeout(() => { el.hidden = true; }, 7000);
+}
+
+async function setShelf(id, patch, msg){
+  const cur = DataStore.get(id); if (!cur) return false;
+  try { await DataStore.upsert({...cur, ...patch}); } catch(e){ toast('保存できませんでした'); return false; }
+  refreshAll();
+  if (!$('#sheet-detail').hidden && detailId === id) openDetail(id);
+  if (msg) toast(msg);
+  return true;
+}
+function openShelfMenu(id){
+  const b = DataStore.get(id); if (!b) return;
+  openModal(`<h2>${esc(beanTitle(b))}</h2>
+    <div class="menu-list">
+      <button type="button" class="btn primary block" data-sm="brew">☕ 淹れた（評価・感想も書く）</button>
+      <button type="button" class="btn block" data-sm="frozen">${b.frozen ? '❄ 冷凍中をやめる' : '❄ 冷凍中にする'}</button>
+      <button type="button" class="btn block" data-sm="open">📖 豆の記録を見る</button>
+      <button type="button" class="btn block" data-sm="off">棚から外す</button>
+      <p class="small muted" style="margin:-4px 0 0">外しても豆の記録は消えません。記録の画面から棚に戻せます。</p>
+      <button type="button" class="btn block" data-modal="close">とじる</button>
+    </div>`);
+  $('#modal-box').querySelector('.menu-list').addEventListener('click', async e => {
+    const t = e.target.closest('[data-sm]'); if (!t) return;
+    closeModal();
+    const k = t.dataset.sm;
+    if (k === 'brew') openBrewForm(id, null, null);
+    if (k === 'open') openDetail(id);
+    if (k === 'frozen') setShelf(id, {frozen: !b.frozen}, b.frozen ? '冷凍中の印を外しました' : '❄ 冷凍中の印をつけました');
+    if (k === 'off') setShelf(id, {shelf: false}, '棚から外しました（記録はそのままです）');
+  });
+}
+function shelfCtlHTML(b){
+  return onShelf(b)
+    ? `<div class="shelf-ctl" id="d-shelf"><span class="lbl">🫙 棚にあります</span>
+        <button type="button" data-dsh="frozen" class="${b.frozen ? 'on' : ''}" aria-pressed="${!!b.frozen}">❄ 冷凍中</button>
+        <button type="button" data-dsh="off">棚から外す</button></div>`
+    : `<div class="shelf-ctl" id="d-shelf"><button type="button" data-dsh="on">🫙 棚に戻す</button></div>`;
+}
 
 /* ============================================================
   入力フォーム
@@ -2257,12 +2604,12 @@ form.country.addEventListener('change', () => { fillAreaSelect(form.country.valu
 form.area.addEventListener('change', () => { paintForm(); updateFormKnowledge(); if (form.area.value === 'other') form.region.focus(); });
 
 // 写真：小さく縮めて保存（長い辺 640px、JPEG）
-$('#photo-input').addEventListener('change', async e => {
+['#photo-input', '#photo-camera'].forEach(sel => $(sel).addEventListener('change', async e => {
   const file = e.target.files[0]; e.target.value = '';
   if (!file) return;
   try { formState.photo = await shrinkImage(file, 640, 0.72); paintForm(); }
   catch(err){ toast('写真を読み込めませんでした'); }
-});
+}));
 $('#photo-clear').addEventListener('click', () => { formState.photo = ''; paintForm(); });
 function shrinkImage(file, max, quality){
   return new Promise((resolve, reject) => {
@@ -2282,6 +2629,53 @@ function shrinkImage(file, max, quality){
     img.src = url;
   });
 }
+
+/* ---- 味の言葉のボタン ----
+   大きな組を押すと、その組が選ばれ、細かい言葉が出る。細かい言葉を選ぶと、組の名前はその言葉に置きかわる。
+   もう一度押すと外れる。選んだ言葉は下に小さなラベルで出る（押すと外れる） */
+function wordsOf(x){ return Array.isArray(x?.words) ? x.words.filter(w => typeof w === 'string' && w.trim()) : []; }
+function wordColor(w){ return WORD_GROUP[w]?.c || '#8a7a66'; }
+function wordsHTML(list){
+  return list.length ? `<div class="wtags">${list.map(w => `<span class="wtag" style="--wc:${wordColor(w)}">${esc(w)}</span>`).join('')}</div>` : '';
+}
+// 検索用：言葉と、その言葉の組の名前（「果物」で「ベリー」も見つかるように）
+function wordsSearchText(list){ return list.map(w => w + ' ' + (WORD_GROUP[w]?.g || '')).join(' '); }
+function makeWordPicker(root){
+  let picked = [], open = null;
+  const paint = () => {
+    const t = open != null ? TASTE_WORDS[open] : null;
+    root.innerHTML = `<div class="wp-groups">${TASTE_WORDS.map((g, i) => {
+        const on = picked.some(w => WORD_GROUP[w] === g);
+        return `<button type="button" data-wg="${i}" class="${on ? 'on' : ''}${open === i ? ' open' : ''}" style="--wc:${g.c}" aria-pressed="${on}" aria-expanded="${open === i}">${g.ic} ${esc(g.g)}</button>`;
+      }).join('')}</div>
+      ${t ? `<div class="wp-words">${t.words.map(w => `<button type="button" data-ww="${esc(w)}" class="${picked.includes(w) ? 'on' : ''}" style="--wc:${t.c}" aria-pressed="${picked.includes(w)}">${esc(w)}</button>`).join('')}</div>` : ''}
+      ${picked.length ? `<div class="wtags">${picked.map(w => `<button type="button" class="wtag" data-wx="${esc(w)}" style="--wc:${wordColor(w)}" aria-label="${esc(w)}を外す">${esc(w)} ×</button>`).join('')}</div>` : ''}`;
+  };
+  root.addEventListener('click', e => {
+    const g = e.target.closest('[data-wg]'), w = e.target.closest('[data-ww]'), x = e.target.closest('[data-wx]');
+    if (g){
+      const i = +g.dataset.wg, grp = TASTE_WORDS[i];
+      const any = picked.some(v => WORD_GROUP[v] === grp);
+      if (open !== i){ open = i; if (!any) picked.push(grp.g); }
+      else if (picked.includes(grp.g)) picked = picked.filter(v => v !== grp.g);
+      else if (!any) picked.push(grp.g);
+      else open = null;
+    } else if (w){
+      const word = w.dataset.ww;
+      if (picked.includes(word)) picked = picked.filter(v => v !== word);
+      else { const grp = WORD_GROUP[word]; picked = picked.filter(v => v !== grp?.g); picked.push(word); }
+    } else if (x){
+      picked = picked.filter(v => v !== x.dataset.wx);
+    } else return;
+    paint();
+  });
+  return {
+    set(list){ picked = (list || []).slice(); open = null; paint(); },
+    get(){ return picked.slice(); }
+  };
+}
+const beanWP = makeWordPicker($('#wp-bean'));
+const brewWP = makeWordPicker($('#wp-brew'));
 
 // 入力に合わせて特徴を表示
 const updateFormKnowledge = debounce(async () => {
@@ -2313,6 +2707,7 @@ function openForm(id, prefill){
   form.date.value = b.date || todayStr();
   const a = areaOf(b);
   fillAreaSelect(form.country.value, a ? a.id : (b.region && COFFEE_AREAS[form.country.value] ? 'other' : ''));
+  beanWP.set(editing ? wordsOf(b) : []);
   formState = {roast: b.roast || 0, grind: b.grind || 0, ratings: {...(b.ratings || {})}, fav: !!b.fav, photo: b.photo || '',
     share: b.share || 'private', from: b.from || null};
   // 見せる相手（ログインしてグループに入っているときだけ）と、だれのおすすめか
@@ -2351,10 +2746,11 @@ form.addEventListener('submit', async e => {
     roast: formState.roast || null, grind: formState.grind || null, tool: form.tool.value.trim(),
     shop: form.shop.value.trim(), price: num(form.price.value), grams: num(form.grams.value),
     date: form.date.value || todayStr(),
-    ratings, memo: form.memo.value.trim(), myNotes: form.myNotes.value.trim(),
+    ratings, words: beanWP.get(), memo: form.memo.value.trim(), myNotes: form.myNotes.value.trim(),
     photo: formState.photo || '', fav: formState.fav,
     share: formState.share || 'private', from: formState.from || null
   };
+  if (!editing){ bean.shelf = true; bean.shelfAt = nowLocal(); }
   if (bean.share === 'group' && editing?.share !== 'group') bean.sharedAt = new Date().toISOString();
   const before = collectedAreaIds();
   try {
@@ -2605,9 +3001,10 @@ function brewCardHTML(b, br, isBest){
   return `<div class="brew${isBest ? ' best' : ''}" data-brew="${esc(br.id)}" tabindex="0">
     ${top ? `<div class="brew-top">${top}</div>` : ''}
     ${visible('b.rating') && br.rating ? `<div>${beanMarks(br.rating)}</div>` : ''}
+    ${visible('b.note') ? wordsHTML(wordsOf(br)) : ''}
     ${visible('b.note') && br.note ? `<div class="brew-note">${esc(br.note)}</div>` : ''}
     ${pro ? `<div class="brew-pro">${pro}</div>` : ''}
-    ${!top && !br.rating && !br.note && !pro ? '<div class="small muted">（中身のない記録）</div>' : ''}
+    ${!top && !br.rating && !br.note && !pro && !wordsOf(br).length ? '<div class="small muted">（中身のない記録）</div>' : ''}
   </div>`;
 }
 function brewsSectionHTML(b){
@@ -2698,6 +3095,7 @@ function openBrewForm(beanId, brewId, copyFrom){
   brewForm.at.value = br ? (br.at || '') : nowLocal();
   brewForm.methodOther.value = src.methodOther || '';
   brewForm.note.value = br ? (br.note || '') : '';
+  brewWP.set(br ? wordsOf(br) : []);
   ['notch','dose','temp','water','bloom','pours'].forEach(k => { brewForm[k].value = src[k] ?? ''; });
   brewForm.timeMin.value = src.time != null ? Math.floor(src.time / 60) : '';
   brewForm.timeSec.value = src.time != null ? src.time % 60 : '';
@@ -2740,7 +3138,7 @@ brewForm.addEventListener('submit', async e => {
     at: brewForm.at.value || '',
     method: brewState.method, methodOther: brewState.method === 'other' ? brewForm.methodOther.value.trim() : '',
     rating: brewState.rating || null,
-    note: brewForm.note.value.trim(),
+    note: brewForm.note.value.trim(), words: brewWP.get(),
     notch: num(brewForm.notch.value), dose: num(brewForm.dose.value), temp: num(brewForm.temp.value),
     time: tm == null && ts == null ? null : (tm || 0) * 60 + (ts || 0),
     water: num(brewForm.water.value), bloom: num(brewForm.bloom.value), pours: num(brewForm.pours.value),
@@ -3055,7 +3453,7 @@ function renderTitles(){
 /* ============================================================
   小窓（お祝い・確認）
 ============================================================ */
-function openModal(html){ $('#modal-box').innerHTML = html; $('#modal').hidden = false; }
+function openModal(html){ $('#snack').hidden = true; $('#modal-box').innerHTML = html; $('#modal').hidden = false; }
 function closeModal(){ $('#modal').hidden = true; $('#modal-box').innerHTML = ''; }
 $('#modal').addEventListener('click', e => {
   if (modalLocked) return;   // 引っ越しの途中は閉じない
@@ -3148,14 +3546,15 @@ function renderSettings(){
   const n = DataStore.beans.length;
   const photos = DataStore.beans.filter(b => b.photo).length;
   if (DataStore.where === 'cloud'){
-    const pbytes = (localStorage.getItem(DevicePhotos.key(Account.user.uid)) || '').length * 2;
+    const pbytes = DevicePhotos.bytes(Account.user.uid);
     $('#storage-info').innerHTML = `アカウントの記録 <b>${n}</b>件（写真つき ${photos}件）<br>
-      <span class="small muted">写真がこの機器で使っている容量：約${(pbytes/1024/1024).toFixed(1)}MB（ブラウザの上限はだいたい5MBです）</span>`;
+      <span class="small muted">写真がこの機器で使っている容量：約${(pbytes/1024/1024).toFixed(1)}MB${PhotoStore.ok ? '' : '（ブラウザの上限はだいたい5MBです）'}</span>`;
     return;
   }
   const bytes = ((localStorage.getItem(LocalBackend.KEY) || '').length + (localStorage.getItem(LocalBackend.META_KEY) || '').length) * 2;
+  const pb = PhotoStore.bytes('local') * 2;
   $('#storage-info').innerHTML = `${DataStore.where === 'loading' ? '読み込んでいます…' : `このブラウザの記録 <b>${n}</b>件（写真つき ${photos}件）`}<br>
-    <span class="small muted">使っている容量：約${(bytes/1024/1024).toFixed(1)}MB（ブラウザの上限はだいたい5MBです）</span>`;
+    <span class="small muted">記録の容量：約${(bytes/1024/1024).toFixed(1)}MB（上限はだいたい5MBです）${PhotoStore.ok ? `<br>写真の容量：約${(pb/1024/1024).toFixed(1)}MB（写真は別の場所に保存しています）` : ''}</span>`;
 }
 
 /* ============================================================
@@ -3253,7 +3652,7 @@ const Cloud = {
   // 写真は機器に置いて、記録だけをアカウントへ。終わるのは待たない（電波がなくても先に進める）
   cloudCopy(b){ const c = {...b}; delete c.photo; return c; },
   keepPhoto(b){
-    if (!DevicePhotos.put(this.uid(), b.id, b.photo || '')) toast('写真はこの機器に保存できませんでした（記録は保存しました）');
+    DevicePhotos.put(this.uid(), b.id, b.photo || '').then(ok => { if (!ok) toast('写真はこの機器に保存できませんでした（記録は保存しました）'); });
   },
   saveBeans(list, removeIds = []){
     const F = this.F;
@@ -3963,16 +4362,16 @@ function moveErrorText(e){
 
 function renderAccount(){
   const box = $('#account-box'); if (!box) return;
-  $('#photo-note').hidden = DataStore.where !== 'cloud';
   const notice = $('#storage-notice');
   if (Account.state === 'on'){
     notice.innerHTML = `記録はアカウントに保存されています。同じアカウントでログインすれば、パソコンでもスマホでも同じ記録が見られます。<br>
       電波がないときはこの機器に一時保存して、つながったら自動で送ります。<br>
-      写真はこの機器の中だけに保存されます。`;
+      写真はこの機器の中だけに保存されます（アカウントには送りません）。機種変更の前にバックアップを書き出してください。`;
   } else {
     notice.innerHTML = `記録はこのスマホのこのブラウザの中にだけ保存されます。<br>
         機種変更やブラウザのデータ削除の前に、バックアップを書き出してください。<br>
-        SafariとChromeでは記録が別々になるので、いつも同じブラウザで開いてください。`;
+        SafariとChromeでは記録が別々になるので、いつも同じブラウザで開いてください。<br>
+        写真はこのスマホの中だけに保存されます。機種変更の前にバックアップを書き出してください。`;
   }
   if (location.protocol === 'file:'){
     box.innerHTML = `<p class="small">ログインは、公開しているアドレスで開いたときに使えます。<br><a href="${PUBLIC_URL}">${PUBLIC_URL}</a></p>`;
@@ -4021,7 +4420,7 @@ function renderAccount(){
   ・今は1人1グループ。social.groupIds を配列にしてあるので、あとで複数のグループに広げられる
   ・公開の範囲は bean.share（'private' / 'group'）。あとで 'public'（みんな）を足せる
 ============================================================ */
-const SHARE_HIDDEN = ['price', 'grams', 'fav', 'photo', 'schema', 'share', 'recBrewId', 'from', 'sharedAt', 'createdAt'];
+const SHARE_HIDDEN = ['price', 'grams', 'fav', 'photo', 'schema', 'share', 'recBrewId', 'from', 'sharedAt', 'createdAt', 'shelf', 'shelfAt', 'frozen'];
 const MEMBER_COLORS = ['#b5562c', '#3f74b5', '#4e9a4e', '#c79a1b', '#8a55b5', '#d0587e'];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -4071,6 +4470,7 @@ function recBoxHTML(br, title){
   const lines = recLines(br);
   return `<div class="rec-box"><h3>⭐ ${esc(title || 'おすすめの淹れ方')}</h3>
     ${br.rating ? `<div>${beanMarks(br.rating)}</div>` : ''}
+    ${wordsHTML(wordsOf(br))}
     ${br.note ? `<div class="memo" style="margin:4px 0">${esc(br.note)}</div>` : ''}
     ${lines.length ? `<div class="rline">${lines.map(([k, v]) => `<span class="muted">${k}</span> ${esc(v)}`).join('<br>')}</div>` : ''}
   </div>`;
@@ -4343,6 +4743,7 @@ function postCardHTML(p){
     <div class="who"><span><b>${mine ? 'あなた' : esc(Share.nick(p.ownerUid, p.nickname)) + 'さん'}</b></span><span>${esc(postTimeText(p))}</span></div>
     <div class="pname" data-open-post="${esc(p.id)}">${esc(beanTitle(p))}</div>
     <div class="small muted">${esc([countryOf(p), AREA_BY_ID[p.areaId]?.name || '', p.shop].filter(Boolean).join('・'))}</div>
+    ${wordsHTML(wordsOf(p))}
     ${p.memo ? `<div class="pmemo" data-open-post="${esc(p.id)}">${esc(p.memo)}</div>` : ''}
     ${rec ? `<div class="prec">⭐ おすすめ：${esc(recPhrase(rec) || 'くわしくは開いて見てください')}</div>` : ''}
     ${mine ? `<div class="small muted" style="margin-top:6px">❤️ いいね ${likes}</div>` : `<div class="post-acts">
@@ -4521,11 +4922,11 @@ function openPost(id, refresh){
   $('#post-body').innerHTML = `
     <div class="small muted">${mine ? 'あなた' : esc(Share.nick(p.ownerUid, p.nickname)) + 'さん'}の記録${p.fromNick ? `（${esc(p.fromNick)}さんのおすすめで買った豆）` : ''}</div>
     <h2 class="d-title">${esc(beanTitle(p))}</h2>
-    ${p.memo ? `<div class="card" style="margin-top:10px"><h3 style="margin:0 0 4px">感想</h3><div class="memo" style="font-size:18px">${esc(p.memo)}</div></div>` : ''}
+    ${p.memo || wordsOf(p).length ? `<div class="card" style="margin-top:10px"><h3 style="margin:0 0 4px">感想</h3>${wordsHTML(wordsOf(p))}${p.memo ? `<div class="memo" style="font-size:18px;margin-top:6px">${esc(p.memo)}</div>` : ''}</div>` : ''}
     ${rec ? recBoxHTML(rec) : ''}
     ${others.length ? `<details class="other-brews"><summary>ほかの淹れ方 ${others.length}回</summary>${others.map(br => {
       const t = [methodLabel(br), br.at ? fmtDateTime(br.at) : '', br.rating ? `${br.rating}/10` : ''].filter(Boolean).join('　');
-      return `<div class="brew"><div class="brew-top">${esc(t)}</div>${br.note ? `<div class="brew-note">${esc(br.note)}</div>` : ''}${recPhrase(br) ? `<div class="brew-pro">${esc(recLines(br).map(([k, v]) => k + ' ' + v).join(' ・ '))}</div>` : ''}</div>`;
+      return `<div class="brew"><div class="brew-top">${esc(t)}</div>${wordsHTML(wordsOf(br))}${br.note ? `<div class="brew-note">${esc(br.note)}</div>` : ''}${recPhrase(br) ? `<div class="brew-pro">${esc(recLines(br).map(([k, v]) => k + ' ' + v).join(' ・ '))}</div>` : ''}</div>`;
     }).join('')}</details>` : ''}
     ${rows.length ? `<div class="card" style="margin-top:12px"><table class="d-table">${rows.map(r => `<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}</table></div>` : ''}
     ${mine ? `<p class="small muted">❤️ いいね ${likes}</p>` : `<div class="post-acts">
@@ -4608,7 +5009,7 @@ function teamCountryPopupHTML(name){
   公開ページは、ブラウザが少し前の版を覚えていることがある。
   開いたときと、アプリに戻ってきたときに新しい版があるかを確かめ、あれば読み込み直す案内を出す
 ============================================================ */
-const APP_VERSION = '2026-12-18b';
+const APP_VERSION = '2026-12-18c';
 let updateShown = false;
 async function checkNewVersion(){
   if (location.protocol === 'file:' || updateShown || !navigator.onLine) return;
@@ -4638,6 +5039,8 @@ function refreshAll(){
 (async function start(){
   buildFormParts();
   buildBrewParts();
+  await PhotoStore.init();
+  await PhotoStore.moveOldDevicePhotos();
   await DataStore.init();
   renderAccount();
   // 前回ログインしていたら、アカウントの記録を読み込む（終わると画面が切り替わる）

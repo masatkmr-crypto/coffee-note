@@ -548,6 +548,62 @@ button.wtag{border:0;min-height:30px;font-size:14px}
 .snack-btns button{min-height:40px;border:1.5px solid rgba(246,239,226,.6);background:transparent;color:var(--paper);border-radius:10px;padding:0 12px;font-size:15px;font-weight:700;white-space:nowrap}
 .menu-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .menu-list .btn{margin-top:0}
+
+/* ---- みんなで飲み比べ ---- */
+.cups-mark{display:inline-flex;gap:2px;align-items:flex-end;vertical-align:-1px}
+.cups-mark i{display:block;width:9px;height:9px;border:2px solid currentColor;border-top-width:0;border-radius:0 0 5px 5px;position:relative}
+.cups-mark i::before{content:"";position:absolute;left:-3px;right:-3px;top:-2px;border-top:2px solid currentColor}
+.thumb.tasting{background:#efe0c8;color:var(--ink);flex-direction:column;gap:2px;font-size:12px;font-weight:700}
+.thumb.tasting .cups-mark i{width:13px;height:13px}
+.to-tasting{margin:26px 2px 6px;text-align:center;line-height:1.5}
+.to-tasting .link-btn{font-size:16px}
+.tag-tasting{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 8px;line-height:1.8;margin-right:6px;vertical-align:2px}
+.t-cup-edit{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px;margin:0 0 10px;background:#fff}
+.t-cup-edit .t-cup-top{display:flex;align-items:center;gap:8px}
+.t-cup-edit .f{margin-top:6px}
+.cup-letter{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;font-family:Georgia,serif}
+.t-cup-edit .cup-letter{width:34px;height:34px;font-size:17px}
+.t-cup-del{margin-left:auto;border:0;background:none;color:var(--danger);font-size:14px;min-height:36px;text-decoration:underline}
+.t-meta{color:var(--ink2);font-size:15px;margin:2px 0 8px}
+.t-progress{display:inline-block;background:var(--paper2);border-radius:999px;padding:2px 12px;font-size:15px;font-weight:700;color:var(--ink2)}
+.t-guide{background:#fff6e6;border:1px solid #ecd3a6;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:16px;line-height:1.6}
+.cup-card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;margin:0 0 12px;position:relative}
+.cup-card.picked{border-color:#d0453a;box-shadow:0 0 0 2px rgba(208,69,58,.18)}
+.cup-card.top{border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,138,46,.28)}
+.cup-head{display:flex;gap:10px;align-items:center}
+.cup-name{font-size:19px;font-weight:700;line-height:1.35;word-break:break-word}
+.cup-sub{font-size:14px;color:var(--ink2)}
+.pick-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:58px;margin-top:10px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:19px;font-weight:700;color:var(--ink)}
+.pick-btn.on{background:#d0453a;border-color:#d0453a;color:#fff}
+.pick-btn:disabled{opacity:1}
+.qwords{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qwords button{min-height:42px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 12px;font-size:15px}
+.qwords button.on{border-color:var(--wc);background:var(--wc);color:#fff;font-weight:700}
+.cup-note{margin-top:8px}
+.cup-note textarea{min-height:44px;height:44px;font-size:16px}
+.crown{position:absolute;right:10px;top:-12px;background:var(--gold);color:#fff;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.who-picked{margin-top:8px;font-size:16px}
+.who-picked b{color:#d0453a;font-size:18px}
+.word-sum{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.word-sum .wtag small{opacity:.85;margin-left:2px}
+.notes-list{margin:6px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.6}
+.to-note-btn{margin-top:10px;width:100%;min-height:46px;border:1.5px dashed var(--accent);border-radius:12px;background:#fffaf3;color:var(--accent);font-size:16px;font-weight:700}
+.to-note-btn.done{border-style:solid;border-color:var(--line);color:var(--ink2);background:#fff;font-weight:400}
+.reveal-btn{min-height:60px;font-size:20px;margin-top:6px}
+.reveal-box{text-align:center;position:relative;overflow:hidden}
+.reveal-box h2{font-size:26px}
+.rv-cups{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.rv-cup{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;text-align:left;
+  animation:rvIn .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i) * .45s)}
+.rv-cup.top{border-color:var(--gold);background:#fff7e6}
+.rv-cup .rv-n{margin-left:auto;font-size:20px;font-weight:700;color:#d0453a;white-space:nowrap}
+.rv-crown{font-size:44px;line-height:1;animation:pop .7s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--n) * .45s + .2s)}
+.reveal-box > *:not(.conf){position:relative;z-index:1}
+.conf{position:absolute;top:-24px;font-size:20px;z-index:0;opacity:.75;animation:fall 2.6s ease-in both;pointer-events:none}
+@keyframes rvIn{0%{transform:rotateX(90deg) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(420px) rotate(300deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.rv-cup,.rv-crown,.conf{animation:none}.conf{display:none}}
+.tasting-from{background:#fff6e6;border:1px solid #ecd3a6;border-radius:12px;padding:8px 12px;margin-top:10px;font-size:15px}
 </style>
 </head>
 <body>
@@ -818,7 +874,7 @@ button.wtag{border:0;min-height:30px;font-size:14px}
   <div class="sheet-head">
     <button type="button" data-close>やめる</button>
     <h2 id="form-title">豆を記録する</h2>
-    <button type="submit" form="bean-form">保存</button>
+    <button type="submit" form="bean-form" id="form-save-top">保存</button>
   </div>
   <div class="sheet-body">
     <form id="bean-form" autocomplete="off">
@@ -932,6 +988,48 @@ button.wtag{border:0;min-height:30px;font-size:14px}
           <button type="submit" class="btn block" data-then="brew">☕ 保存して、淹れた記録を書く</button>
         </div>
         <button type="button" class="btn danger block" id="btn-delete" hidden>この記録を消す</button>
+      </div>
+      <div class="to-tasting" id="to-tasting-wrap">
+        <button type="button" class="link-btn" id="to-tasting"><span class="cups-mark" aria-hidden="true"><i></i><i></i><i></i></span> みんなで飲み比べにする</button>
+        <span class="small muted">（豆を何杯か並べて、どれがいちばん好きか選び合う記録）</span>
+      </div>
+    </form>
+
+    <!-- 飲み比べの記録（豆が何杯か入った記録） -->
+    <form id="tasting-form" autocomplete="off" hidden>
+      <fieldset>
+        <legend>飲み比べの会</legend>
+        <label class="f">会の名前 <span class="hint">（空なら日付からつけます）</span>
+          <input class="f-input" name="tname" maxlength="40" placeholder="例：12月の飲み比べ会">
+        </label>
+        <div class="f-grid">
+          <label class="f">日付
+            <input class="f-input" name="tdate" type="date">
+          </label>
+          <label class="f">お店の名前
+            <input class="f-input" name="tshop" list="dl-shop">
+          </label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>並べる豆</legend>
+        <p class="small muted" style="margin:0 0 6px">どれも空のままで大丈夫です。お店で淹れてもらうときは、淹れ方は空欄でかまいません。</p>
+        <div id="t-cups"></div>
+        <button type="button" class="btn block" id="t-add-cup">＋1杯ふやす</button>
+      </fieldset>
+      <div id="t-share-wrap" hidden>
+        <label class="f">見せる相手</label>
+        <div class="share-pick" id="t-share">
+          <button type="button" data-tshare="private">🔒 自分だけ</button><button type="button" data-tshare="group">👥 グループ</button>
+        </div>
+        <p class="small muted" style="margin:4px 0 0">「グループ」にすると、仲間の「みんなの記録」に出て、みんなで選べます。</p>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn primary block">保存する</button>
+        <button type="button" class="btn danger block" id="t-delete" hidden>この飲み比べの記録を消す</button>
+      </div>
+      <div class="to-tasting" id="to-bean-wrap">
+        <button type="button" class="link-btn" id="to-bean">☕ ふつうの記録（豆ひとつ）にもどす</button>
       </div>
     </form>
   </div>
@@ -1750,7 +1848,7 @@ const DevicePhotos = {
   bytes(uid){ return (localStorage.getItem(this.key(uid)) || '').length * 2 + PhotoStore.bytes(uid) * 2; }
 };
 
-function beanSignature(b){ return [norm(b.name), b.date || '', norm(countryOf(b)), norm(b.shop)].join('|'); }
+function beanSignature(b){ return [(isTasting(b) ? 'tasting:' : '') + norm(b.name), b.date || '', norm(countryOf(b)), norm(b.shop)].join('|'); }
 function isBean(b){ return !!b && typeof b === 'object' && !Array.isArray(b) && (!!b.id || (typeof b.name === 'string' && !!b.name.trim())); }
 function normalizeMeta(m){
   m = m || {};
@@ -1974,7 +2072,8 @@ function searchIndex(b){
   if (hit && hit.key === key) return hit;
   const beanText = expandAliases(snorm([
     b.name, b.shop, b.variety, countryOf(b), areaName(b), b.region, b.farm, b.process,
-    b.roast ? ROASTS[b.roast - 1] : '', b.memo, wordsSearchText(wordsOf(b)), b.myNotes, b.grind ? GRINDS[b.grind - 1] : '', b.tool
+    b.roast ? ROASTS[b.roast - 1] : '', b.memo, wordsSearchText(wordsOf(b)), b.myNotes, b.grind ? GRINDS[b.grind - 1] : '', b.tool,
+    isTasting(b) ? '飲み比べ' : '', b.tasting?.title, ...cupsOf(b).flatMap(c => [c.name, cupPlace(c)])
   ].join(' ')));
   const brews = brewsOf(b).map(br => ({br, text: expandAliases(snorm([
     methodLabel(br), br.note, wordsSearchText(wordsOf(br)), gearName(br, 'mill'), gearName(br, 'dripper'), gearName(br, 'filter')
@@ -2023,6 +2122,7 @@ function inPeriod(d){
 }
 // 1つの豆が条件に合うか。合うときは、当てはまった淹れた記録も返す
 function matchBean(b, terms, act){
+  if (isTasting(b) && act.length) return null;   // 絞り込みのときは、飲み比べの記録は出さない
   const has = k => act.some(d => d.k === k);
   if (has('shop') && b.shop !== filters.shop) return null;
   if (has('name') && b.name !== filters.name) return null;
@@ -2138,6 +2238,7 @@ function renderList(){
         ${recPhrase(w.rec) ? `<div class="bean-sub">⭐ ${esc(recPhrase(w.rec))}</div>` : ''}
       </div></li>`).join('') + '</ul>' : '';
   $('#bean-list').innerHTML = arr.map(b => {
+    if (isTasting(b)) return tastingRowHTML(b);
     const color = b.roast ? ROAST_COLORS[b.roast - 1] : '#b9a58a';
     const thumb = b.photo && visible('photo')
       ? `<img class="thumb" src="${b.photo}" alt="" loading="lazy" decoding="async">`
@@ -2158,6 +2259,7 @@ function renderList(){
         ${sub1 ? `<div class="bean-sub">${sub1}</div>` : ''}
         ${dateLine ? `<div class="bean-sub">${esc(dateLine)}</div>` : ''}
         ${shopLine ? `<div class="bean-sub one-line">${esc(shopLine)}</div>` : ''}
+        ${b.tasting ? `<div class="bean-sub one-line">「${esc(b.tasting.title)}」で飲んだ</div>` : ''}
         ${scoreLine ? `<div class="score">${scoreLine}</div>` : ''}
         ${matched}
       </div>
@@ -2180,7 +2282,7 @@ function selectHTML(k, label, options, placeholder = 'こだわらない'){
     options.map(([v, l]) => `<option value="${esc(v)}" ${String(filters[k] ?? '') === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
 }
 function renderFilterSheet(){
-  const beans = DataStore.beans;
+  const beans = DataStore.beans.filter(b => !isTasting(b));
   const usable = k => filterUsable(FILTER_DEF.find(d => d.k === k));
   const parts = [];
   if (usable('shop')) parts.push(selectHTML('shop', 'お店', uniq(beans.map(b => b.shop)).map(v => [v, v])));
@@ -2281,6 +2383,9 @@ function knowledgeHTML(res, emptyMsg){
 let detailId = null;
 async function openDetail(id){
   const b = DataStore.get(id); if (!b) return;
+  if (isTasting(b)){ if (tastingOpen?.kind === 'bean' && tastingOpen.id === id && !$('#sheet-detail').hidden) renderTasting(); else openTasting('bean', id); return; }
+  tastingOpen = null;
+  $('#sheet-detail .sheet-head h2').textContent = '豆の記録';
   const keepScroll = detailId === id && !$('#sheet-detail').hidden ? $('#sheet-detail').scrollTop : 0;
   detailId = id;
   const v = visible;
@@ -2311,6 +2416,7 @@ async function openDetail(id){
     ${shelfCtlHTML(b)}
     ${Share.active() && Share.gid ? `<div class="share-row" id="d-share"><button type="button" data-setshare="private" class="${b.share !== 'group' ? 'on' : ''}">🔒 自分だけ</button><button type="button" data-setshare="group" class="${b.share === 'group' ? 'on' : ''}">👥 グループ</button></div>` : ''}
     ${fromBoxHTML(b)}
+    ${tastingFromHTML(b)}
     ${rows.length ? `<div class="card" style="margin-top:14px"><table class="d-table">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>` : ''}
     ${v('memo') && (b.memo || wordsOf(b).length) ? `<div class="card"><h3 style="margin:0 0 4px">感想</h3>${wordsHTML(wordsOf(b))}${b.memo ? `<div class="memo" style="margin-top:6px">${esc(b.memo)}</div>` : ''}</div>` : ''}
     <div id="d-brews">${brewsSectionHTML(b)}</div>
@@ -2387,7 +2493,7 @@ function isoToLocal(iso){
   const d = new Date(iso); if (isNaN(d)) return '';
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16);
 }
-function onShelf(b){ return b.shelf === true || (b.shelf == null && recentDate(b) >= SHELF_START); }
+function onShelf(b){ return !isTasting(b) && (b.shelf === true || (b.shelf == null && recentDate(b) >= SHELF_START)); }
 function shelfKey(b){
   return [latestBrew(b)?.at || '', b.shelfAt || '', isoToLocal(b.createdAt), b.date || ''].reduce((m, x) => x > m ? x : m, '');
 }
@@ -2696,6 +2802,8 @@ const updateFormKnowledge = debounce(async () => {
 
 $('#f-share').addEventListener('click', e => { const b = e.target.closest('[data-share]'); if (!b) return; formState.share = b.dataset.share; paintForm(); });
 function openForm(id, prefill){
+  if (id && isTasting(DataStore.get(id))) return openTastingForm(id);
+  showFormKind('bean');
   editing = id ? DataStore.get(id) : null;
   const b = editing || prefill || {};
   form.reset();
@@ -2715,6 +2823,7 @@ function openForm(id, prefill){
   $('#f-from').hidden = !formState.from;
   $('#f-from').innerHTML = formState.from ? fromBoxHTML({from: formState.from}) + (prefill ? '<p class="small muted" style="margin:4px 0 0">豆の名前・産地・お店は入れておきました。感想を書き足してください。</p>' : '') : '';
   $('#btn-delete').hidden = !editing;
+  $('#to-tasting-wrap').hidden = !!editing;
   $('#form-knowledge').innerHTML = '';
   $('#dl-shop').innerHTML = uniq(DataStore.beans.map(x => x.shop)).map(v => `<option value="${esc(v)}">`).join('');
   applyVisibility($('#sheet-form'));
@@ -2723,7 +2832,8 @@ function openForm(id, prefill){
     : '淹れ方や味の評価は「淹れた記録」に書きます。淹れるたびに何回でも足せます。';
   paintForm();
   updateFormKnowledge();
-  openSheet($('#sheet-form'));
+  const sheet = $('#sheet-form');
+  if (sheet.hidden) openSheet(sheet); else sheet.scrollTop = 0;
 }
 
 let thenBrew = false;
@@ -3371,7 +3481,7 @@ function focusCountry(name){
   称号
 ============================================================ */
 function computeStats(){
-  const beans = DataStore.beans;
+  const beans = DataStore.beans.filter(b => !isTasting(b));
   const got = collectedAreaIds();
   const countries = new Set(beans.map(countryOf).filter(c => c && c !== 'その他'));
   const regions = new Set();
@@ -3620,13 +3730,13 @@ const Cloud = {
     if (EMU) try { F.connectFirestoreEmulator(this.db, '127.0.0.1', 8081); } catch(e){}
   },
   // いくつかの書きこみを、まとめて送る（終わるのは待たない。止まったら確実な送り方で送り直す）
-  writeOps(ops){
+  writeOps(ops, onErr){
     const F = this.F;
     for (let i = 0; i < ops.length; i += 400){
       const part = ops.slice(i, i + 400);
       const batch = F.writeBatch(this.db);
       part.forEach(o => o.del ? batch.delete(F.doc(this.db, o.path)) : batch.set(F.doc(this.db, o.path), o.data));
-      this.guard(batch.commit(), () => Rest.writeOps(part));
+      this.guard(batch.commit(), () => Rest.writeOps(part), onErr);
     }
   },
   // 結果を待つ書きこみ（グループを作る・入る・抜けるなど）。1回ずつ結果が分かる送り方で送る
@@ -3671,7 +3781,7 @@ const Cloud = {
   outstanding: 0,
   restUsed: false,
   restQueue: Promise.resolve(),
-  guard(promise, restFn){
+  guard(promise, restFn, onErr){
     const job = {done: false};
     const uid = this.uid();
     this.outstanding++; updatePill();
@@ -3680,7 +3790,7 @@ const Cloud = {
       job.done = true; this.outstanding--; updatePill();
       if (currentView === 'settings') renderAccount();
     };
-    promise.then(finish, err => { if (!job.done){ Account.onWriteError(err); finish(); } });
+    promise.then(finish, err => { if (!job.done){ (onErr || Account.onWriteError)(err); finish(); } });
     setTimeout(() => {
       if (job.done || this.uid() !== uid) return;
       this.restUsed = true; updatePill();
@@ -4421,7 +4531,7 @@ function renderAccount(){
   ・今は1人1グループ。social.groupIds を配列にしてあるので、あとで複数のグループに広げられる
   ・公開の範囲は bean.share（'private' / 'group'）。あとで 'public'（みんな）を足せる
 ============================================================ */
-const SHARE_HIDDEN = ['price', 'grams', 'fav', 'photo', 'schema', 'share', 'recBrewId', 'from', 'sharedAt', 'createdAt', 'shelf', 'shelfAt', 'frozen'];
+const SHARE_HIDDEN = ['price', 'grams', 'fav', 'photo', 'schema', 'share', 'recBrewId', 'from', 'sharedAt', 'createdAt', 'shelf', 'shelfAt', 'frozen', 'myVote'];
 const MEMBER_COLORS = ['#b5562c', '#3f74b5', '#4e9a4e', '#c79a1b', '#8a55b5', '#d0587e'];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -4480,6 +4590,7 @@ function recBoxHTML(br, title){
 const Share = {
   uid: null, social: null, gid: null, group: null, members: {}, posts: [], likes: [], wants: [],
   unsubUser: [], unsubGroup: [], gotPosts: false, gotMembers: false, lastWritten: {}, likesBooted: false,
+  done: [], votes: {}, myVotes: {}, voteSubs: {},   // 飲み比べ：選び済みの印・答え合わせ後の全員の分・自分の分
   tab: 'feed',
 
   active(){ return Account.state === 'on' && DataStore.where === 'cloud' && !!this.uid; },
@@ -4526,8 +4637,12 @@ const Share = {
     }, lost));
     this.unsubGroup.push(F.onSnapshot(F.collection(Cloud.db, ...base, 'posts'), snap => {
       this.posts = snap.docs.map(d => ({id: d.id, ...d.data()}));
-      this.gotPosts = true; this.afterChange(); this.scheduleSync();
+      this.gotPosts = true; this.syncVoteSubs(); this.afterChange(); this.scheduleSync();
     }, lost));
+    this.unsubGroup.push(F.onSnapshot(F.collection(Cloud.db, ...base, 'done'), snap => {
+      this.done = snap.docs.map(d => ({id: d.id, ...d.data()}));
+      this.afterChange();
+    }, err => console.warn(err)));
     this.unsubGroup.push(F.onSnapshot(F.collection(Cloud.db, ...base, 'likes'), snap => {
       const seen = this.social?.likesSeenAt || '';
       if (this.likesBooted) snap.docChanges().forEach(c => {
@@ -4542,7 +4657,82 @@ const Share = {
   },
   closeGroup(){
     this.unsubGroup.forEach(u => u()); this.unsubGroup = [];
-    Object.assign(this, {gid: null, group: null, members: {}, posts: [], likes: [], gotPosts: false, gotMembers: false, likesBooted: false});
+    Object.values(this.voteSubs).forEach(s => { try { s.mine?.(); s.all?.(); } catch(e){} });
+    Object.assign(this, {gid: null, group: null, members: {}, posts: [], likes: [], gotPosts: false, gotMembers: false, likesBooted: false,
+      done: [], votes: {}, myVotes: {}, voteSubs: {}});
+  },
+  // 飲み比べごとに、自分の選んだものを見張る。答え合わせのあとは、全員の分も見張る
+  syncVoteSubs(){
+    if (!this.gid || !this.uid) return;
+    const F = Cloud.F, gid = this.gid, want = new Map();
+    this.posts.filter(isTasting).forEach(p => want.set(p.id, !!p.revealedAt));
+    Object.keys(this.voteSubs).forEach(id => {
+      if (want.has(id)) return;
+      const s = this.voteSubs[id]; try { s.mine?.(); s.all?.(); } catch(e){}
+      delete this.voteSubs[id]; delete this.votes[id]; delete this.myVotes[id];
+    });
+    want.forEach((revealed, id) => {
+      const s = this.voteSubs[id] ||= {};
+      if (!s.mine) s.mine = F.onSnapshot(F.doc(Cloud.db, 'groups', gid, 'posts', id, 'votes', this.uid), snap => {
+        if (snap.exists()) this.myVotes[id] = snap.data(); else delete this.myVotes[id];
+        this.afterChange();
+      }, err => { console.warn(err); s.mine = null; });
+      if (revealed && !s.all) s.all = F.onSnapshot(F.collection(Cloud.db, 'groups', gid, 'posts', id, 'votes'), {includeMetadataChanges: true}, snap => {
+        // 機器の控えだけでは全員の分がそろっていないことがあるので、届いた分だけで答え合わせを出さない
+        if (snap.metadata.fromCache) return;
+        this.votes[id] = snap.docs.map(d => ({...d.data(), uid: d.id}));
+        const p = this.posts.find(x => x.id === id);
+        if (p && p.ownerUid === this.uid) this.saveResults(p.beanId, this.votes[id]);
+        this.afterChange();
+      }, err => { console.warn(err); s.all = null; });   // 答え合わせがまだ届いていないとき。次に一覧が変わったら、もう一度
+    });
+  },
+  // 選ぶ・言葉・ひとこと（電波がなくても先に画面を変え、つながったら送られる）
+  writeVote(postId, patch){
+    const me = this.uid, gid = this.gid, at = new Date().toISOString();
+    const cur = this.myVotes[postId] || {};
+    const v = plain({pick: '', words: {}, notes: {}, ...cur, ...patch, nickname: this.nickname(), at});
+    this.myVotes[postId] = v;
+    const ops = [{path: `groups/${gid}/posts/${postId}/votes/${me}`, data: v}];
+    const doneId = `${postId}~${me}`, d = this.done.find(x => x.id === doneId);
+    if (!d || d.picked !== !!v.pick || d.nickname !== this.nickname()){
+      const dd = {postId, uid: me, nickname: this.nickname(), picked: !!v.pick, at};
+      ops.push({path: `groups/${gid}/done/${doneId}`, data: dd});
+      this.done = [...this.done.filter(x => x.id !== doneId), {id: doneId, ...dd}];
+    }
+    Cloud.writeOps(ops, err => {
+      console.warn(err);
+      toast(err?.code === 'permission-denied' ? '答え合わせが終わっていたので、選んだものは送れませんでした' : '選んだものを送れませんでした。もう一度ためしてください');
+    });
+    this.afterChange();
+  },
+  // 作った人が答え合わせをする：仲間に見えている写しに印をつけてから、自分のノートの記録にも印をつける
+  async reveal(beanId){
+    const b = DataStore.get(beanId); if (!b || !this.gid) throw new Error('no tasting');
+    const at = new Date().toISOString();
+    const next = {...b, revealedAt: at};
+    const postId = `${this.uid}_${b.id}`;
+    // 先に自分のノートの記録に印をつける（送れなくても、つながったら写しにも印が届く）
+    await DataStore.upsert(next);
+    refreshAll();
+    const data = this.buildPost(DataStore.get(b.id));
+    this.lastWritten[postId] = canon(data);
+    await Cloud.writeOpsNow([{path: `groups/${this.gid}/posts/${postId}`, data}]);
+  },
+  // 答え合わせの結果の控えを、作った人のノートの記録に残す（グループがなくなっても思い出として残るように）
+  saveResults(beanId, votes){
+    const b = DataStore.get(beanId);
+    if (!b || !b.revealedAt || DataStore.where !== 'cloud') return;
+    const results = plain({at: b.revealedAt, votes: votes.map(v => ({uid: v.uid, nickname: this.nick(v.uid, v.nickname), pick: v.pick || '', words: v.words || {}, notes: v.notes || {}}))
+      .sort((x, y) => x.uid.localeCompare(y.uid))});
+    if (canon(b.results || null) === canon(results)) return;
+    DataStore.upsert({...b, results}).then(() => refreshAll()).catch(() => {});
+  },
+  // 飲み比べの写しを消すときに、いっしょに消すもの（選び済みの印と、選んだもの）
+  tastingCleanupOps(postId, onlyUid){
+    return this.done.filter(d => d.postId === postId && (!onlyUid || d.uid === onlyUid)).flatMap(d => [
+      {path: `groups/${this.gid}/posts/${postId}/votes/${d.uid}`, del: true},
+      {path: `groups/${this.gid}/done/${d.id}`, del: true}]);
   },
   // グループがなくなった、または外されたとき
   lostGroup(){
@@ -4574,6 +4764,7 @@ const Share = {
     updateMapTools();
     if (listState.q.trim()) renderList();
     if (!$('#sheet-post').hidden && postOpenId) openPost(postOpenId, true);
+    if (tastingOpen?.kind === 'bean' && !$('#sheet-detail').hidden) renderTasting();
   }, 80),
 
   // 「グループ」にした豆の写しと、集めた産地を、いまの記録に合わせる
@@ -4594,7 +4785,7 @@ const Share = {
       this.lastWritten[id] = h;
       ops.push({path: `groups/${gid}/posts/${id}`, data});
     });
-    mine.forEach((p, id) => { if (this.lastWritten[id] !== 'del'){ this.lastWritten[id] = 'del'; ops.push({path: `groups/${gid}/posts/${id}`, del: true}); } });
+    mine.forEach((p, id) => { if (this.lastWritten[id] !== 'del'){ this.lastWritten[id] = 'del'; ops.push(...(isTasting(p) ? this.tastingCleanupOps(id) : []), {path: `groups/${gid}/posts/${id}`, del: true}); } });
     // 集めた産地（豆の中身は出さず、産地の名前だけ）とニックネーム
     const m = this.members[me];
     const areas = [...collectedAreaIds()].sort();
@@ -4638,6 +4829,8 @@ const Share = {
     const ops = [
       ...this.posts.filter(p => p.ownerUid === me).map(p => ({path: `groups/${gid}/posts/${p.id}`, del: true})),
       ...this.likes.filter(l => l.fromUid === me).map(l => ({path: `groups/${gid}/likes/${l.id}`, del: true})),
+      ...this.posts.filter(p => p.ownerUid === me && isTasting(p)).flatMap(p => this.tastingCleanupOps(p.id)),
+      ...this.done.filter(d => d.uid === me).flatMap(d => [{path: `groups/${gid}/posts/${d.postId}/votes/${me}`, del: true}, {path: `groups/${gid}/done/${d.id}`, del: true}]),
       {path: `groups/${gid}/members/${me}`, del: true},
       {path: `users/${me}/meta/social`, data: {...this.social, groupIds: []}}
     ];
@@ -4650,6 +4843,7 @@ const Share = {
     const ops = [
       ...this.posts.map(p => ({path: `groups/${gid}/posts/${p.id}`, del: true})),
       ...this.likes.map(l => ({path: `groups/${gid}/likes/${l.id}`, del: true})),
+      ...this.done.flatMap(d => [{path: `groups/${gid}/posts/${d.postId}/votes/${d.uid}`, del: true}, {path: `groups/${gid}/done/${d.id}`, del: true}]),
       ...Object.keys(this.members).filter(id => id !== me).map(id => ({path: `groups/${gid}/members/${id}`, del: true})),
       {path: `invites/${g.code}`, del: true},
       {path: `groups/${gid}`, del: true},
@@ -4664,6 +4858,7 @@ const Share = {
     await Cloud.writeOpsNow([
       ...this.posts.filter(p => p.ownerUid === uid).map(p => ({path: `groups/${gid}/posts/${p.id}`, del: true})),
       ...this.likes.filter(l => l.fromUid === uid).map(l => ({path: `groups/${gid}/likes/${l.id}`, del: true})),
+      ...this.done.filter(d => d.uid === uid).flatMap(d => [{path: `groups/${gid}/posts/${d.postId}/votes/${uid}`, del: true}, {path: `groups/${gid}/done/${d.id}`, del: true}]),
       {path: `groups/${gid}/members/${uid}`, del: true}
     ]);
   },
@@ -4737,6 +4932,7 @@ function openNicknameModal(first){
 /* ---- 仲間の画面 ---- */
 function postTimeText(p){ return fmtDate((p.updatedAt || p.sharedAt || '').slice(0, 10)); }
 function postCardHTML(p){
+  if (isTasting(p)) return tastingCardHTML(p);
   const mine = p.ownerUid === Share.uid;
   const rec = (p.brews || []).find(x => x.id === p.recBrewId);
   const likes = Share.likeCount(p.id);
@@ -4912,6 +5108,8 @@ let postOpenId = null;
 function openPost(id, refresh){
   const p = Share.posts.find(x => x.id === id);
   if (!p){ if (refresh) closeSheet($('#sheet-post')); return; }
+  if (isTasting(p)){ if (refresh) renderTasting(); else openTasting('post', id); return; }
+  if (!refresh) tastingOpen = null;
   postOpenId = id;
   const mine = p.ownerUid === Share.uid;
   const brews = (p.brews || []).slice().sort((x, y) => (y.at || '').localeCompare(x.at || ''));
@@ -4963,6 +5161,422 @@ function fromBoxHTML(b){
 
 /* ---- 地図：自分／チーム／くらべる ---- */
 let mapMode = 'me', compareUid = '';
+/* ============================================================
+  みんなで飲み比べ
+  ・豆の記録のひとつの形：kind:'tasting'、cups:[{id, name, country, countryOther, areaId, method}]
+    杯の記号（A, B, C…）は並び順でつける。ふつうの記録は豆が1つ、飲み比べは豆が何杯か入った記録
+  ・作った人（幹事）のノートの1件。「グループ」にすると、いつもの写し（posts）で仲間の一覧に流れる
+  ・みんなが選んだもの：groups/{gid}/posts/{postId}/votes/{uid}  {pick, words:{杯:[言葉]}, notes:{杯:ひとこと}}
+    答え合わせ（revealedAt）の前は、本人だけが読める（Firebaseのルールでも）
+  ・選び済みの印（人数を出すため。中身は入れない）：groups/{gid}/done/{postId}~{uid}
+  ・自分だけの飲み比べは、自分の選んだものを記録の中（myVote）に持つ
+  ・答え合わせのあと、幹事のノートには全員の結果の控え（results）を残す（思い出・バックアップ用）
+  ・飲み比べの記録そのものは、豆の数・地図・称号・棚には数えない
+============================================================ */
+const CUP_LABELS = 'ABCDEFGH';
+const CUP_MIN = 2, CUP_MAX = 8, CUP_START = 3;
+const QUICK_WORDS = ['果物っぽい', '花っぽい', 'チョコ・ナッツ', '甘さ', 'すっきり', 'まろやか', 'しっかり', '苦め'];
+const WORDS_PER_CUP = 3;
+const TASTING_SEEN_KEY = 'coffeeNote.tastingSeen.v1';
+function isTasting(b){ return b?.kind === 'tasting'; }
+function cupsOf(t){ return Array.isArray(t?.cups) ? t.cups : []; }
+function cupLabel(i){ return CUP_LABELS[i] || String(i + 1); }
+function tastingAutoName(date){ const [, m, d] = (date || todayStr()).split('-'); return `${+m}月${+d}日の飲み比べ会`; }
+function tastingTitle(t){ return (t.name || '').trim() || tastingAutoName(t.date); }
+function cupsMarkHTML(n){ return `<span class="cups-mark" aria-hidden="true">${'<i></i>'.repeat(Math.max(2, Math.min(n || 2, 4)))}</span>`; }
+function cupName(c, i){ return (c.name || '').trim() || `${cupLabel(i)}の豆`; }
+function cupPlace(c){ return [c.country === 'その他' ? (c.countryOther || '') : (c.country || ''), AREA_BY_ID[c.areaId]?.name || ''].filter(Boolean).join('・'); }
+function cupSub(c){ return [cupPlace(c), c.method ? (c.method === 'other' ? 'その他' : METHOD[c.method]?.label || '') : ''].filter(Boolean).join('　'); }
+function newCup(){ return {id: 'c' + newId().slice(1), name: '', country: '', countryOther: '', areaId: '', method: ''}; }
+// いちばん多く選ばれた杯（同じ数なら全部）
+function voteCounts(cups, votes){ return cups.map(c => votes.filter(v => v.pick === c.id).length); }
+function topCups(cups, votes){
+  const n = voteCounts(cups, votes), max = Math.max(0, ...n);
+  return max > 0 ? n.map((x, i) => x === max ? i : -1).filter(i => i >= 0) : [];
+}
+function tastingDone(postId){ return Share.done.filter(d => d.postId === postId && d.picked).length; }
+function tastingVotes(postId, t){ return (postId && Share.votes[postId]) || t?.results?.votes || null; }
+// 進み具合のひとこと（例：4杯・3人が選び済み）
+function tastingStatus(t, postId){
+  const n = cupsOf(t).length;
+  if (!postId) return `${n}杯`;
+  if (t.revealedAt){
+    const v = tastingVotes(postId, t) || [], top = topCups(cupsOf(t), v);
+    return `答え合わせ済み${top.length ? '・👑 いちばん人気 ' + top.map(cupLabel).join('・') : ''}`;
+  }
+  return `${n}杯・${tastingDone(postId)}人が選び済み`;
+}
+function ownTastingPostId(b){ return Share.active() && Share.gid && b.share === 'group' ? `${Share.uid}_${b.id}` : null; }
+
+/* ---- 一覧の1行（自分のノート） ---- */
+function tastingRowHTML(b){
+  const pid = ownTastingPostId(b);
+  return `<li class="bean-item" data-id="${esc(b.id)}" tabindex="0">
+    <div class="thumb tasting">${cupsMarkHTML(cupsOf(b).length)}<span>${cupsOf(b).length}杯</span></div>
+    <div class="bean-main">
+      <div class="bean-name"><span class="tag-tasting">飲み比べ</span>${esc(tastingTitle(b))}${pid ? ' <span class="small muted">👥</span>' : ''}</div>
+      <div class="bean-sub one-line">${esc(cupsOf(b).map((c, i) => `${cupLabel(i)} ${(c.name || '').trim() || '—'}`).join('　'))}</div>
+      <div class="bean-sub">${esc([fmtDate(b.date), b.shop].filter(Boolean).join('・'))}</div>
+      <div class="score">${esc(tastingStatus(b, pid))}</div>
+    </div>
+  </li>`;
+}
+
+/* ---- グループの一覧のカード ---- */
+function tastingCardHTML(p){
+  const mine = p.ownerUid === Share.uid, cups = cupsOf(p);
+  const my = Share.myVotes[p.id], pickI = cups.findIndex(c => c.id === my?.pick);
+  const btn = p.revealedAt ? '🎉 結果を見る' : pickI >= 0 ? `✓ ${cupLabel(pickI)}を選び済み（開く）` : '開いて、いちばん好きを選ぶ';
+  return `<div class="post" data-post="${esc(p.id)}">
+    <div class="who"><span><b>${mine ? 'あなた' : esc(Share.nick(p.ownerUid, p.nickname)) + 'さん'}</b>が作った飲み比べ</span><span>${esc(fmtDate(p.date))}</span></div>
+    <div class="pname" data-open-post="${esc(p.id)}"><span class="tag-tasting">${cupsMarkHTML(cups.length)} 飲み比べ</span>${esc(tastingTitle(p))}</div>
+    ${p.shop ? `<div class="small muted">${esc(p.shop)}</div>` : ''}
+    <div class="small" style="margin-top:4px">${esc(cups.map((c, i) => `${cupLabel(i)} ${(c.name || '').trim() || '—'}`).join('　'))}</div>
+    <div style="margin-top:6px"><span class="t-progress">${esc(tastingStatus(p, p.id))}</span></div>
+    <button type="button" class="btn ${p.revealedAt || pickI >= 0 ? '' : 'primary'} block" data-open-post="${esc(p.id)}" style="margin-top:10px">${btn}</button>
+  </div>`;
+}
+
+/* ---- 開いて見る・選ぶ ---- */
+let tastingOpen = null;   // {kind:'bean', id} 自分のノートの記録 ／ {kind:'post', id} 仲間の記録
+let tastingDirty = false;
+function tastingCtx(){
+  if (!tastingOpen) return null;
+  if (tastingOpen.kind === 'bean'){
+    const b = DataStore.get(tastingOpen.id); if (!b || !isTasting(b)) return null;
+    return {t: b, postId: ownTastingPostId(b), mine: true, beanId: b.id};
+  }
+  const p = Share.posts.find(x => x.id === tastingOpen.id); if (!p || !isTasting(p)) return null;
+  return {t: p, postId: p.id, mine: p.ownerUid === Share.uid, beanId: null};
+}
+function tastingSheet(){ return tastingOpen?.kind === 'post' ? $('#sheet-post') : $('#sheet-detail'); }
+function tastingBox(){ return tastingOpen?.kind === 'post' ? $('#post-body') : $('#detail-body'); }
+function myTastingVote(ctx){ return (ctx.postId ? Share.myVotes[ctx.postId] : ctx.t.myVote) || {}; }
+
+function openTasting(kind, id){
+  // 自分が作った飲み比べは、仲間の一覧から開いても自分のノートの記録として開く（なおす・答え合わせができるように）
+  if (kind === 'post'){
+    const p = Share.posts.find(x => x.id === id);
+    if (p && p.ownerUid === Share.uid && DataStore.get(p.beanId)){ kind = 'bean'; id = p.beanId; }
+  }
+  tastingOpen = {kind, id};
+  if (kind === 'bean'){ detailId = id; postOpenId = null; } else { postOpenId = id; }
+  renderTasting(true);
+}
+function renderTasting(first){
+  const ctx = tastingCtx(), sheet = tastingSheet(), box = tastingBox();
+  if (!ctx){ if (!first) closeSheet(sheet); tastingOpen = null; return; }
+  if (!first && sheet.hidden) return;
+  // ひとことメモを書いている途中は、書き終わってから作り直す
+  if (!first && box.contains(document.activeElement) && document.activeElement.matches('textarea')){ tastingDirty = true; return; }
+  tastingDirty = false;
+  const keep = first ? 0 : sheet.scrollTop;
+  box.innerHTML = tastingViewHTML(ctx);
+  if (tastingOpen.kind === 'bean') $('#sheet-detail .sheet-head h2').textContent = '飲み比べ';
+  if (first) openSheet(sheet); else sheet.scrollTop = keep;
+  maybeShowReveal(ctx);
+}
+
+function tastingViewHTML(ctx){
+  const t = ctx.t, cups = cupsOf(t), group = !!ctx.postId, revealed = group && !!t.revealedAt;
+  const my = myTastingVote(ctx);
+  const votes = revealed ? (tastingVotes(ctx.postId, t) || []) : [];
+  const counts = voteCounts(cups, votes), top = revealed ? topCups(cups, votes) : [];
+  const who = ctx.mine ? 'あなた' : esc(Share.nick(t.ownerUid, t.nickname)) + 'さん';
+  const guide = revealed ? `答え合わせが終わりました。みんなの「いちばん好き」と感想です。<button type="button" class="link-btn" data-treplay="1">もう一度見る</button>`
+    : group ? 'いちばん好きな1杯を選んでください。あとから選び直せます。<br><span class="small muted">ほかの人が選んだものは、答え合わせまで見えません。言葉やひとことは、なくても大丈夫です。</span>'
+    : 'いちばん好きな1杯を選んでおけます。気に入った杯は「自分のノートに入れる」で豆の記録になります。';
+  const cardHTML = (c, i) => {
+    const picked = my.pick === c.id, isTop = top.includes(i);
+    const myWords = (my.words || {})[c.id] || [], myNote = (my.notes || {})[c.id] || '';
+    let body = '';
+    if (!revealed){
+      body = `<button type="button" class="pick-btn ${picked ? 'on' : ''}" data-tpick="${esc(c.id)}" aria-pressed="${picked}">${picked ? '❤ いちばん好き' : '♡ これがいちばん好き'}</button>
+        <div class="qwords" role="group" aria-label="${cupLabel(i)}の感想の言葉">${QUICK_WORDS.map(w => `<button type="button" data-tword="${esc(c.id)}|${esc(w)}" class="${myWords.includes(w) ? 'on' : ''}" style="--wc:${wordColor(w)}" aria-pressed="${myWords.includes(w)}">${esc(w)}</button>`).join('')}</div>
+        ${myNote || tastingNoteOpen.has(c.id) ? `<div class="cup-note"><textarea class="f-input" data-tnote="${esc(c.id)}" maxlength="200" placeholder="ひとことメモ（なくてOK）" aria-label="${cupLabel(i)}のひとことメモ">${esc(myNote)}</textarea></div>`
+          : `<button type="button" class="link-btn" data-tnote-open="${esc(c.id)}">✎ ひとことメモ</button>`}`;
+    } else {
+      const pickers = votes.filter(v => v.pick === c.id).map(v => v.uid === Share.uid ? 'あなた' : Share.nick(v.uid, v.nickname));
+      const wc = {};
+      votes.forEach(v => ((v.words || {})[c.id] || []).forEach(w => { wc[w] = (wc[w] || 0) + 1; }));
+      const words = Object.entries(wc).sort((a, b) => b[1] - a[1]);
+      const notes = votes.map(v => [v, (v.notes || {})[c.id]]).filter(x => x[1]);
+      body = `<div class="who-picked">❤ いちばん好き <b>${counts[i]}人</b>${pickers.length ? `<br><span class="small">${esc(pickers.join('、'))}</span>` : ''}</div>
+        ${words.length ? `<div class="word-sum">${words.map(([w, n]) => `<span class="wtag" style="--wc:${wordColor(w)}">${esc(w)}${n > 1 ? `<small>×${n}</small>` : ''}</span>`).join('')}</div>` : ''}
+        ${notes.length ? `<ul class="notes-list">${notes.map(([v, n]) => `<li><span class="muted">${esc(v.uid === Share.uid ? 'あなた' : Share.nick(v.uid, v.nickname))}：</span>${esc(n)}</li>`).join('')}</ul>` : ''}`;
+    }
+    const inNote = tastingNoteBean(ctx, c);
+    const toNote = (revealed || !group) ? `<button type="button" class="to-note-btn ${inNote ? 'done' : ''}" data-tonote="${esc(c.id)}">${inNote ? '✓ 自分のノートに入っています（開く）' : '📖 自分のノートに入れる'}</button>` : '';
+    return `<div class="cup-card ${picked && !revealed ? 'picked' : ''} ${isTop ? 'top' : ''}">
+      ${isTop ? '<span class="crown">👑 いちばん人気</span>' : ''}
+      <div class="cup-head"><span class="cup-letter">${cupLabel(i)}</span><div><div class="cup-name">${esc(cupName(c, i))}</div>${cupSub(c) ? `<div class="cup-sub">${esc(cupSub(c))}</div>` : ''}${revealed && picked ? '<div class="cup-sub" style="color:#d0453a;font-weight:700">❤ あなたが選んだ杯</div>' : ''}</div></div>
+      ${body}${toNote}
+    </div>`;
+  };
+  const canReveal = ctx.mine && group && !revealed;
+  return `
+    <div class="small muted">${who}が作った飲み比べ</div>
+    <h2 class="d-title"><span class="tag-tasting">${cupsMarkHTML(cups.length)} 飲み比べ</span>${esc(tastingTitle(t))}</h2>
+    <div class="t-meta">${esc([fmtDate(t.date), t.shop].filter(Boolean).join('・'))}</div>
+    <span class="t-progress">${esc(tastingStatus(t, ctx.postId))}</span>
+    ${ctx.mine && Share.active() && Share.gid ? `<div class="share-row" id="t-share-row"><button type="button" data-tsetshare="private" class="${t.share !== 'group' ? 'on' : ''}">🔒 自分だけ</button><button type="button" data-tsetshare="group" class="${t.share === 'group' ? 'on' : ''}">👥 グループ</button></div>` : ''}
+    <div class="t-guide">${guide}</div>
+    ${cups.map(cardHTML).join('')}
+    ${canReveal ? `<button type="button" class="btn primary block reveal-btn" data-treveal="1">🎉 答え合わせ</button>
+      <p class="small muted" style="margin:4px 2px 0">作った人だけのボタンです。押すと、みんなの選んだものと感想がいっせいに出ます。そのあとは選び直せません。</p>` : ''}
+    ${ctx.mine ? `<div class="d-actions"><button type="button" class="btn" data-tedit="1">✎ 杯をふやす・名前をなおす</button></div>` : ''}`;
+}
+const tastingNoteOpen = new Set();
+
+// この杯から作った豆の記録（あれば）
+function tastingKey(ctx, c){ return `${ctx.mine && ctx.beanId ? ctx.beanId : ctx.postId}|${c.id}`; }
+function tastingNoteBean(ctx, c){ const k = tastingKey(ctx, c); return DataStore.beans.find(b => b.tasting?.key === k) || null; }
+
+// 選ぶ・言葉・ひとこと
+async function setTastingVote(ctx, patch){
+  if (ctx.postId){
+    if (ctx.t.revealedAt) return toast('答え合わせが終わったので、変えられません');
+    Share.writeVote(ctx.postId, patch);
+    renderTasting();
+    return;
+  }
+  const b = ctx.beanId && DataStore.get(ctx.beanId); if (!b) return;
+  try { await DataStore.upsert({...b, myVote: plain({pick: '', words: {}, notes: {}, ...(b.myVote || {}), ...patch})}); }
+  catch(e){ return toast('保存できませんでした'); }
+  renderTasting();
+}
+['#detail-body', '#post-body'].forEach(sel => {
+  const box = $(sel);
+  box.addEventListener('click', e => {
+    if (!tastingOpen || tastingBox() !== box) return;
+    const ctx = tastingCtx(); if (!ctx) return;
+    const el = e.target.closest('[data-tpick],[data-tword],[data-tnote-open],[data-treveal],[data-tedit],[data-tsetshare],[data-tonote],[data-treplay]');
+    if (!el) return;
+    const my = myTastingVote(ctx), d = el.dataset;
+    if (d.tpick){
+      if (my.pick === d.tpick) return;
+      const i = cupsOf(ctx.t).findIndex(c => c.id === d.tpick);
+      setTastingVote(ctx, {pick: d.tpick});
+      toast(`❤ ${cupLabel(i)}を「いちばん好き」にしました${ctx.postId && !navigator.onLine ? '（電波がつながったら送ります）' : ''}`);
+    } else if (d.tword){
+      const [cid, w] = d.tword.split('|');
+      const words = {...(my.words || {})}, list = (words[cid] || []).slice();
+      if (list.includes(w)) words[cid] = list.filter(x => x !== w);
+      else { if (list.length >= WORDS_PER_CUP) return toast(`言葉は1杯に${WORDS_PER_CUP}つまでです`); words[cid] = [...list, w]; }
+      setTastingVote(ctx, {words});
+    } else if (d.tnoteOpen){
+      tastingNoteOpen.add(d.tnoteOpen); renderTasting();
+      box.querySelector(`[data-tnote="${CSS.escape(d.tnoteOpen)}"]`)?.focus();
+    } else if (d.treveal){
+      askReveal(ctx);
+    } else if (d.tedit){
+      openTastingForm(ctx.beanId);
+    } else if (d.tsetshare){
+      const b = DataStore.get(ctx.beanId); if (!b || (b.share || 'private') === d.tsetshare) return;
+      DataStore.upsert({...b, share: d.tsetshare, ...(d.tsetshare === 'group' ? {sharedAt: new Date().toISOString()} : {})})
+        .then(() => { refreshAll(); Share.scheduleSync(); renderTasting(); toast(d.tsetshare === 'group' ? '👥 グループの仲間に見えるようにしました' : '🔒 自分だけにしました'); })
+        .catch(() => toast('保存できませんでした'));
+    } else if (d.tonote){
+      addCupToNote(ctx, d.tonote);
+    } else if (d.treplay){
+      showReveal(ctx, tastingVotes(ctx.postId, ctx.t) || []);
+    }
+  });
+  // ひとことメモ：書いたら少しして保存（電波がなくても、つながったら送られる）
+  const saveNote = debounce(el => {
+    const ctx = tastingCtx(); if (!ctx || !el.isConnected) return;
+    const my = myTastingVote(ctx);
+    const notes = {...(my.notes || {}), [el.dataset.tnote]: el.value.trim()};
+    if ((my.notes || {})[el.dataset.tnote] === notes[el.dataset.tnote]) return;
+    setTastingVote(ctx, {notes});
+  }, 700);
+  box.addEventListener('input', e => { if (tastingOpen && e.target.matches('[data-tnote]')) saveNote(e.target); });
+  box.addEventListener('focusout', e => {
+    if (!tastingOpen || !e.target.matches('[data-tnote]')) return;
+    saveNote(e.target);
+    setTimeout(() => { if (tastingDirty && !box.contains(document.activeElement)) renderTasting(); }, 800);
+  });
+});
+
+/* ---- 答え合わせ ---- */
+function askReveal(ctx){
+  const n = tastingDone(ctx.postId);
+  openModal(`<h2>答え合わせをしますか？</h2>
+    <p>いま <b>${n}人</b>が選び済みです。</p>
+    <p class="small">押すと、みんなの「いちばん好き」と感想が、いっせいに出ます。そのあとは選び直せません。</p>
+    <button type="button" class="btn primary block" id="t-reveal-yes">🎉 答え合わせをする</button>
+    <button type="button" class="btn block" data-modal="close">まだ待つ</button>`);
+  $('#t-reveal-yes').addEventListener('click', async e => {
+    e.target.disabled = true; e.target.textContent = '送っています…';
+    try { await Share.reveal(ctx.beanId); closeModal(); renderTasting(); }
+    catch(err){ console.warn(err); closeModal(); renderTasting(); toast('電波が弱いようです。つながったら、答え合わせがみんなに届きます'); }
+  });
+}
+function tastingSeen(){ return readJSON(TASTING_SEEN_KEY, {}); }
+// 答え合わせのあと、はじめて見るときに、楽しい演出を出す
+function maybeShowReveal(ctx){
+  if (!ctx.postId || !ctx.t.revealedAt) return;
+  const seen = tastingSeen();
+  if (seen[ctx.postId]) return;
+  const votes = tastingVotes(ctx.postId, ctx.t);
+  if (!votes) return;   // まだ届いていない
+  if (!$('#modal').hidden) return;
+  seen[ctx.postId] = ctx.t.revealedAt; writeJSON(TASTING_SEEN_KEY, seen);
+  showReveal(ctx, votes);
+}
+function showReveal(ctx, votes){
+  const cups = cupsOf(ctx.t), counts = voteCounts(cups, votes), top = topCups(cups, votes);
+  const people = votes.filter(v => v.pick).length;
+  const conf = top.length ? Array.from({length: 16}, (_, k) => `<span class="conf" style="left:${(k * 37 + 5) % 96}%;animation-delay:${(cups.length * .45 + (k % 8) * .15).toFixed(2)}s">${['🎉', '☕', '✨', '🫘'][k % 4]}</span>`).join('') : '';
+  openModal(`<div class="reveal-box">${conf}
+    <h2>🎉 答え合わせ！</h2>
+    <p class="small muted">${esc(tastingTitle(ctx.t))}・${people}人が選びました</p>
+    <div class="rv-cups">${cups.map((c, i) => `<div class="rv-cup ${top.includes(i) ? 'top' : ''}" style="--i:${i}"><span class="cup-letter">${cupLabel(i)}</span><span style="font-size:17px;font-weight:700">${esc(cupName(c, i))}</span><span class="rv-n">❤ ${counts[i]}</span></div>`).join('')}</div>
+    ${top.length ? `<div class="rv-crown" style="--n:${cups.length}">👑</div>
+      <p style="font-size:19px;font-weight:700;margin:4px 0">いちばん人気は ${top.map(i => esc(cupLabel(i) + (cups[i].name ? `「${cups[i].name}」` : ''))).join(' と ')}！</p>`
+      : '<p>だれも選んでいませんでした。</p>'}
+    <button type="button" class="btn primary block" data-modal="close">みんなの感想を見る</button>
+  </div>`);
+}
+
+/* ---- 気に入った杯を、自分のノートに入れる ---- */
+async function addCupToNote(ctx, cupId){
+  const t = ctx.t, cups = cupsOf(t), i = cups.findIndex(c => c.id === cupId); if (i < 0) return;
+  const c = cups[i];
+  const have = tastingNoteBean(ctx, c);
+  if (have){ closeSheet(tastingSheet()); tastingOpen = null; openDetail(have.id); return; }
+  const my = myTastingVote(ctx);
+  const ok = c.areaId && AREA_BY_ID[c.areaId]?.country === c.country;
+  const bean = {
+    id: newId(), schema: SCHEMA, name: (c.name || '').trim(), country: c.country || '',
+    countryOther: c.country === 'その他' ? (c.countryOther || '') : '', areaId: ok ? c.areaId : '', region: '',
+    shop: t.shop || '', date: t.date || todayStr(), ratings: {}, words: ((my.words || {})[c.id] || []).slice(),
+    memo: (my.notes || {})[c.id] || '', fav: false, photo: '', share: 'private', from: null, shelf: false,
+    tasting: plain({key: tastingKey(ctx, c), title: tastingTitle(t), label: cupLabel(i), date: t.date || '',
+      host: ctx.mine ? '' : Share.nick(t.ownerUid, t.nickname), picked: my.pick === c.id})
+  };
+  const before = collectedAreaIds();
+  try { await DataStore.upsert(bean); } catch(e){ return toast('保存できませんでした'); }
+  refreshAll();
+  renderTasting();
+  const fresh = [...collectedAreaIds()].filter(id => !before.has(id));
+  toast(fresh.length ? `📍 ノートに入れました。新しい産地「${AREA_BY_ID[fresh[0]].name}」のスタンプ！` : `📖 「${cupName(c, i)}」をノートに入れました`);
+  checkTitles();
+}
+function tastingFromHTML(b){
+  if (!b.tasting) return '';
+  const x = b.tasting;
+  return `<div class="tasting-from">${cupsMarkHTML(3)} 「${esc(x.title)}」で飲んだ（${esc(x.label)}）${x.host ? `<br><span class="small muted">${esc(x.host)}さんが作った飲み比べ</span>` : ''}${x.picked ? '<br><span style="color:#d0453a;font-weight:700">❤ いちばん好きに選んだ杯</span>' : ''}</div>`;
+}
+
+/* ---- 飲み比べを作る・なおす（「記録する」の画面の中で切り替える） ---- */
+const tform = $('#tasting-form');
+let tEditing = null, tCups = [], tShare = 'private';
+function showFormKind(kind){
+  const tasting = kind === 'tasting';
+  form.hidden = tasting; tform.hidden = !tasting;
+  $('#form-save-top').setAttribute('form', tasting ? 'tasting-form' : 'bean-form');
+}
+function openTastingForm(id, carry){
+  tEditing = id ? DataStore.get(id) : null;
+  const t = tEditing || {};
+  showFormKind('tasting');
+  $('#form-title').textContent = tEditing ? '飲み比べをなおす' : 'みんなで飲み比べ';
+  tform.tname.value = t.name || '';
+  tform.tdate.value = t.date || carry?.date || todayStr();
+  tform.tshop.value = t.shop || carry?.shop || '';
+  tCups = tEditing ? cupsOf(t).map(c => ({...c, saved: true})) : Array.from({length: CUP_START}, newCup);
+  if (!tEditing && carry?.first) Object.assign(tCups[0], carry.first);
+  const canGroup = Share.active() && !!Share.gid;
+  tShare = tEditing ? (t.share || 'private') : (canGroup ? 'group' : 'private');
+  $('#t-share-wrap').hidden = !canGroup;
+  $('#t-delete').hidden = !tEditing;
+  $('#to-bean-wrap').hidden = !!tEditing;
+  $('#dl-shop').innerHTML = uniq(DataStore.beans.map(x => x.shop)).map(v => `<option value="${esc(v)}">`).join('');
+  paintTastingForm();
+  const sheet = $('#sheet-form');
+  if (sheet.hidden) openSheet(sheet); else sheet.scrollTop = 0;
+}
+function paintTastingForm(){
+  $$('#t-share button').forEach(b => b.classList.toggle('on', b.dataset.tshare === tShare));
+  const countryOpts = $('#f-country-input').innerHTML;
+  const methodOpts = '<option value="">（空欄）</option>' + METHODS.map(m => `<option value="${m.k}">${esc(m.label)}</option>`).join('');
+  $('#t-cups').innerHTML = tCups.map((c, i) => {
+    const areas = COFFEE_AREAS[c.country];
+    return `<div class="t-cup-edit" data-ci="${i}">
+      <div class="t-cup-top"><span class="cup-letter">${cupLabel(i)}</span>
+        <input class="f-input" data-tk="name" value="${esc(c.name || '')}" placeholder="豆の名前" aria-label="${cupLabel(i)}の豆の名前" style="flex:1;min-width:0">
+        ${tCups.length > CUP_MIN && !c.saved ? `<button type="button" class="t-cup-del" data-tdel="${i}">外す</button>` : ''}</div>
+      <div class="f-grid">
+        <label class="f">産地の国<select class="f-input" data-tk="country">${countryOpts}</select></label>
+        <label class="f">淹れ方<select class="f-input" data-tk="method">${methodOpts}</select></label>
+      </div>
+      ${areas ? `<label class="f">産地 <span class="hint">（えらぶとスタンプに）</span><select class="f-input" data-tk="areaId"><option value="">（わからない）</option>${areas.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></label>` : ''}
+      ${c.country === 'その他' ? `<label class="f">国・地域の名前<input class="f-input" data-tk="countryOther" value="${esc(c.countryOther || '')}"></label>` : ''}
+    </div>`;
+  }).join('');
+  $$('#t-cups .t-cup-edit').forEach(row => {
+    const c = tCups[+row.dataset.ci];
+    $('[data-tk=country]', row).value = c.country || '';
+    $('[data-tk=method]', row).value = c.method || '';
+    const a = $('[data-tk=areaId]', row); if (a) a.value = c.areaId || '';
+  });
+  const add = $('#t-add-cup');
+  add.disabled = tCups.length >= CUP_MAX;
+  add.textContent = tCups.length >= CUP_MAX ? `${CUP_MAX}杯まで入れられます` : `＋1杯ふやす（いま${tCups.length}杯）`;
+}
+$('#t-cups').addEventListener('input', e => {
+  const row = e.target.closest('[data-ci]'), k = e.target.dataset.tk; if (!row || !k) return;
+  const c = tCups[+row.dataset.ci];
+  c[k] = e.target.value;
+  if (k === 'country'){ c.areaId = ''; if (c.country !== 'その他') c.countryOther = ''; paintTastingForm(); }
+});
+$('#t-cups').addEventListener('click', e => {
+  const d = e.target.closest('[data-tdel]'); if (!d) return;
+  tCups.splice(+d.dataset.tdel, 1); paintTastingForm();
+});
+$('#t-add-cup').addEventListener('click', () => {
+  if (tCups.length >= CUP_MAX) return;
+  tCups.push(newCup()); paintTastingForm();
+  $$('#t-cups [data-tk=name]').pop()?.focus();
+});
+$('#t-share').addEventListener('click', e => { const b = e.target.closest('[data-tshare]'); if (!b) return; tShare = b.dataset.tshare; paintTastingForm(); });
+// 「記録する」の画面から切り替える（入れかけた豆は A の杯に入れる）
+$('#to-tasting').addEventListener('click', () => {
+  const country = form.country.value;
+  const first = {name: form.name.value.trim(), country, countryOther: country === 'その他' ? form.countryOther.value.trim() : '',
+    areaId: COFFEE_AREAS[country] && AREA_BY_ID[form.area.value] ? form.area.value : ''};
+  openTastingForm(null, {date: form.date.value, shop: form.shop.value.trim(), first: first.name || first.country ? first : null});
+});
+$('#to-bean').addEventListener('click', () => {
+  const c = tCups.find(x => x.name || x.country) || {};
+  openForm(null, {date: tform.tdate.value, shop: tform.tshop.value.trim(), name: c.name || '', country: c.country || '', countryOther: c.countryOther || '', areaId: c.areaId || ''});
+});
+tform.addEventListener('submit', async e => {
+  e.preventDefault();
+  const date = tform.tdate.value || todayStr();
+  const cups = tCups.map(c => plain({id: c.id, name: (c.name || '').trim(), country: c.country || '',
+    countryOther: c.country === 'その他' ? (c.countryOther || '').trim() : '',
+    areaId: COFFEE_AREAS[c.country] && AREA_BY_ID[c.areaId] ? c.areaId : '', method: c.method || ''}));
+  const bean = {...(tEditing || {}), id: tEditing?.id || newId(), kind: 'tasting', schema: SCHEMA,
+    name: tform.tname.value.trim() || tastingAutoName(date), date, shop: tform.tshop.value.trim(), cups, share: tShare};
+  if (bean.share === 'group' && tEditing?.share !== 'group') bean.sharedAt = new Date().toISOString();
+  try { await DataStore.upsert(bean); } catch(err){ return toast('保存できませんでした'); }
+  closeSheet($('#sheet-form'));
+  refreshAll();
+  if (Share.active()) Share.syncNow();   // すぐ仲間の一覧に出す（電波がなければ、つながったら送られる）
+  toast(tEditing ? 'なおしました' : (bean.share === 'group' && Share.gid ? '飲み比べを作りました。仲間の「みんなの記録」に出ます' : '飲み比べを作りました'));
+  openDetail(bean.id);
+});
+$('#t-delete').addEventListener('click', async () => {
+  if (!tEditing) return;
+  if (!confirm(`「${tastingTitle(tEditing)}」の飲み比べの記録を消します。みんなが選んだものも消えます。よろしいですか？`)) return;
+  await DataStore.remove(tEditing.id);
+  closeSheet($('#sheet-form')); closeSheet($('#sheet-detail'));
+  tastingOpen = null;
+  refreshAll(); toast('飲み比べの記録を消しました');
+});
+
 function teamReady(){ return Share.active() && !!Share.gid && Share.memberList().length > 0; }
 function updateMapTools(){
   const show = teamReady();
@@ -5010,7 +5624,7 @@ function teamCountryPopupHTML(name){
   公開ページは、ブラウザが少し前の版を覚えていることがある。
   開いたときと、アプリに戻ってきたときに新しい版があるかを確かめ、あれば読み込み直す案内を出す
 ============================================================ */
-const APP_VERSION = '2026-12-18d';
+const APP_VERSION = '2026-12-18e';
 let updateShown = false;
 async function checkNewVersion(){
   if (location.protocol === 'file:' || updateShown || !navigator.onLine) return;
@@ -5033,6 +5647,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
   はじめに
 ============================================================ */
 function refreshAll(){
+  if (tastingOpen?.kind === 'bean' && !$('#sheet-detail').hidden) renderTasting();
   renderList();
   renderMap(false);
   if (currentView === 'titles') renderTitles();

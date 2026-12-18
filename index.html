@@ -268,6 +268,15 @@ textarea.f-input{min-height:96px;resize:vertical}
 #toast.show{opacity:1}
 #toast.above{bottom:calc(var(--tab-h) + 120px + env(safe-area-inset-bottom))}
 
+/* ---- バージョンと更新のお知らせ ---- */
+#version-card{scroll-margin-top:calc(var(--head-h, 46px) + 16px + env(safe-area-inset-top))}
+#version-card h2{font-size:19px}
+.news-head{font-size:17px;margin:12px 0 4px}
+.news-list{list-style:none;margin:0;padding:0}
+.news-list li{padding:8px 0;border-bottom:1px dotted var(--line);font-size:16px;line-height:1.6}
+.news-list li:last-child{border-bottom:none}
+.news-list .nv{display:block;font-size:13px;color:var(--ink2)}
+
 /* ---- 5つのタブ ---- */
 .tabbar button{font-size:14px}
 
@@ -720,6 +729,11 @@ button.wtag{border:0;min-height:30px;font-size:14px}
         <h2>このノートについて</h2>
         <p class="small">地図：国の形は Natural Earth のデータを使い、表示に Leaflet を使っています。</p>
         <p class="small">産地・品種・精製方法の特徴は、一般によく言われている傾向をまとめたものです。同じ産地でも、農園や年、焙煎によって味は変わります。</p>
+      </div>
+      <div class="card" id="version-card">
+        <h2 id="version-line"></h2>
+        <h3 class="news-head">更新のお知らせ</h3>
+        <ul class="news-list" id="news-list"></ul>
       </div>
     </div>
   </section>
@@ -5624,7 +5638,52 @@ function teamCountryPopupHTML(name){
   公開ページは、ブラウザが少し前の版を覚えていることがある。
   開いたときと、アプリに戻ってきたときに新しい版があるかを確かめ、あれば読み込み直す案内を出す
 ============================================================ */
-const APP_VERSION = '2026-12-18e';
+const APP_VERSION = '2.5.0';
+// 更新のお知らせ（新しい順）。版を出すたび、いちばん上に1行足す。CHANGELOG.md にも同じ内容を書く
+const APP_RELEASES = [
+  {v: '2.5.0', date: '2026-12-19', text: '設定のいちばん下で、バージョンと更新のお知らせが見られるようになりました'},
+  {v: '2.4.0', date: '2026-12-18', text: '仲間と集まって何杯か飲み比べ、いちばん好きな1杯を選べるようになりました'},
+  {v: '2.3.0', date: '2026-12-18', text: '淹れ方に「マキネッタ」が増えました'},
+  {v: '2.2.0', date: '2026-12-18', text: '家にある豆の棚ができました。写真と味の言葉ボタンも使いやすくなりました'},
+  {v: '2.1.1', date: '2026-12-18', text: 'iPhoneで、画面のいちばん上の名前が時計に隠れないようにしました'},
+  {v: '2.1.0', date: '2026-12-17', text: '仲間と記録を見せ合えるようになりました'},
+  {v: '2.0.4', date: '2026-12-17', text: 'iPhoneで、記録を移す前のバックアップのあとに止まらないようにしました'},
+  {v: '2.0.3', date: '2026-12-17', text: 'iPhoneで保存が止まらないようにし、新しい版が出たらお知らせするようにしました'},
+  {v: '2.0.2', date: '2026-12-17', text: '記録をアカウントへ移すとき、途中で止まらないようにしました'},
+  {v: '2.0.1', date: '2026-12-17', text: 'ログイン前の記録を、アカウントへ安心して移せるようにしました'},
+  {v: '2.0.0', date: '2026-12-16', text: 'ログインすると、パソコンとスマホで同じ記録が見られるようになりました'},
+  {v: '1.2.1', date: '2026-12-16', text: '豆の記録から、そのまま淹れた記録へ進めるようになりました'},
+  {v: '1.2.0', date: '2026-12-16', text: 'かんたん・こだわりの2つの使い方、淹れた記録、マイ器具、さがす機能ができました'},
+  {v: '1.1.0', date: '2026-12-16', text: '産地のスタンプラリーと称号、コーヒーベルトの地図ができました'},
+  {v: '1.0.0', date: '2026-12-15', text: 'わたしのコーヒー豆ノートができました'},
+];
+function jpDate(d){ const [y, m, day] = d.split('-').map(Number); return `${y}年${m}月${day}日`; }
+function renderVersion(){
+  const cur = APP_RELEASES.find(r => r.v === APP_VERSION) || APP_RELEASES[0];
+  $('#version-line').textContent = `バージョン ${APP_VERSION}（${jpDate(cur.date)}）`;
+  $('#news-list').innerHTML = APP_RELEASES.map(r =>
+    `<li><span class="nv">${esc(r.v)}・${jpDate(r.date)}</span>${esc(r.text)}</li>`).join('');
+}
+// 新しいバージョンを初めて開いたときだけ、短く知らせる（この機器で1回だけ。記録には何も書かない）
+const SEEN_VERSION_KEY = 'coffeeNote.seenVersion.v1';
+// 開いた時点で、前から使っていたか（記録やログインの印があるか）を覚えておく
+let usedBeforeOpen = false;
+try { usedBeforeOpen = ['coffeeNote.beans.v1', 'coffeeNote.meta.v1', 'coffeeNote.account.v1'].some(k => localStorage.getItem(k) !== null); } catch(e){}
+function tellNewVersion(){
+  let seen = null;
+  try { seen = localStorage.getItem(SEEN_VERSION_KEY); } catch(e){ return; }
+  if (seen === APP_VERSION) return;
+  // はじめて使う人には出さない（前から使っている人だけ）
+  const usedBefore = seen || usedBeforeOpen;
+  if (usedBefore){
+    if (!$('#modal').hidden || !$('#snack').hidden){ setTimeout(tellNewVersion, 4000); return; }   // ほかの小窓が出ているときは、あとで
+    snack(`✨ 新しくなりました（バージョン ${APP_VERSION}）`, [
+      {label: 'くわしく', fn: () => { showView('settings'); $('#version-card').scrollIntoView({block: 'start'}); }},
+      {label: '閉じる', fn: () => {}},
+    ]);
+  }
+  try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch(e){}
+}
 let updateShown = false;
 async function checkNewVersion(){
   if (location.protocol === 'file:' || updateShown || !navigator.onLine) return;
@@ -5664,6 +5723,8 @@ function refreshAll(){
   if (usingAccount){ DataStore.where = 'loading'; DataStore.beans = []; updatePill(); }
   Account.boot();
   setTimeout(checkNewVersion, 3000);
+  renderVersion();
+  setTimeout(tellNewVersion, 1500);
   if (usingAccount){ applyVisibility(); buildSortOptions(); refreshAll(); return; }
   applyVisibility();
   buildSortOptions();

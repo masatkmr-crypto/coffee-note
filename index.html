@@ -26,7 +26,7 @@
   --gold:#c08a2e;
   --danger:#9b2c2c;
   --tab-h:72px;
-  --head-h:58px;
+  --head-h:46px;        /* 名前の帯の高さ（iPhoneの時計・電池の分は別に足す） */
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -46,14 +46,19 @@ button{cursor:pointer}
 /* ヘッダー */
 .app-header{
   position:sticky;top:0;z-index:500;
-  height:var(--head-h);
+  /* iPhoneの時計・電池の表示の分だけ帯を下にのばし、名前はその下に出す */
+  height:calc(var(--head-h) + env(safe-area-inset-top));
   background:var(--ink);color:var(--paper);
-  display:flex;align-items:center;justify-content:center;
-  padding:0 16px;padding-top:env(safe-area-inset-top);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:env(safe-area-inset-top) calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));
   box-shadow:0 2px 6px rgba(0,0,0,.2);
 }
-.app-header h1{margin:0;font-size:21px;letter-spacing:.08em;font-weight:600}
-.app-header h1::before,.app-header h1::after{content:"─";opacity:.5;margin:0 .5em}
+.app-header h1{margin:0;font-size:min(19px, 5vw);line-height:1.3;letter-spacing:.06em;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.app-header h1::before,.app-header h1::after{content:"─";opacity:.5;margin:0 .45em}
+/* 右に「保存済み」などの表示があるときは、名前を左に寄せて重ならないようにする */
+.app-header.has-pill{justify-content:space-between}
+.app-header.has-pill h1::before,.app-header.has-pill h1::after{display:none}
 
 main{padding-bottom:calc(var(--tab-h) + 24px + env(safe-area-inset-bottom))}
 .view{display:none}
@@ -322,6 +327,7 @@ textarea.f-input{min-height:96px;resize:vertical}
 .modal{
   position:fixed;inset:0;z-index:3000;background:rgba(40,25,15,.55);
   display:flex;align-items:center;justify-content:center;padding:20px;
+  padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom));
 }
 .modal-box{
   background:var(--paper);border-radius:18px;padding:22px 20px;max-width:420px;width:100%;
@@ -419,12 +425,12 @@ textarea.f-input{min-height:96px;resize:vertical}
 
 /* ---- ログインとアカウント ---- */
 .sync-pill{
-  position:absolute;right:10px;top:calc(50% + env(safe-area-inset-top) / 2);transform:translateY(-50%);
+  flex:none;
   border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:var(--paper);
   border-radius:999px;min-height:32px;padding:0 10px;font-size:13px;white-space:nowrap;
 }
 .sync-pill.warn{background:#a8642a;border-color:#a8642a}
-@media (max-width:520px){ .app-header h1{font-size:18px} .app-header h1::before,.app-header h1::after{display:none} .app-header{justify-content:flex-start} }
+@media (max-width:359px){ .app-header h1::before,.app-header h1::after{display:none} }
 .account-who{font-size:17px;word-break:break-all;margin:0 0 4px}
 .account-state{margin:4px 0 0}
 .login-form{text-align:left}
@@ -3449,8 +3455,9 @@ function closeSheetsForSwitch(){
 // 右上の小さな表示：アカウントに届いたかどうか
 function updatePill(){
   const pill = $('#sync-pill');
-  if (Account.state !== 'on' && DataStore.where !== 'loading'){ pill.hidden = true; return; }
+  if (Account.state !== 'on' && DataStore.where !== 'loading'){ pill.hidden = true; $('.app-header').classList.remove('has-pill'); return; }
   pill.hidden = false;
+  $('.app-header').classList.add('has-pill');
   let text = '☁️ 保存済み', warn = false;
   if (DataStore.where === 'loading') text = '☁️ 読み込み中';
   else if (Account.pending()){ text = navigator.onLine ? '📤 送っています' : '📴 電波なし'; warn = !navigator.onLine; }
@@ -4601,7 +4608,7 @@ function teamCountryPopupHTML(name){
   公開ページは、ブラウザが少し前の版を覚えていることがある。
   開いたときと、アプリに戻ってきたときに新しい版があるかを確かめ、あれば読み込み直す案内を出す
 ============================================================ */
-const APP_VERSION = '2026-12-17e';
+const APP_VERSION = '2026-12-18b';
 let updateShown = false;
 async function checkNewVersion(){
   if (location.protocol === 'file:' || updateShown || !navigator.onLine) return;

@@ -371,6 +371,17 @@ textarea.f-input{min-height:96px;resize:vertical}
 .match-brew::before{content:"↳";color:var(--accent)}
 .filter-row{margin-bottom:6px}
 .filter-row .f{margin-top:10px}
+#bean-form.is-blend .single-only,#bean-form:not(.is-blend) .blend-only{display:none!important}
+.btype-pick{display:inline-grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin:2px 0 4px;background:#fff}
+.btype-pick button{border:0;background:none;padding:6px 16px;font-size:15px;min-height:38px;color:var(--ink)}
+.btype-pick button.on{background:var(--ink);color:var(--paper);font-weight:700}
+.blend-row{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:6px;align-items:center;margin-top:8px}
+.blend-row .pct{display:flex;align-items:center;gap:3px}
+.blend-row .pct input{text-align:right;padding-left:6px;padding-right:6px}
+.blend-row .other{grid-column:1 / -1}
+#blend-add{display:block;text-align:left;font-size:16px;margin-top:4px}
+.blend-row .del{border:0;background:none;color:var(--accent);text-decoration:underline;font-size:14px;min-height:40px;padding:0 4px}
+.blend-tag{display:inline-block;font-size:12px;line-height:1.5;padding:0 7px;margin-right:6px;border:1px solid #a0522d;color:#8a4425;border-radius:999px;background:#fbf1e6;font-weight:700;vertical-align:1px;white-space:nowrap}
 .rate-min{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
 .rate-min button{min-height:46px;border:1.5px solid var(--line);background:#fff;border-radius:8px;font-size:15px}
 .rate-min button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
@@ -894,10 +905,19 @@ button.wtag{border:0;min-height:30px;font-size:14px}
     <form id="bean-form" autocomplete="off">
       <fieldset data-autohide>
         <legend>豆のこと</legend>
-        <label class="f">銘柄（豆の名前） <span class="hint">（例：エチオピア イルガチェフェ）</span>
+        <div class="btype-pick" id="f-btype" role="group" aria-label="シングルかブレンドか">
+          <button type="button" data-fbtype="single">シングル</button><button type="button" data-fbtype="blend">ブレンド</button>
+        </div>
+        <label class="f"><span class="single-only">銘柄（豆の名前） <span class="hint">（例：エチオピア イルガチェフェ）</span></span><span class="blend-only">ブレンドの名前 <span class="hint">（例：ハウスブレンド）</span></span>
           <input class="f-input" name="name" placeholder="袋に書いてある名前">
         </label>
-        <div data-field="country">
+        <div class="blend-only" id="blend-wrap" data-field="country">
+          <label class="f" id="blend-label">中身の産地 <span class="hint">（割合は書けたらでOK）</span></label>
+          <div id="blend-rows"></div>
+          <button type="button" class="link-btn" id="blend-add">＋ 中身の産地を足す（わかれば）</button>
+          <p class="small muted" id="blend-note" style="margin:0">中身がわからなくても、そのまま保存できます。</p>
+        </div>
+        <div data-field="country" class="single-only">
           <label class="f">産地の国
             <select class="f-input" name="country" id="f-country-input"></select>
           </label>
@@ -908,7 +928,7 @@ button.wtag{border:0;min-height:30px;font-size:14px}
             <select class="f-input" name="area" id="f-area-input"></select>
           </label>
         </div>
-        <label class="f" id="region-wrap">地域 <span class="hint">わかれば</span>
+        <label class="f single-only" id="region-wrap">地域 <span class="hint">わかれば</span>
           <input class="f-input" name="region" placeholder="例：イルガチェフェ">
         </label>
         <div class="kn-box" id="form-knowledge" data-field="knowledge"></div>
@@ -959,13 +979,13 @@ button.wtag{border:0;min-height:30px;font-size:14px}
 
       <fieldset data-autohide>
         <legend>こだわりの記録</legend>
-        <label class="f" data-field="farm">農園
+        <label class="f single-only" data-field="farm">農園
           <input class="f-input" name="farm">
         </label>
-        <label class="f" data-field="variety">品種 <span class="hint">（ゲイシャ、ブルボン など）</span>
+        <label class="f single-only" data-field="variety">品種 <span class="hint">（ゲイシャ、ブルボン など）</span>
           <input class="f-input" name="variety" list="dl-variety">
         </label>
-        <label class="f" data-field="process">精製方法 <span class="hint">（ウォッシュト、ナチュラル など）</span>
+        <label class="f single-only" data-field="process">精製方法 <span class="hint">（ウォッシュト、ナチュラル など）</span>
           <input class="f-input" name="process" list="dl-process">
         </label>
         <div class="f-grid" data-field="priceGrams">
@@ -1050,6 +1070,7 @@ button.wtag{border:0;min-height:30px;font-size:14px}
 </div>
 
 <datalist id="dl-variety"></datalist>
+<datalist id="dl-blend"></datalist>
 <datalist id="dl-shop"></datalist>
 <datalist id="dl-process"></datalist>
 <datalist id="dl-tool">
@@ -1714,7 +1735,7 @@ function guessArea(b){
   list.forEach(a => a.keys.forEach(k => { const nk = norm(k); if (nk && text.includes(nk) && nk.length > len){ best = a.id; len = nk.length; } }));
   return best;
 }
-function areaOf(b){ const a = AREA_BY_ID[b.areaId]; return (a && a.country === b.country) ? a : null; }
+function areaOf(b){ if (isBlend(b)) return null; const a = AREA_BY_ID[b.areaId]; return (a && a.country === b.country) ? a : null; }
 function areaName(b){ return areaOf(b)?.name || ''; }
 function collectedAreaIds(beans = DataStore.beans){ return new Set(beans.map(b => areaOf(b)?.id).filter(Boolean)); }
 
@@ -1862,7 +1883,7 @@ const DevicePhotos = {
   bytes(uid){ return (localStorage.getItem(this.key(uid)) || '').length * 2 + PhotoStore.bytes(uid) * 2; }
 };
 
-function beanSignature(b){ return [(isTasting(b) ? 'tasting:' : '') + norm(b.name), b.date || '', norm(countryOf(b)), norm(b.shop)].join('|'); }
+function beanSignature(b){ return [(isTasting(b) ? 'tasting:' : isBlend(b) ? 'blend:' : '') + norm(b.name), b.date || '', norm(countryOf(b)), norm(b.shop)].join('|'); }
 function isBean(b){ return !!b && typeof b === 'object' && !Array.isArray(b) && (!!b.id || (typeof b.name === 'string' && !!b.name.trim())); }
 function normalizeMeta(m){
   m = m || {};
@@ -2021,7 +2042,33 @@ function todayStr(){ const d = new Date(); d.setMinutes(d.getMinutes() - d.getTi
 function fmtDate(s){ if(!s) return ''; const [y,m,d] = s.split('-'); return `${y}年${+m}月${+d}日`; }
 function yen(n){ return (n === '' || n == null || isNaN(n)) ? '' : Number(n).toLocaleString('ja-JP') + '円'; }
 function beanTitle(b){ return (b.name || '').trim() || '（名前なし）'; }
-function countryOf(b){ return b.country === 'その他' ? (b.countryOther || 'その他') : (b.country || ''); }
+function countryOf(b){
+  if (isBlend(b)) return blendPlace(b);
+  return b.country === 'その他' ? (b.countryOther || 'その他') : (b.country || '');
+}
+/* ---- シングルとブレンド ----
+  ・豆の記録に beanType:'blend' があればブレンド。ないもの（今までの記録すべて）はシングル
+  ・ブレンドの中身は blend:[{country, countryOther, pct}]（国だけ。地域は持たない）。空なら「中身はわからない」
+  ・ブレンドにしても、前に入れた産地・品種・精製方法は消さずに残す（画面に出さず、地図やスタンプにも使わない） */
+function isBlend(b){ return b?.beanType === 'blend' && !isTasting(b); }
+function blendOf(b){ return isBlend(b) && Array.isArray(b.blend) ? b.blend.filter(x => x && typeof x === 'object' && x.country) : []; }
+function blendCountryName(x){ return x.country === 'その他' ? (x.countryOther || '').trim() : (x.country || ''); }
+// 豆の国（シングルは1つ、ブレンドは中身のわかっている国すべて）
+function countriesOf(b){
+  if (isBlend(b)) return [...new Set(blendOf(b).map(blendCountryName).filter(Boolean))];
+  const c = countryOf(b); return c ? [c] : [];
+}
+// 地図にのせられる国（シングルは産地の国、ブレンドは中身の国）
+function mapCountriesOf(b){
+  if (isTasting(b)) return [];
+  if (isBlend(b)) return [...new Set(blendOf(b).map(x => x.country).filter(c => COUNTRY_BY_NAME[c]))];
+  return COUNTRY_BY_NAME[b.country] ? [b.country] : [];
+}
+// 「ブラジル・コロンビアほか」のような短い書き方
+function blendPlace(b, max = 2){ const l = countriesOf(b); return l.length > max ? l.slice(0, max).join('・') + 'ほか' : l.join('・'); }
+// 「ブラジル 50%・コロンビア 30%・エチオピア」のようなくわしい書き方
+function blendDetail(b){ return blendOf(b).map(x => blendCountryName(x) + (x.pct ? ` ${x.pct}%` : '')).filter(t => t.trim()).join('・'); }
+const BLEND_MARK = '<span class="blend-tag">ブレンド</span>';
 function avgScore(b){
   const v = TASTES.map(t => b.ratings?.[t.k]).filter(Boolean);
   return v.length ? v.reduce((a,c) => a + c, 0) / v.length : 0;
@@ -2085,7 +2132,8 @@ function searchIndex(b){
   const hit = searchCache.get(b.id);
   if (hit && hit.key === key) return hit;
   const beanText = expandAliases(snorm([
-    b.name, b.shop, b.variety, countryOf(b), areaName(b), b.region, b.farm, b.process,
+    b.name, b.shop, isBlend(b) ? 'ブレンド' : 'シングル', ...countriesOf(b), areaName(b),
+    ...(isBlend(b) ? [] : [b.variety, b.region, b.farm, b.process]),
     b.roast ? ROASTS[b.roast - 1] : '', b.memo, wordsSearchText(wordsOf(b)), b.myNotes, b.grind ? GRINDS[b.grind - 1] : '', b.tool,
     isTasting(b) ? '飲み比べ' : '', b.tasting?.title, ...cupsOf(b).flatMap(c => [c.name, cupPlace(c)])
   ].join(' ')));
@@ -2100,6 +2148,7 @@ function searchIndex(b){
 const listState = {q:'', sort:'recent'};
 const FILTER_DEF = [
   {k:'shop',    label:'お店',     field:'shop'},
+  {k:'btype',   label:'シングル・ブレンド', field:null},
   {k:'name',    label:'豆の種類', field:'name'},
   {k:'variety', label:'品種',     field:'variety'},
   {k:'country', label:'産地の国', field:'country'},
@@ -2125,6 +2174,7 @@ function filterValueLabel(d, v){
   if (d.k === 'from') return fmtDate(v) + 'から';
   if (d.k === 'to') return fmtDate(v) + 'まで';
   if (d.k === 'fav') return '★ お気に入り';
+  if (d.k === 'btype') return v === 'blend' ? 'ブレンド' : 'シングル';
   return v;
 }
 function brewDate(br){ return (br.at || '').slice(0, 10); }
@@ -2141,7 +2191,8 @@ function matchBean(b, terms, act){
   if (has('shop') && b.shop !== filters.shop) return null;
   if (has('name') && b.name !== filters.name) return null;
   if (has('variety') && snorm(b.variety) !== snorm(filters.variety)) return null;
-  if (has('country') && countryOf(b) !== filters.country) return null;
+  if (has('btype') && (isBlend(b) ? 'blend' : 'single') !== filters.btype) return null;
+  if (has('country') && !countriesOf(b).includes(filters.country)) return null;
   if (has('area') && areaOf(b)?.id !== filters.area) return null;
   if (has('roast') && String(b.roast || '') !== String(filters.roast)) return null;
   if (has('fav') && !b.fav) return null;
@@ -2239,7 +2290,7 @@ function renderList(){
   // 検索のときは、飲みたいリストもいっしょに探す
   const q = listState.q.trim();
   const wantHits = q && Share.active() ? Share.wants.filter(w => {
-    const hay = expandAliases(snorm([w.name, w.shop, countryOf(w), AREA_BY_ID[w.areaId]?.name, w.memo, w.nickname, recPhrase(w.rec)].filter(Boolean).join(' ')));
+    const hay = expandAliases(snorm([w.name, w.shop, isBlend(w) ? 'ブレンド' : '', ...countriesOf(w), areaName(w), w.memo, w.nickname, recPhrase(w.rec)].filter(Boolean).join(' ')));
     return q.split(/[\s　]+/).map(snorm).filter(Boolean).every(t => hay.includes(t));
   }) : [];
   const marks = !!q && Share.active() && Share.wants.length > 0;
@@ -2248,7 +2299,7 @@ function renderList(){
       <div class="thumb" style="background:#e9d3bd">🔖</div>
       <div class="bean-main">
         <div class="bean-name">${esc(beanTitle(w))}</div>
-        <div class="bean-sub"><span class="mark-want">${esc(w.nickname)}さんのおすすめ</span>${esc([countryOf(w), w.shop].filter(Boolean).join('・'))}</div>
+        <div class="bean-sub"><span class="mark-want">${esc(w.nickname)}さんのおすすめ</span>${isBlend(w) ? BLEND_MARK : ''}${esc([countryOf(w), w.shop].filter(Boolean).join('・'))}</div>
         ${recPhrase(w.rec) ? `<div class="bean-sub">⭐ ${esc(recPhrase(w.rec))}</div>` : ''}
       </div></li>`).join('') + '</ul>' : '';
   $('#bean-list').innerHTML = arr.map(b => {
@@ -2257,7 +2308,8 @@ function renderList(){
     const thumb = b.photo && visible('photo')
       ? `<img class="thumb" src="${b.photo}" alt="" loading="lazy" decoding="async">`
       : `<div class="thumb" style="background:${color}">☕</div>`;
-    const sub1 = [visible('country') ? countryOf(b) : '', visible('country') ? areaName(b) : '', visible('roast') && b.roast ? ROASTS[b.roast - 1] : '', visible('process') ? b.process : ''].filter(Boolean).map(esc).join('・');
+    const blend = isBlend(b);
+    const sub1 = (blend ? BLEND_MARK : '') + [visible('country') ? countryOf(b) : '', visible('country') ? areaName(b) : '', visible('roast') && b.roast ? ROASTS[b.roast - 1] : '', visible('process') && !blend ? b.process : ''].filter(Boolean).map(esc).join('・');
     const dateLine = visible('date') ? fmtDate(b.date) : '';
     const shopLine = visible('shop') ? (b.shop || '').trim() : '';
     const best = visible('b.rating') ? bestRating(b) : 0;
@@ -2300,10 +2352,12 @@ function renderFilterSheet(){
   const usable = k => filterUsable(FILTER_DEF.find(d => d.k === k));
   const parts = [];
   if (usable('shop')) parts.push(selectHTML('shop', 'お店', uniq(beans.map(b => b.shop)).map(v => [v, v])));
+  parts.push(`<label class="f">シングル・ブレンド</label><div class="rate-min" id="btype-pick" style="grid-template-columns:repeat(3,1fr)">${
+    [['', 'どちらも'], ['single', 'シングル'], ['blend', 'ブレンド']].map(([v, l]) => `<button type="button" data-btype="${v}" class="${(filters.btype || '') === v ? 'on' : ''}">${l}</button>`).join('')}</div>`);
   parts.push(selectHTML('name', '豆の種類（銘柄）', uniq(beans.map(b => b.name)).map(v => [v, v])));
   if (usable('variety')) parts.push(selectHTML('variety', '品種', uniq(beans.map(b => b.variety)).map(v => [v, v])));
   if (usable('country')){
-    parts.push(selectHTML('country', '産地の国', uniq(beans.map(countryOf)).map(v => [v, v])));
+    parts.push(selectHTML('country', '産地の国', uniq(beans.flatMap(countriesOf)).map(v => [v, v])));
     const areas = filters.country ? (COFFEE_AREAS[filters.country] || []) : [];
     if (areas.length) parts.push(selectHTML('area', '産地', areas.map(a => [a.id, a.name])));
   }
@@ -2330,6 +2384,12 @@ $('#filter-body').addEventListener('change', e => {
   renderList(); renderMap(false);
 });
 $('#filter-body').addEventListener('click', e => {
+  const t = e.target.closest('[data-btype]');
+  if (t){
+    if (t.dataset.btype) filters.btype = t.dataset.btype; else delete filters.btype;
+    $$('#btype-pick button').forEach(x => x.classList.toggle('on', x === t));
+    renderList(); renderMap(false); return;
+  }
   const b = e.target.closest('[data-rmin]'); if (!b) return;
   if (+b.dataset.rmin) filters.rating = b.dataset.rmin; else delete filters.rating;
   $$('#rate-min button').forEach(x => x.classList.toggle('on', x === b));
@@ -2408,20 +2468,31 @@ async function openDetail(id){
     : '';
   const p100 = per100(b);
   // 入力されていない項目・隠している項目は出さない
-  const rows = [
+  const blend = isBlend(b);
+  const rows = blend ? [
+    ['種類', BLEND_MARK],
+    v('country') && ['中身の産地', esc(blendDetail(b)) || '<span class="muted">わからない</span>']
+  ] : [
     v('country') && ['国', esc(countryOf(b))],
     v('country') && ['産地', areaOf(b) ? '<span style="color:#b5562c;font-weight:700">✓ ' + esc(areaName(b)) + '</span>' : ''],
     ['地域', b.region && b.region !== areaName(b) && (v('region') || (COFFEE_AREAS[b.country] && !areaOf(b))) ? esc(b.region) : ''],
     v('farm') && ['農園', esc(b.farm)],
     v('variety') && ['品種', esc(b.variety)],
-    v('process') && ['精製方法', esc(b.process)],
+    v('process') && ['精製方法', esc(b.process)]
+  ];
+  rows.push(
     v('roast') && ['焙煎度', roastBar],
     v('grindTool') && ['挽き方', esc([b.grind ? GRINDS[b.grind-1] : '', b.tool].filter(Boolean).join('／'))],
     v('shop') && ['お店', esc(b.shop)],
     v('priceGrams') && ['値段', esc([yen(b.price), b.grams ? b.grams + 'g' : ''].filter(Boolean).join('／')) + (p100 ? `<br><span class="small muted">100gあたり 約${Math.round(p100).toLocaleString('ja-JP')}円</span>` : '')],
     v('date') && ['購入日', esc(fmtDate(b.date))],
     v('overall') && ['好み', b.ratings?.overall ? '●'.repeat(b.ratings.overall) + '○'.repeat(5 - b.ratings.overall) : '']
-  ].filter(r => r && r[1]);
+  );
+  const shownRows = rows.filter(r => r && r[1]);
+  const memoCard = v('memo') && (b.memo || wordsOf(b).length) ? `<div class="card"${blend ? ' style="margin-top:14px"' : ''}><h3 style="margin:0 0 4px">感想</h3>${wordsHTML(wordsOf(b))}${b.memo ? `<div class="memo" style="margin-top:6px">${esc(b.memo)}</div>` : ''}</div>` : '';
+  // ブレンドの特徴は、中身の国がわかるときだけ国ごとに出す（わからないときは無理に出さない）
+  const blendKn = blend && v('knowledge') && countriesOf(b).length > 0;
+  const showKn = blend ? blendKn : v('knowledge');
   const hasRatings = TASTES.some(t => b.ratings?.[t.k]);
   $('#detail-body').innerHTML = `
     ${b.photo && v('photo') ? `<img class="d-photo" src="${b.photo}" alt="豆の写真">` : ''}
@@ -2431,13 +2502,14 @@ async function openDetail(id){
     ${Share.active() && Share.gid ? `<div class="share-row" id="d-share"><button type="button" data-setshare="private" class="${b.share !== 'group' ? 'on' : ''}">🔒 自分だけ</button><button type="button" data-setshare="group" class="${b.share === 'group' ? 'on' : ''}">👥 グループ</button></div>` : ''}
     ${fromBoxHTML(b)}
     ${tastingFromHTML(b)}
-    ${rows.length ? `<div class="card" style="margin-top:14px"><table class="d-table">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>` : ''}
-    ${v('memo') && (b.memo || wordsOf(b).length) ? `<div class="card"><h3 style="margin:0 0 4px">感想</h3>${wordsHTML(wordsOf(b))}${b.memo ? `<div class="memo" style="margin-top:6px">${esc(b.memo)}</div>` : ''}</div>` : ''}
+    ${blend ? memoCard : ''}
+    ${shownRows.length ? `<div class="card" style="margin-top:14px"><table class="d-table">${shownRows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>` : ''}
+    ${blend ? '' : memoCard}
     <div id="d-brews">${brewsSectionHTML(b)}</div>
     ${v('taste') && hasRatings ? `<div class="card"><h3 style="margin:0 0 4px">味の評価</h3><div class="radar-wrap">${radarSVG(b.ratings)}</div></div>` : ''}
-    ${v('knowledge') || (v('myNotes') && b.myNotes) ? `<div class="card">
-      <h3 style="margin:0 0 4px">この豆の特徴</h3>
-      ${v('knowledge') ? '<div id="d-knowledge"><p class="muted">さがしています…</p></div>' : ''}
+    ${showKn || (v('myNotes') && b.myNotes) ? `<div class="card" id="d-kn-card">
+      <h3 style="margin:0 0 4px">${blend ? '中身の国の特徴' : 'この豆の特徴'}</h3>
+      ${showKn ? '<div id="d-knowledge"><p class="muted">さがしています…</p></div>' : ''}
       ${v('myNotes') && b.myNotes ? `<div class="kn" style="border-left-color:var(--gold)"><span class="kind">自分メモ</span><div class="memo" style="margin-top:4px">${esc(b.myNotes)}</div></div>` : ''}
     </div>` : ''}
     <div class="d-actions">
@@ -2480,12 +2552,23 @@ async function openDetail(id){
   });
   $('#d-brews').addEventListener('keydown', e => { const c = e.target.closest('[data-brew]'); if (c && e.key === 'Enter') openBrewForm(id, c.dataset.brew); });
   const mapBtn = $('#d-map');
-  if (!COUNTRY_BY_NAME[b.country]) mapBtn.disabled = true, mapBtn.style.opacity = .4;
-  mapBtn.addEventListener('click', () => { closeSheet($('#sheet-detail')); showView('map'); focusCountry(b.country); });
+  const mapTo = mapCountriesOf(b)[0];
+  if (!mapTo) mapBtn.disabled = true, mapBtn.style.opacity = .4;
+  mapBtn.addEventListener('click', () => { closeSheet($('#sheet-detail')); showView('map'); focusCountry(mapTo); });
   openSheet($('#sheet-detail'));
   if (keepScroll) $('#sheet-detail').scrollTop = keepScroll;
 
-  if (!v('knowledge')) return;
+  if (!showKn) return;
+  if (blend){
+    // 中身の国ごとの特徴（産地のデータがある国だけ）
+    const res = await Knowledge.lookup({country: countriesOf(b).join(' ')});
+    const items = res.items.filter(it => it.kind === '産地');
+    if (detailId !== id || !$('#d-knowledge')) return;
+    if (items.length) $('#d-knowledge').innerHTML = knowledgeHTML({...res, items}, '') + '<p class="small muted" style="margin:4px 0 0">※ ブレンドの味は、中身の組み合わせや焙煎で変わります。</p>';
+    else if (v('myNotes') && b.myNotes) $('#d-knowledge').remove();
+    else $('#d-kn-card').remove();
+    return;
+  }
   const res = await Knowledge.lookup({...b, region: [areaName(b), b.region].join(' '), country: countryOf(b)});
   if (detailId === id && $('#d-knowledge')) $('#d-knowledge').innerHTML = knowledgeHTML(res,
     b.myNotes && v('myNotes') ? '下の自分メモを見てください。' : '「豆の記録をなおす」から「特徴の自分メモ」に書いておけます（こだわりモード）。');
@@ -2686,7 +2769,76 @@ function fillAreaSelect(country, selected){
   form.area.value = selected || '';
 }
 
+/* ---- ブレンドの中身（国と割合。どちらも任意） ---- */
+function paintBlendRows(){
+  const opts = $('#f-country-input').innerHTML.replace('（えらんでください）', '（国をえらぶ）');
+  const rows = formState.blend || [];
+  const box = $('#blend-rows');
+  // 入力中に作り直すと文字が消えるので、行の数が同じときは作り直さない
+  if (box.children.length !== rows.length){
+    box.innerHTML = rows.map((x, i) => `<div class="blend-row" data-bi="${i}">
+      <select class="f-input" data-bk="country" aria-label="中身の産地の国 ${i + 1}">${opts}</select>
+      <label class="pct"><input class="f-input" data-bk="pct" type="number" inputmode="numeric" min="0" max="100" placeholder="割合" aria-label="割合（わかれば）">%</label>
+      <button type="button" class="del" data-bdel="${i}">外す</button>
+      <input class="f-input other" data-bk="countryOther" placeholder="国の名前（地図にはのりません）" aria-label="その他の国の名前">
+    </div>`).join('');
+  }
+  $$('.blend-row', box).forEach(row => {
+    const x = rows[+row.dataset.bi];
+    const sel = $('[data-bk=country]', row); if (sel.value !== x.country) sel.value = x.country || '';
+    const pct = $('[data-bk=pct]', row); if (document.activeElement !== pct) pct.value = x.pct ?? '';
+    const oth = $('[data-bk=countryOther]', row); oth.hidden = x.country !== 'その他'; if (document.activeElement !== oth) oth.value = x.countryOther || '';
+  });
+  $('#blend-add').textContent = rows.length ? '＋ 国をもうひとつ足す' : '＋ 中身の産地を足す（わかれば）';
+  $('#blend-note').hidden = rows.length > 0;
+  $('#blend-label').hidden = !rows.length;
+}
+$('#blend-rows').addEventListener('input', e => {
+  const row = e.target.closest('[data-bi]'), k = e.target.dataset.bk; if (!row || !k) return;
+  const x = formState.blend[+row.dataset.bi]; if (!x) return;
+  x[k] = e.target.value;
+  if (k === 'country'){ if (x.country !== 'その他') x.countryOther = ''; paintBlendRows(); updateFormKnowledge(); }
+});
+$('#blend-rows').addEventListener('click', e => {
+  const d = e.target.closest('[data-bdel]'); if (!d) return;
+  formState.blend.splice(+d.dataset.bdel, 1);
+  $('#blend-rows').innerHTML = ''; paintBlendRows(); updateFormKnowledge();
+});
+$('#blend-add').addEventListener('click', () => {
+  formState.blend.push({country: '', countryOther: '', pct: ''});
+  paintBlendRows();
+  $$('#blend-rows [data-bk=country]').pop()?.focus();
+});
+$('#f-btype').addEventListener('click', e => {
+  const b = e.target.closest('[data-fbtype]'); if (!b) return;
+  formState.btype = b.dataset.fbtype; paintForm(); updateFormKnowledge();
+});
+// 前に記録したブレンドの名前を選んだら、お店と中身を入れておく（空のときだけ）
+form.name.addEventListener('change', () => {
+  if (formState.btype !== 'blend') return;
+  const n = form.name.value.trim(); if (!n) return;
+  const prev = sortBeans(DataStore.beans.filter(x => isBlend(x) && (x.name || '').trim() === n && x.id !== editing?.id), 'recent')[0];
+  if (!prev) return;
+  if (!form.shop.value.trim() && prev.shop) form.shop.value = prev.shop;
+  if (!formState.blend.length && blendOf(prev).length){
+    formState.blend = blendOf(prev).map(x => ({country: x.country, countryOther: x.countryOther || '', pct: x.pct || ''}));
+    paintBlendRows(); updateFormKnowledge();
+  }
+});
+function blendFromForm(){
+  return (formState.blend || []).filter(x => x.country && (x.country !== 'その他' || (x.countryOther || '').trim())).map(x => {
+    const pct = Math.round(Number(x.pct));
+    return {country: x.country, countryOther: x.country === 'その他' ? x.countryOther.trim() : '', pct: pct > 0 && pct <= 100 ? pct : null};
+  });
+}
+
 function paintForm(){
+  const blend = formState.btype === 'blend';
+  form.classList.toggle('is-blend', blend);
+  $$('#f-btype button').forEach(b => b.classList.toggle('on', b.dataset.fbtype === formState.btype));
+  if (blend) form.name.setAttribute('list', 'dl-blend'); else form.name.removeAttribute('list');
+  form.name.placeholder = blend ? 'お店でのブレンドの名前' : '袋に書いてある名前';
+  paintBlendRows();
   $$('#f-share button').forEach(b => b.classList.toggle('on', b.dataset.share === (formState.share || 'private')));
   $$('#seg-roast button').forEach(b => b.classList.toggle('on', +b.dataset.v === formState.roast));
   $$('#seg-grind button').forEach(b => b.classList.toggle('on', +b.dataset.v === formState.grind));
@@ -2807,6 +2959,8 @@ const updateFormKnowledge = debounce(async () => {
   };
   const box = $('#form-knowledge');
   if (!visible('knowledge')){ box.innerHTML = ''; return; }
+  // ブレンドの特徴は記録の画面で中身の国ごとに出す（入力の画面は短くしておく）
+  if (formState.btype === 'blend'){ box.innerHTML = ''; return; }
   if (!Object.values(q).some(v => v && v.trim())){ box.innerHTML = ''; return; }
   const res = await Knowledge.lookup(q);
   box.innerHTML = `<p class="small" style="margin:0;font-weight:700">この豆の特徴（自動で表示）</p>` +
@@ -2831,7 +2985,10 @@ function openForm(id, prefill){
   fillAreaSelect(form.country.value, a ? a.id : (b.region && COFFEE_AREAS[form.country.value] ? 'other' : ''));
   beanWP.set(editing ? wordsOf(b) : []);
   formState = {roast: b.roast || 0, grind: b.grind || 0, ratings: {...(b.ratings || {})}, fav: !!b.fav, photo: b.photo || '',
-    share: b.share || 'private', from: b.from || null};
+    share: b.share || 'private', from: b.from || null,
+    btype: b.beanType === 'blend' ? 'blend' : 'single',
+    blend: (Array.isArray(b.blend) ? b.blend : []).filter(x => x && typeof x === 'object').map(x => ({country: x.country || '', countryOther: x.countryOther || '', pct: x.pct || ''}))};
+  $('#blend-rows').innerHTML = '';
   // 見せる相手（ログインしてグループに入っているときだけ）と、だれのおすすめか
   $('#f-share-wrap').hidden = !(Share.active() && Share.gid);
   $('#f-from').hidden = !formState.from;
@@ -2840,6 +2997,7 @@ function openForm(id, prefill){
   $('#to-tasting-wrap').hidden = !!editing;
   $('#form-knowledge').innerHTML = '';
   $('#dl-shop').innerHTML = uniq(DataStore.beans.map(x => x.shop)).map(v => `<option value="${esc(v)}">`).join('');
+  $('#dl-blend').innerHTML = uniq(DataStore.beans.filter(isBlend).map(x => (x.name || '').trim())).map(v => `<option value="${esc(v)}">`).join('');
   applyVisibility($('#sheet-form'));
   $('#brew-cta-text').textContent = appSettings().mode === 'pro' || visible('b.mill') || visible('b.temp')
     ? 'ミルのノッチ数・湯温・抽出時間などは「淹れた記録」に書きます。淹れるたびに何回でも足せます。'
@@ -2874,6 +3032,9 @@ form.addEventListener('submit', async e => {
     photo: formState.photo || '', fav: formState.fav,
     share: formState.share || 'private', from: formState.from || null
   };
+  // シングル／ブレンド（ブレンドにしても、前に入れた産地・品種・精製方法は消さずに残す）
+  if (formState.btype === 'blend'){ bean.beanType = 'blend'; bean.blend = blendFromForm(); }
+  else bean.beanType = 'single';
   if (!editing){ bean.shelf = true; bean.shelfAt = nowLocal(); }
   if (bean.share === 'group' && editing?.share !== 'group') bean.sharedAt = new Date().toISOString();
   const before = collectedAreaIds();
@@ -3352,7 +3513,7 @@ function countryStyle(name, teamAreas){
     return {color:'#a89272', weight:1, fillColor: list.length && n === list.length ? '#d0914f' : n ? '#efcd98' : '#d9d3c7', fillOpacity:1};
   }
   const pr = countryProgress(name);
-  const hasBeans = DataStore.beans.some(b => b.country === name);
+  const hasBeans = DataStore.beans.some(b => mapCountriesOf(b).includes(name));
   let fill = '#d9d3c7';                       // まだ：グレー
   if (pr.complete) fill = '#d0914f';          // 全部集めた
   else if (pr.got > 0 || hasBeans) fill = '#efcd98';  // 1つ以上
@@ -3360,13 +3521,13 @@ function countryStyle(name, teamAreas){
 }
 function beanButtons(list){
   return sortBeans(list.slice(), 'date-desc').map(b =>
-    `<button type="button" class="pop-item" data-open="${esc(b.id)}">${b.fav ? '★ ' : ''}${esc(beanTitle(b))}
+    `<button type="button" class="pop-item" data-open="${esc(b.id)}">${b.fav ? '★ ' : ''}${isBlend(b) ? BLEND_MARK : ''}${esc(beanTitle(b))}
       <small>${esc([areaName(b), b.roast ? ROASTS[b.roast-1] : '', fmtDate(b.date)].filter(Boolean).join('・'))}</small></button>`).join('');
 }
 function countryPopupHTML(name){
   if (teamReady() && mapMode !== 'me') return teamCountryPopupHTML(name);
   const list = COFFEE_AREAS[name];
-  const beans = DataStore.beans.filter(b => b.country === name);
+  const beans = DataStore.beans.filter(b => mapCountriesOf(b).includes(name));
   const got = collectedAreaIds();
   let html = list ? '' : `<h3>${esc(name)}</h3>`;
   if (list){
@@ -3471,7 +3632,7 @@ function renderMap(fit){
   markerLayer.clearLayers(); markersByCountry = {};
   if (mode !== 'me') return;
   const byCountry = {};
-  beans.forEach(b => { if (COUNTRY_BY_NAME[b.country]) (byCountry[b.country] ||= []).push(b); });
+  beans.forEach(b => mapCountriesOf(b).forEach(c => (byCountry[c] ||= []).push(b)));
   const pts = [];
   Object.entries(byCountry).forEach(([name, list]) => {
     const c = COUNTRY_BY_NAME[name];
@@ -3497,17 +3658,18 @@ function focusCountry(name){
 function computeStats(){
   const beans = DataStore.beans.filter(b => !isTasting(b));
   const got = collectedAreaIds();
-  const countries = new Set(beans.map(countryOf).filter(c => c && c !== 'その他'));
+  // ブレンドで出会った国も、国の数に入れる
+  const countries = new Set(beans.flatMap(countriesOf).filter(c => c && c !== 'その他'));
   const regions = new Set();
-  beans.forEach(b => {
-    const g = COUNTRY_BY_NAME[b.country]?.g;
+  beans.flatMap(mapCountriesOf).forEach(c => {
+    const g = COUNTRY_BY_NAME[c]?.g;
     if (g === 'アフリカ') regions.add('africa');
     else if (g === 'アジア・中東') regions.add('asia');
     else if (g === '中米・カリブ' || g === '南米') regions.add('latam');
   });
-  const geisha = new Set(beans.filter(b => /ゲイシャ|ゲシャ|geisha|gesha/.test(norm(b.variety + ' ' + b.name))).map(b => norm(b.name))).size;
+  const geisha = new Set(beans.filter(b => !isBlend(b) && /ゲイシャ|ゲシャ|geisha|gesha/.test(norm(b.variety + ' ' + b.name))).map(b => norm(b.name))).size;
   const procs = new Set();
-  beans.forEach(b => {
+  beans.filter(b => !isBlend(b)).forEach(b => {
     const p = norm(b.process);
     if (/非水洗|ナチュラル|natural|アンウォッシュ|unwashed/.test(p) && !/パルプド|pulped/.test(p)) procs.add('n');
     else if (/ウォッシュ|washed|水洗/.test(p)) procs.add('w');
@@ -4903,8 +5065,11 @@ const Share = {
       toast('飲みたいリストから外しました');
     } else {
       const rec = (p.brews || []).find(x => x.id === p.recBrewId) || null;
-      const w = plain({postId: p.id, ownerUid: p.ownerUid, nickname: this.nick(p.ownerUid, p.nickname), name: p.name || '', country: p.country || '',
-        countryOther: p.countryOther || '', areaId: p.areaId || '', shop: p.shop || '', memo: p.memo || '', rec, addedAt: new Date().toISOString()});
+      const blend = isBlend(p);
+      const w = plain({postId: p.id, ownerUid: p.ownerUid, nickname: this.nick(p.ownerUid, p.nickname), name: p.name || '',
+        country: blend ? '' : (p.country || ''), countryOther: blend ? '' : (p.countryOther || ''), areaId: blend ? '' : (p.areaId || ''),
+        ...(blend ? {beanType: 'blend', blend: blendOf(p)} : {}),
+        shop: p.shop || '', memo: p.memo || '', rec, addedAt: new Date().toISOString()});
       Cloud.writeOps([{path, data: w}]);
       this.wants = [...this.wants, {id: p.id, ...w}];
       toast('🔖 飲みたいリストに入れました（相手には知らせません）');
@@ -4953,7 +5118,7 @@ function postCardHTML(p){
   return `<div class="post" data-post="${esc(p.id)}">
     <div class="who"><span><b>${mine ? 'あなた' : esc(Share.nick(p.ownerUid, p.nickname)) + 'さん'}</b></span><span>${esc(postTimeText(p))}</span></div>
     <div class="pname" data-open-post="${esc(p.id)}">${esc(beanTitle(p))}</div>
-    <div class="small muted">${esc([countryOf(p), AREA_BY_ID[p.areaId]?.name || '', p.shop].filter(Boolean).join('・'))}</div>
+    <div class="small muted">${isBlend(p) ? BLEND_MARK : ''}${esc([countryOf(p), areaName(p), p.shop].filter(Boolean).join('・'))}</div>
     ${wordsHTML(wordsOf(p))}
     ${p.memo ? `<div class="pmemo" data-open-post="${esc(p.id)}">${esc(p.memo)}</div>` : ''}
     ${rec ? `<div class="prec">⭐ おすすめ：${esc(recPhrase(rec) || 'くわしくは開いて見てください')}</div>` : ''}
@@ -4967,7 +5132,7 @@ function wantCardHTML(w){
   const recTxt = recPhrase(w.rec);
   return `<div class="post" data-wantcard="${esc(w.id)}">
     <div class="pname">${esc(beanTitle(w))}</div>
-    <div class="small muted">${esc([countryOf(w), AREA_BY_ID[w.areaId]?.name || '', w.shop].filter(Boolean).join('・'))}</div>
+    <div class="small muted">${isBlend(w) ? BLEND_MARK : ''}${esc([countryOf(w), areaName(w), w.shop].filter(Boolean).join('・'))}</div>
     <div class="small" style="margin-top:4px"><span class="mark-want">🔖 ${esc(w.nickname)}さんのおすすめ</span></div>
     ${w.memo ? `<div class="pmemo">${esc(w.memo)}</div>` : ''}
     ${recTxt ? `<div class="prec">⭐ おすすめ：${esc(recTxt)}</div>` : ''}
@@ -5129,8 +5294,9 @@ function openPost(id, refresh){
   const brews = (p.brews || []).slice().sort((x, y) => (y.at || '').localeCompare(x.at || ''));
   const rec = brews.find(x => x.id === p.recBrewId);
   const others = brews.filter(x => x !== rec);
-  const rows = [['国', countryOf(p)], ['産地', AREA_BY_ID[p.areaId]?.name || p.region || ''], ['農園', p.farm], ['品種', p.variety],
-    ['精製方法', p.process], ['焙煎度', p.roast ? ROASTS[p.roast - 1] : ''], ['お店', p.shop], ['購入日', fmtDate(p.date)]].filter(r => r[1]);
+  const rows = (isBlend(p) ? [['種類', 'ブレンド'], ['中身の産地', blendDetail(p) || 'わからない']]
+    : [['国', countryOf(p)], ['産地', AREA_BY_ID[p.areaId]?.name || p.region || ''], ['農園', p.farm], ['品種', p.variety], ['精製方法', p.process]])
+    .concat([['焙煎度', p.roast ? ROASTS[p.roast - 1] : ''], ['お店', p.shop], ['購入日', fmtDate(p.date)]]).filter(r => r[1]);
   const likes = Share.likeCount(p.id);
   $('#post-body').innerHTML = `
     <div class="small muted">${mine ? 'あなた' : esc(Share.nick(p.ownerUid, p.nickname)) + 'さん'}の記録${p.fromNick ? `（${esc(p.fromNick)}さんのおすすめで買った豆）` : ''}</div>
@@ -5155,6 +5321,7 @@ function buyFromWant(wid){
   const w = Share.wanted(wid); if (!w) return;
   openForm(null, {
     name: w.name, country: w.country, countryOther: w.countryOther, areaId: w.areaId, shop: w.shop,
+    ...(isBlend(w) ? {beanType: 'blend', blend: blendOf(w)} : {}),
     from: plain({wantId: w.id, ownerUid: w.ownerUid, nickname: w.nickname, memo: w.memo, rec: w.rec || null})
   });
 }
@@ -5199,7 +5366,7 @@ function tastingAutoName(date){ const [, m, d] = (date || todayStr()).split('-')
 function tastingTitle(t){ return (t.name || '').trim() || tastingAutoName(t.date); }
 function cupsMarkHTML(n){ return `<span class="cups-mark" aria-hidden="true">${'<i></i>'.repeat(Math.max(2, Math.min(n || 2, 4)))}</span>`; }
 function cupName(c, i){ return (c.name || '').trim() || `${cupLabel(i)}の豆`; }
-function cupPlace(c){ return [c.country === 'その他' ? (c.countryOther || '') : (c.country || ''), AREA_BY_ID[c.areaId]?.name || ''].filter(Boolean).join('・'); }
+function cupPlace(c){ if (c.blend) return 'ブレンド'; return [c.country === 'その他' ? (c.countryOther || '') : (c.country || ''), AREA_BY_ID[c.areaId]?.name || ''].filter(Boolean).join('・'); }
 function cupSub(c){ return [cupPlace(c), c.method ? (c.method === 'other' ? 'その他' : METHOD[c.method]?.label || '') : ''].filter(Boolean).join('　'); }
 function newCup(){ return {id: 'c' + newId().slice(1), name: '', country: '', countryOther: '', areaId: '', method: ''}; }
 // いちばん多く選ばれた杯（同じ数なら全部）
@@ -5460,8 +5627,8 @@ async function addCupToNote(ctx, cupId){
   const have = tastingNoteBean(ctx, c);
   if (have){ closeSheet(tastingSheet()); tastingOpen = null; openDetail(have.id); return; }
   const my = myTastingVote(ctx);
-  const ok = c.areaId && AREA_BY_ID[c.areaId]?.country === c.country;
-  const bean = {
+  const ok = !c.blend && c.areaId && AREA_BY_ID[c.areaId]?.country === c.country;
+  const bean = {...(c.blend ? {beanType: 'blend', blend: []} : {}),
     id: newId(), schema: SCHEMA, name: (c.name || '').trim(), country: c.country || '',
     countryOther: c.country === 'その他' ? (c.countryOther || '') : '', areaId: ok ? c.areaId : '', region: '',
     shop: t.shop || '', date: t.date || todayStr(), ratings: {}, words: ((my.words || {})[c.id] || []).slice(),
@@ -5513,7 +5680,8 @@ function openTastingForm(id, carry){
 }
 function paintTastingForm(){
   $$('#t-share button').forEach(b => b.classList.toggle('on', b.dataset.tshare === tShare));
-  const countryOpts = $('#f-country-input').innerHTML;
+  // 「ブレンド」も選べる（ブレンドの杯は、国や産地を持たない）
+  const countryOpts = $('#f-country-input').innerHTML.replace('</option>', '</option><option value="__blend">ブレンド</option>');
   const methodOpts = '<option value="">（空欄）</option>' + METHODS.map(m => `<option value="${m.k}">${esc(m.label)}</option>`).join('');
   $('#t-cups').innerHTML = tCups.map((c, i) => {
     const areas = COFFEE_AREAS[c.country];
@@ -5531,7 +5699,7 @@ function paintTastingForm(){
   }).join('');
   $$('#t-cups .t-cup-edit').forEach(row => {
     const c = tCups[+row.dataset.ci];
-    $('[data-tk=country]', row).value = c.country || '';
+    $('[data-tk=country]', row).value = c.blend ? '__blend' : (c.country || '');
     $('[data-tk=method]', row).value = c.method || '';
     const a = $('[data-tk=areaId]', row); if (a) a.value = c.areaId || '';
   });
@@ -5543,7 +5711,10 @@ $('#t-cups').addEventListener('input', e => {
   const row = e.target.closest('[data-ci]'), k = e.target.dataset.tk; if (!row || !k) return;
   const c = tCups[+row.dataset.ci];
   c[k] = e.target.value;
-  if (k === 'country'){ c.areaId = ''; if (c.country !== 'その他') c.countryOther = ''; paintTastingForm(); }
+  if (k === 'country'){
+    c.blend = c.country === '__blend'; if (c.blend) c.country = '';
+    c.areaId = ''; if (c.country !== 'その他') c.countryOther = ''; paintTastingForm();
+  }
 });
 $('#t-cups').addEventListener('click', e => {
   const d = e.target.closest('[data-tdel]'); if (!d) return;
@@ -5558,18 +5729,20 @@ $('#t-share').addEventListener('click', e => { const b = e.target.closest('[data
 // 「記録する」の画面から切り替える（入れかけた豆は A の杯に入れる）
 $('#to-tasting').addEventListener('click', () => {
   const country = form.country.value;
-  const first = {name: form.name.value.trim(), country, countryOther: country === 'その他' ? form.countryOther.value.trim() : '',
+  const first = formState.btype === 'blend' ? {name: form.name.value.trim(), blend: true, country: '', countryOther: '', areaId: ''}
+    : {name: form.name.value.trim(), country, countryOther: country === 'その他' ? form.countryOther.value.trim() : '',
     areaId: COFFEE_AREAS[country] && AREA_BY_ID[form.area.value] ? form.area.value : ''};
-  openTastingForm(null, {date: form.date.value, shop: form.shop.value.trim(), first: first.name || first.country ? first : null});
+  openTastingForm(null, {date: form.date.value, shop: form.shop.value.trim(), first: first.name || first.country || first.blend ? first : null});
 });
 $('#to-bean').addEventListener('click', () => {
-  const c = tCups.find(x => x.name || x.country) || {};
-  openForm(null, {date: tform.tdate.value, shop: tform.tshop.value.trim(), name: c.name || '', country: c.country || '', countryOther: c.countryOther || '', areaId: c.areaId || ''});
+  const c = tCups.find(x => x.name || x.country || x.blend) || {};
+  openForm(null, {date: tform.tdate.value, shop: tform.tshop.value.trim(), name: c.name || '', country: c.country || '', countryOther: c.countryOther || '', areaId: c.areaId || '',
+    ...(c.blend ? {beanType: 'blend', blend: []} : {})});
 });
 tform.addEventListener('submit', async e => {
   e.preventDefault();
   const date = tform.tdate.value || todayStr();
-  const cups = tCups.map(c => plain({id: c.id, name: (c.name || '').trim(), country: c.country || '',
+  const cups = tCups.map(c => plain({id: c.id, name: (c.name || '').trim(), country: c.country || '', ...(c.blend ? {blend: true} : {}),
     countryOther: c.country === 'その他' ? (c.countryOther || '').trim() : '',
     areaId: COFFEE_AREAS[c.country] && AREA_BY_ID[c.areaId] ? c.areaId : '', method: c.method || ''}));
   const bean = {...(tEditing || {}), id: tEditing?.id || newId(), kind: 'tasting', schema: SCHEMA,
@@ -5638,9 +5811,10 @@ function teamCountryPopupHTML(name){
   公開ページは、ブラウザが少し前の版を覚えていることがある。
   開いたときと、アプリに戻ってきたときに新しい版があるかを確かめ、あれば読み込み直す案内を出す
 ============================================================ */
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 // 更新のお知らせ（新しい順）。版を出すたび、いちばん上に1行足す。CHANGELOG.md にも同じ内容を書く
 const APP_RELEASES = [
+  {v: '2.6.0', date: '2026-12-19', text: 'シングルの豆だけでなく、ブレンドも記録できるようになりました'},
   {v: '2.5.0', date: '2026-12-19', text: '設定のいちばん下で、バージョンと更新のお知らせが見られるようになりました'},
   {v: '2.4.0', date: '2026-12-18', text: '仲間と集まって何杯か飲み比べ、いちばん好きな1杯を選べるようになりました'},
   {v: '2.3.0', date: '2026-12-18', text: '淹れ方に「マキネッタ」が増えました'},

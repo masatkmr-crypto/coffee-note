@@ -476,6 +476,9 @@ textarea.f-input{min-height:96px;resize:vertical}
 .tab-dot{position:absolute;top:-2px;right:-8px;width:10px;height:10px;border-radius:50%;background:#d0453a;border:2px solid var(--paper)}
 .share-pick,.seg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 .share-pick button,.seg-tabs button{min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+.share-what{font-size:15px;line-height:1.6;margin-top:6px;display:grid;gap:4px}
+.share-what .sw-on{font-weight:700;color:#3d6b3d}
+.share-what .sw-off{font-weight:700;color:#a0442a}
 .share-pick button.on,.seg-tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
 .share-row{display:flex;gap:6px;margin-top:10px}
 .share-row button{flex:1;min-height:40px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:15px}
@@ -959,7 +962,7 @@ button.wtag{border:0;min-height:30px;font-size:14px}
           <div class="share-pick" id="f-share">
             <button type="button" data-share="private">🔒 自分だけ</button><button type="button" data-share="group">👥 グループ</button>
           </div>
-          <p class="small muted" style="margin:4px 0 0">「グループ」にすると、感想と淹れた記録がグループの仲間に見えます。値段は見せません。</p>
+          <div class="share-what" data-share-what></div>
         </div>
         <div data-field="photo">
           <label class="f">写真 <span class="hint">（豆の袋など1枚）</span></label>
@@ -1745,6 +1748,36 @@ function collectedAreaIds(beans = DataStore.beans){ return new Set(beans.map(b =
   形2（いま）：豆の記録に schema:2 と産地（areaId）を足す。称号とスタンプは別の場所に保存
   形1の記録は、開いたときや読み込んだときに自動で形2にする（中身は消さない）
 ============================================================ */
+/* ---- 仲間に見せるもの一覧（ここだけで決める） ----
+  「グループ」にした記録の写しには、この一覧にある項目だけを入れる。
+  一覧にない項目（値段・量・写真・お気に入り・棚・購入日・特徴の自分メモ・これから足す項目など）は、
+  ここに書き足さないかぎり仲間には届かない。
+  ※ 一覧を変えたら SHARE_RULE_VERSION を上げる（写しを新しい決まりで作り直す印） */
+const SHARE_RULE_VERSION = 2;
+const SHARE_FIELDS = {
+  // 豆の記録
+  bean: ['name', 'beanType', 'country', 'countryOther', 'areaId', 'region', 'blend', 'roast', 'variety', 'process', 'farm',
+    'grind', 'tool', 'shop', 'ratings', 'words', 'memo'],
+  // 淹れた記録（at は日付だけにして写す。時刻は見せない）
+  brew: ['id', 'at', 'method', 'methodOther', 'rating', 'note', 'words', 'notch', 'dose', 'temp', 'time', 'water', 'bloom', 'pours',
+    'millName', 'dripperName', 'filterName', 'millMax'],
+  // みんなで飲み比べ（今まで通り：会の名前・日付・お店・並べた豆・答え合わせ）
+  tasting: ['kind', 'name', 'date', 'shop', 'cups', 'revealedAt', 'results']
+};
+// 画面に出す「仲間に見えるもの／見えないもの」（上の一覧を変えたら、ここも合わせる）
+const SHARE_SHOWN_TEXT = '豆の名前、産地、焙煎度・品種・精製方法・農園、挽き方・使った器具、お店、評価、感想、ひとことメモ、淹れた記録（日付だけ。時刻は出ません）、ニックネーム';
+const SHARE_HIDDEN_TEXT = '値段、量、写真、購入日、特徴の自分メモ、お気に入り、棚、メールアドレス';
+function shareWhatHTML(){
+  return `<div><span class="sw-on">仲間に見えるもの</span>：${esc(SHARE_SHOWN_TEXT)}</div>
+    <div><span class="sw-off">仲間に見えないもの</span>：${esc(SHARE_HIDDEN_TEXT)}</div>`;
+}
+function fillShareWhat(){ document.querySelectorAll('[data-share-what]').forEach(el => { el.innerHTML = shareWhatHTML(); }); }
+function pickFields(o, keys){
+  const out = {};
+  keys.forEach(k => { if (o[k] !== undefined) out[k] = o[k]; });
+  return out;
+}
+
 const SCHEMA = 2;
 function migrateBean(b){
   const nb = {...b};
@@ -4653,12 +4686,14 @@ function renderAccount(){
   if (Account.state === 'on'){
     notice.innerHTML = `記録はアカウントに保存されています。同じアカウントでログインすれば、パソコンでもスマホでも同じ記録が見られます。<br>
       電波がないときはこの機器に一時保存して、つながったら自動で送ります。<br>
-      写真はこの機器の中だけに保存されます（アカウントには送りません）。機種変更の前にバックアップを書き出してください。`;
+      写真はこの機器の中だけに保存されます（アカウントには送りません）。機種変更の前にバックアップを書き出してください。
+      <div class="share-what" style="margin-top:10px"><div><b>「グループ」にした記録について</b></div>${shareWhatHTML()}</div>`;
   } else {
     notice.innerHTML = `記録はこのスマホのこのブラウザの中にだけ保存されます。<br>
         機種変更やブラウザのデータ削除の前に、バックアップを書き出してください。<br>
         SafariとChromeでは記録が別々になるので、いつも同じブラウザで開いてください。<br>
-        写真はこのスマホの中だけに保存されます。機種変更の前にバックアップを書き出してください。`;
+        写真はこのスマホの中だけに保存されます。機種変更の前にバックアップを書き出してください。
+        <div class="share-what" style="margin-top:10px"><div><b>ログインして「グループ」にした記録について</b></div>${shareWhatHTML()}</div>`;
   }
   if (location.protocol === 'file:'){
     box.innerHTML = `<p class="small">ログインは、公開しているアドレスで開いたときに使えます。<br><a href="${PUBLIC_URL}">${PUBLIC_URL}</a></p>`;
@@ -4707,7 +4742,6 @@ function renderAccount(){
   ・今は1人1グループ。social.groupIds を配列にしてあるので、あとで複数のグループに広げられる
   ・公開の範囲は bean.share（'private' / 'group'）。あとで 'public'（みんな）を足せる
 ============================================================ */
-const SHARE_HIDDEN = ['price', 'grams', 'fav', 'photo', 'schema', 'share', 'recBrewId', 'from', 'sharedAt', 'createdAt', 'shelf', 'shelfAt', 'frozen', 'myVote'];
 const MEMBER_COLORS = ['#b5562c', '#3f74b5', '#4e9a4e', '#c79a1b', '#8a55b5', '#d0587e'];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -4726,10 +4760,11 @@ function recBrewOf(b){
 // 共有用の淹れた記録：器具は名前で持つ（相手のマイ器具とは関係なく読めるように）
 function shareBrew(br){
   const out = {...br};
-  ['mill', 'dripper', 'filter'].forEach(k => { out[k + 'Name'] = gearName(br, k); delete out[k + 'Id']; });
+  ['mill', 'dripper', 'filter'].forEach(k => { out[k + 'Name'] = gearName(br, k); });
   const g = gearById(br.millId);
   if (g?.maxNotch) out.millMax = g.maxNotch;
-  return out;
+  if (out.at) out.at = String(out.at).slice(0, 10);   // 日付だけ（時刻は見せない）
+  return pickFields(out, SHARE_FIELDS.brew);
 }
 function methodLabel(br){ return br.method === 'other' ? (br.methodOther || 'その他') : (METHOD[br.method]?.label || ''); }
 // 一覧に添えるひとこと（例：ハンドドリップ・ノッチ24・92℃）
@@ -4752,10 +4787,11 @@ function recLines(br){
     ['注いだ回数', br.pours != null ? br.pours + '回' : ''], ['ドリッパー', br.dripperName || ''], ['フィルター', br.filterName || '']
   ].filter(r => r[1]);
 }
-function recBoxHTML(br, title){
+function recBoxHTML(br, title, showDate){
   if (!br) return '';
   const lines = recLines(br);
   return `<div class="rec-box"><h3>⭐ ${esc(title || 'おすすめの淹れ方')}</h3>
+    ${showDate && br.at ? `<div class="small muted">${esc(fmtDate(String(br.at).slice(0, 10)))}に淹れた</div>` : ''}
     ${br.rating ? `<div>${beanMarks(br.rating)}</div>` : ''}
     ${wordsHTML(wordsOf(br))}
     ${br.note ? `<div class="memo" style="margin:4px 0">${esc(br.note)}</div>` : ''}
@@ -4972,12 +5008,13 @@ const Share = {
     if (ops.length) Cloud.writeOps(ops);
   },
   buildPost(b){
-    const data = {};
-    Object.entries(b).forEach(([k, v]) => { if (!SHARE_HIDDEN.includes(k) && k !== 'id') data[k] = v; });
+    // 見せるもの一覧（SHARE_FIELDS）にある項目だけを写す
+    const base = {beanId: b.id, ownerUid: this.uid, nickname: this.nickname(), shareRule: SHARE_RULE_VERSION,
+      sharedAt: b.sharedAt || b.updatedAt || '', updatedAt: b.updatedAt || ''};
+    if (isTasting(b)) return plain({...pickFields(b, SHARE_FIELDS.tasting), ...base});
     const rec = recBrewOf(b);
-    return plain({...data, beanId: b.id, ownerUid: this.uid, nickname: this.nickname(),
-      brews: brewsOf(b).map(shareBrew), recBrewId: rec?.id || '', fromNick: b.from?.nickname || '',
-      sharedAt: b.sharedAt || b.updatedAt || '', updatedAt: b.updatedAt || ''});
+    return plain({...pickFields(b, SHARE_FIELDS.bean), ...base,
+      brews: brewsOf(b).map(shareBrew), recBrewId: rec?.id || '', fromNick: b.from?.nickname || ''});
   },
 
   // ---- グループを作る・入る・抜ける ----
@@ -5296,13 +5333,13 @@ function openPost(id, refresh){
   const others = brews.filter(x => x !== rec);
   const rows = (isBlend(p) ? [['種類', 'ブレンド'], ['中身の産地', blendDetail(p) || 'わからない']]
     : [['国', countryOf(p)], ['産地', AREA_BY_ID[p.areaId]?.name || p.region || ''], ['農園', p.farm], ['品種', p.variety], ['精製方法', p.process]])
-    .concat([['焙煎度', p.roast ? ROASTS[p.roast - 1] : ''], ['お店', p.shop], ['購入日', fmtDate(p.date)]]).filter(r => r[1]);
+    .concat([['焙煎度', p.roast ? ROASTS[p.roast - 1] : ''], ['挽き方', [p.grind ? GRINDS[p.grind - 1] : '', p.tool].filter(Boolean).join('／')], ['お店', p.shop]]).filter(r => r[1]);
   const likes = Share.likeCount(p.id);
   $('#post-body').innerHTML = `
     <div class="small muted">${mine ? 'あなた' : esc(Share.nick(p.ownerUid, p.nickname)) + 'さん'}の記録${p.fromNick ? `（${esc(p.fromNick)}さんのおすすめで買った豆）` : ''}</div>
     <h2 class="d-title">${esc(beanTitle(p))}</h2>
     ${p.memo || wordsOf(p).length ? `<div class="card" style="margin-top:10px"><h3 style="margin:0 0 4px">感想</h3>${wordsHTML(wordsOf(p))}${p.memo ? `<div class="memo" style="font-size:18px;margin-top:6px">${esc(p.memo)}</div>` : ''}</div>` : ''}
-    ${rec ? recBoxHTML(rec) : ''}
+    ${rec ? recBoxHTML(rec, null, true) : ''}
     ${others.length ? `<details class="other-brews"><summary>ほかの淹れ方 ${others.length}回</summary>${others.map(br => {
       const t = [methodLabel(br), br.at ? fmtDateTime(br.at) : '', br.rating ? `${br.rating}/10` : ''].filter(Boolean).join('　');
       return `<div class="brew"><div class="brew-top">${esc(t)}</div>${wordsHTML(wordsOf(br))}${br.note ? `<div class="brew-note">${esc(br.note)}</div>` : ''}${recPhrase(br) ? `<div class="brew-pro">${esc(recLines(br).map(([k, v]) => k + ' ' + v).join(' ・ '))}</div>` : ''}</div>`;
@@ -5811,9 +5848,10 @@ function teamCountryPopupHTML(name){
   公開ページは、ブラウザが少し前の版を覚えていることがある。
   開いたときと、アプリに戻ってきたときに新しい版があるかを確かめ、あれば読み込み直す案内を出す
 ============================================================ */
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.6.1';
 // 更新のお知らせ（新しい順）。版を出すたび、いちばん上に1行足す。CHANGELOG.md にも同じ内容を書く
 const APP_RELEASES = [
+  {v: '2.6.1', date: '2026-12-20', text: '仲間に見せる項目を見直しました'},
   {v: '2.6.0', date: '2026-12-19', text: 'シングルの豆だけでなく、ブレンドも記録できるようになりました'},
   {v: '2.5.0', date: '2026-12-19', text: '設定のいちばん下で、バージョンと更新のお知らせが見られるようになりました'},
   {v: '2.4.0', date: '2026-12-18', text: '仲間と集まって何杯か飲み比べ、いちばん好きな1杯を選べるようになりました'},
@@ -5888,6 +5926,7 @@ function refreshAll(){
 (async function start(){
   buildFormParts();
   buildBrewParts();
+  fillShareWhat();
   await PhotoStore.init();
   await PhotoStore.moveOldDevicePhotos();
   await DataStore.init();

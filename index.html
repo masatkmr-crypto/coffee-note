@@ -342,6 +342,8 @@ textarea.f-input{min-height:96px;resize:vertical}
   display:flex;align-items:center;justify-content:center;padding:20px;
   padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom));
 }
+/* LINEなどの案内が出ているときは、その下から出す */
+html.has-inapp .modal{padding-top:calc(12px + var(--inapp-bottom, 0px))}
 .modal-box{
   background:var(--paper);border-radius:18px;padding:22px 20px;max-width:420px;width:100%;
   box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;max-height:90vh;overflow:auto;
@@ -514,6 +516,21 @@ textarea.f-input{min-height:96px;resize:vertical}
 .member-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
 .member-row .mdot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
 .code-box{font-size:28px;letter-spacing:.15em;font-weight:700;background:#fff;border:2px dashed var(--line);border-radius:12px;padding:8px;margin:8px 0;user-select:all}
+/* 招待コード：コードを大きく、その下に「招待の文を送る」（大）と「コードをコピー」（小） */
+.invite-box{text-align:center}
+.invite-box .invite-label{margin:0;font-size:15px;color:var(--ink2)}
+.invite-box .code-box{font-size:clamp(30px, 9vw, 40px);letter-spacing:.12em;padding:10px 6px;margin:6px 0 12px;white-space:nowrap}
+.invite-btns{display:flex;gap:10px;align-items:center}
+.invite-btns .btn.primary{flex:1;min-width:0;min-height:56px;padding:0 10px;white-space:nowrap;font-size:clamp(16px, 4.8vw, 19px)}
+@media (max-width:360px){ .invite-btns .btn.primary .ic{display:none} }
+.invite-btns .btn.copy{flex:none;min-height:40px;padding:0 10px;font-size:13px;font-weight:600;border-width:1px;border-radius:10px}
+/* LINEなどのアプリの中のブラウザで開かれたときの案内 */
+.inapp-note{position:sticky;top:calc(var(--head-h) + env(safe-area-inset-top));z-index:3100;box-shadow:0 2px 6px rgba(0,0,0,.12);background:#fff6dc;border-bottom:2px solid #e6c873;padding:12px 44px 12px 14px;font-size:16px;line-height:1.7;color:#3b2a1e}
+.inapp-note p{margin:0}
+.inapp-note .inapp-code{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.inapp-note .inapp-code b{font-size:26px;letter-spacing:.1em;background:#fff;border:2px dashed #d9b85c;border-radius:10px;padding:2px 10px;user-select:all;white-space:nowrap}
+.inapp-note .inapp-code .btn{min-height:44px;font-size:15px;padding:0 14px}
+.inapp-note .inapp-close{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1;color:#3b2a1e}
 .map-tools{position:absolute;top:52px;left:54px;right:8px;z-index:450;display:flex;gap:6px;align-items:center;flex-wrap:wrap;pointer-events:none}
 .map-tools > *{pointer-events:auto}
 .map-mode{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.15)}
@@ -632,6 +649,7 @@ button.wtag{border:0;min-height:30px;font-size:14px}
 <body>
 
 <header class="app-header"><h1>わたしのコーヒー豆ノート</h1><button type="button" class="sync-pill" id="sync-pill" hidden></button></header>
+<div class="inapp-note" id="inapp-note" role="note" hidden></div>
 
 <main>
   <!-- ノート（一覧） -->
@@ -4749,7 +4767,13 @@ function canon(v){ return JSON.stringify(v, (k, x) => (x && typeof x === 'object
 function plain(o){ return JSON.parse(JSON.stringify(o)); }
 function makeCode(){ const a = new Uint32Array(8); crypto.getRandomValues(a); return [...a].map(n => CODE_CHARS[n % CODE_CHARS.length]).join(''); }
 function fmtCode(c){ return (c || '').replace(/(.{4})(?=.)/, '$1-'); }
-function cleanCode(c){ return (c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function cleanCode(c){ return (c || '').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+// 入力欄に貼られたものから招待コードを取り出す（招待の文やアドレスをまるごと貼っても、コードだけ拾う）
+function pickCode(t){
+  t = String(t || '').normalize('NFKC');
+  const m = t.match(/[?&]invite=([A-Za-z0-9-]+)/) || t.match(/招待コード\s*:?\s*([A-Za-z0-9][A-Za-z0-9 \t-]{6,14})/);
+  return (m ? cleanCode(m[1]) : cleanCode(t)).slice(0, m ? 8 : 40);
+}
 
 // おすすめの淹れ方：自分で選んだもの → なければ評価がいちばん高い「ベスト」 → なければいちばん新しいもの
 function recBrewOf(b){
@@ -5186,6 +5210,7 @@ function renderGroup(){
     box.innerHTML = `<div class="card"><h2 style="margin-top:0">仲間と記録を見せ合う</h2>
       <p>グループを作って、仲間と豆の感想やおすすめの淹れ方を見せ合えます。</p>
       <p class="small muted">使うには、ログインしてください。</p>
+      ${Invite.pending() ? `<p class="small">招待コード <b>${esc(fmtCode(Invite.pending()))}</b> をあずかっています。ログインしたあと、この「仲間」の画面で入れます。</p>` : ''}
       <button type="button" class="btn primary block" id="g-go-login">ログインする（設定へ）</button></div>`;
     $('#g-go-login').addEventListener('click', () => showView('settings'));
     return;
@@ -5204,9 +5229,11 @@ function renderGroup(){
         <input class="f-input" id="g-name" maxlength="30" placeholder="例：研究所コーヒー部">
         <button type="button" class="btn primary block" id="g-create" style="margin-top:10px">作る</button>
         <p class="small muted">作ると招待コードが出ます。仲間に教えてください。</p></div>
-      <div class="card"><h2 style="margin-top:0">招待コードで参加する</h2>
-        <input class="f-input" id="g-code" maxlength="12" placeholder="例：ABCD-EFGH" autocapitalize="characters" autocomplete="off">
-        <button type="button" class="btn block" id="g-join" style="margin-top:10px">参加する</button></div>`;
+      <div class="card" id="g-join-card"><h2 style="margin-top:0">招待コードで入る</h2>
+        <input class="f-input" id="g-code" maxlength="300" placeholder="例：ABCD-EFGH" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(fmtCode(Invite.pending()))}">
+        <p class="small muted" style="margin:6px 0 0">送られてきた文をそのまま貼り付けても大丈夫です。</p>
+        <button type="button" class="btn ${Invite.pending() ? 'primary ' : ''}block" id="g-join" style="margin-top:10px">入る</button></div>`;
+    if (Invite.pending()) $('#g-join-card').scrollIntoView({block: 'center'});
     $('#g-create').addEventListener('click', async e => {
       const name = $('#g-name').value.trim();
       if (!name) return toast('グループの名前を入れてください');
@@ -5215,21 +5242,22 @@ function renderGroup(){
       catch(err){ e.target.disabled = false; toast('作れませんでした。電波を確かめて、もう一度ためしてください'); }
     });
     $('#g-join').addEventListener('click', async e => {
-      const code = cleanCode($('#g-code').value);
-      if (code.length < 8) return toast('招待コードを入れてください（8文字）');
+      const code = pickCode($('#g-code').value);
+      if (code.length !== 8) return toast('招待コードを入れてください（8文字）');
+      $('#g-code').value = fmtCode(code);
       e.target.disabled = true;
       let inv = null;
       try { inv = await Share.findInvite(code); } catch(err){}
       e.target.disabled = false;
       if (!inv) return toast('この招待コードのグループは見つかりませんでした');
-      openModal(`<h2>「${esc(inv.groupName)}」に参加しますか？</h2>
-        <p class="small">参加すると、仲間が「グループ」にした記録が見られます。あなたの記録は、「グループ」にしたものだけが仲間に見えます。</p>
-        <button type="button" class="btn primary block" id="g-join-yes">参加する</button>
+      openModal(`<h2>「${esc(inv.groupName)}」に入りますか？</h2>
+        <p class="small">入ると、仲間が「グループ」にした記録が見られます。あなたの記録は、「グループ」にしたものだけが仲間に見えます。</p>
+        <button type="button" class="btn primary block" id="g-join-yes">入る</button>
         <button type="button" class="btn block" data-modal="close">やめる</button>`);
       $('#g-join-yes').addEventListener('click', async () => {
         closeModal();
-        try { await Share.join(code, inv); toast(`「${inv.groupName}」に参加しました`); }
-        catch(err){ toast('参加できませんでした。招待コードを確かめてください'); }
+        try { await Share.join(code, inv); Invite.clear(); toast(`「${inv.groupName}」に入りました`); }
+        catch(err){ toast('入れませんでした。招待コードを確かめてください'); }
       });
     });
     return;
@@ -5243,6 +5271,7 @@ function renderGroup(){
   const wants = Share.wants.slice().sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''));
   box.innerHTML = `<div class="group-head"><h2 class="serif">${esc(g.name || 'グループ')}</h2>
       <button type="button" class="chip" id="g-manage">メンバー ${Share.memberList().length}人 ›</button></div>
+    <div class="card">${inviteBoxHTML(g)}</div>
     ${unseen.length ? `<div class="notice-like">${unseen.slice(0, 5).map(l => {
       const p = Share.posts.find(x => x.id === l.postId);
       return `❤️ ${esc(Share.nick(l.fromUid, l.nickname))}さんが${p ? `「${esc(beanTitle(p))}」に` : ''}いいねしました`; }).join('<br>')}</div>` : ''}
@@ -5267,24 +5296,106 @@ $('#group-body').addEventListener('click', e => {
   if (t.dataset.wantDel){ const w = Share.wanted(t.dataset.wantDel); if (w) Share.toggleWant({id: w.id}); return; }
 });
 
+/* ---------- 招待コードを送る・受け取る ---------- */
+const INAPP_MSG = 'LINEの中で開くと、書いた記録が消えちゃうことがあるので、Safariなどのブラウザで開いてね。';
+const Invite = {
+  KEY: 'coffeeNote.invite',        // アドレスについてきた招待コード（このタブの間だけ覚えておく）
+  pending(){
+    const fromUrl = new URLSearchParams(location.search).get('invite');
+    if (fromUrl){ const c = cleanCode(fromUrl); if (c.length === 8){ try { sessionStorage.setItem(this.KEY, c); } catch(e){} return c; } }
+    try { return sessionStorage.getItem(this.KEY) || ''; } catch(e){ return ''; }
+  },
+  clear(){
+    try { sessionStorage.removeItem(this.KEY); } catch(e){}
+    if (/[?&]invite=/.test(location.search)){
+      const u = new URL(location.href); u.searchParams.delete('invite'); u.searchParams.delete('openExternalBrowser');
+      try { history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash); } catch(e){}
+    }
+  },
+  // はじめての人向けのアドレス。コードつき＋LINEでは「いつものブラウザで開く」印（LINEの公式の仕組み）
+  url(code){ return `${PUBLIC_URL}?invite=${encodeURIComponent(code)}&openExternalBrowser=1`; },
+  text(code){
+    return `わたしのコーヒー豆ノートの仲間に招待します。\n`
+      + `いつも使っているコーヒー豆ノートを開いて、\n`
+      + `「仲間」→「招待コードで入る」に、このコードを入れてください。\n`
+      + `招待コード：${fmtCode(code)}\n\n`
+      + `はじめての人はこちら。${INAPP_MSG}\n`
+      + this.url(code);
+  },
+};
+function inviteBoxHTML(g){
+  if (!g || !g.code) return '';
+  return `<div class="invite-box">
+    <p class="invite-label">招待コード</p>
+    <div class="code-box">${esc(fmtCode(g.code))}</div>
+    <div class="invite-btns">
+      <button type="button" class="btn primary" data-invite-send="${esc(g.code)}"><span class="ic">📤</span>招待の文を送る</button>
+      <button type="button" class="btn copy" data-copy-code="${esc(g.code)}">コードをコピー</button>
+    </div></div>`;
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); return true; } catch(e){}
+  // 古いブラウザやアプリの中のブラウザ向け
+  try {
+    const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch(e){ return false; }
+}
+document.addEventListener('click', async e => {
+  const c = e.target.closest('[data-copy-code]');
+  if (c){
+    const code = fmtCode(c.dataset.copyCode);
+    toast(await copyText(code) ? 'コピーしました' : `コピーできませんでした。招待コードは ${code} です`);
+    return;
+  }
+  const s = e.target.closest('[data-invite-send]');
+  if (s){
+    const text = Invite.text(s.dataset.inviteSend);
+    if (navigator.share){
+      try { await navigator.share({text}); return; }
+      catch(err){ if (err.name === 'AbortError') return; }
+    }
+    // スマホの共有の画面が出せないとき（パソコンなど）は、文をコピーしておく
+    toast(await copyText(text) ? '招待の文をコピーしました。LINEやメールに貼り付けて送ってください' : 'うまくいきませんでした。「コードをコピー」を使ってください');
+  }
+});
+// LINE・Instagram・Facebook などのアプリの中のブラウザか（パソコンで試すときはアドレスに ?inapp=1）
+function isInAppBrowser(){
+  if (/[?&]inapp=1\b/.test(location.search)) return true;
+  return /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|KAKAOTALK|Twitter/i.test(navigator.userAgent || '');
+}
+function showInAppNote(){
+  const box = $('#inapp-note'); if (!box) return;
+  try { if (sessionStorage.getItem('coffeeNote.inappClosed')) return; } catch(e){}
+  if (!isInAppBrowser()) return;
+  const code = Invite.pending();
+  box.innerHTML = `<p>${INAPP_MSG}LINEの場合は、右下のメニューから「ブラウザで開く」を選べます。</p>
+    ${code ? `<div class="inapp-code"><span class="small">招待コード</span><b>${esc(fmtCode(code))}</b><button type="button" class="btn" data-copy-code="${esc(code)}">コードをコピー</button></div>` : ''}
+    <button type="button" class="inapp-close" aria-label="案内を閉じる">×</button>`;
+  box.hidden = false;
+  const fit = () => { if (!box.hidden) document.documentElement.style.setProperty('--inapp-bottom', box.getBoundingClientRect().bottom + 'px'); };
+  document.documentElement.classList.add('has-inapp'); fit();
+  addEventListener('resize', fit);
+  box.querySelector('.inapp-close').addEventListener('click', () => {
+    box.hidden = true; document.documentElement.classList.remove('has-inapp');
+    try { sessionStorage.setItem('coffeeNote.inappClosed', '1'); } catch(e){}
+  });
+}
+showInAppNote();
+
 function openGroupManage(){
   const g = Share.group || {}, owner = Share.isOwner();
   const list = Share.memberList();
   openModal(`<h2>${esc(g.name || 'グループ')}</h2>
-    <p class="small" style="margin-bottom:0">招待コード（仲間に教えてください）</p>
-    <div class="code-box">${esc(fmtCode(g.code))}</div>
-    <button type="button" class="btn block" id="gm-share">📤 招待コードを送る</button>
+    ${inviteBoxHTML(g)}
     <h3 style="margin:16px 0 4px;text-align:left">メンバー ${list.length}人</h3>
     ${list.map(m => `<div class="member-row"><span><i class="mdot" style="background:${Share.memberColor(m.id)}"></i>${esc(m.nickname || '（名前なし）')}${m.id === Share.uid ? '（あなた）' : ''}${m.id === g.ownerUid ? ' <span class="small muted">作った人</span>' : ''}</span>
       ${owner && m.id !== Share.uid ? `<button type="button" class="link-btn" data-kick="${esc(m.id)}">外す</button>` : ''}</div>`).join('')}
     <button type="button" class="btn block" id="gm-nick" style="margin-top:14px">ニックネームを変える（いま：${esc(Share.nickname())}）</button>
     <button type="button" class="btn danger block" id="gm-leave">${owner ? 'グループをなくす' : 'グループから抜ける'}</button>
     <button type="button" class="btn block" data-modal="close">とじる</button>`);
-  $('#gm-share').addEventListener('click', async () => {
-    const text = `コーヒー豆ノートの「${g.name}」に参加しませんか？\n招待コード：${fmtCode(g.code)}\n${PUBLIC_URL}\n（「仲間」→「招待コードで参加する」に入れてください）`;
-    try { if (navigator.share){ await navigator.share({text}); return; } } catch(e){ if (e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(text); toast('招待の文をコピーしました'); } catch(e){ toast('招待コード：' + fmtCode(g.code)); }
-  });
   $('#gm-nick').addEventListener('click', () => openNicknameModal(false));
   $$('[data-kick]').forEach(b => b.addEventListener('click', () => {
     const m = Share.members[b.dataset.kick];
@@ -5848,9 +5959,10 @@ function teamCountryPopupHTML(name){
   公開ページは、ブラウザが少し前の版を覚えていることがある。
   開いたときと、アプリに戻ってきたときに新しい版があるかを確かめ、あれば読み込み直す案内を出す
 ============================================================ */
-const APP_VERSION = '2.6.1';
+const APP_VERSION = '2.7.0';
 // 更新のお知らせ（新しい順）。版を出すたび、いちばん上に1行足す。CHANGELOG.md にも同じ内容を書く
 const APP_RELEASES = [
+  {v: '2.7.0', date: '2026-12-21', text: '招待コードを送りやすくしました'},
   {v: '2.6.1', date: '2026-12-20', text: '仲間に見せる項目を見直しました'},
   {v: '2.6.0', date: '2026-12-19', text: 'シングルの豆だけでなく、ブレンドも記録できるようになりました'},
   {v: '2.5.0', date: '2026-12-19', text: '設定のいちばん下で、バージョンと更新のお知らせが見られるようになりました'},
